@@ -1,0 +1,14 @@
+NEW:
+app/app/Http/Middleware/JudgeVotingClosed.php
+app/config/all_winners.php
+app/public/assets/css/all_winners_new_theme.css
+app/resources/views/contents/voter/all_winners.blade.php
+app/resources/views/contents/voter/partials/_winners_categories.blade.php
+
+UPDATED:
+app/app/Http/Controllers/LandingPageController.php
+app/app/Http/Kernel.php
+app/public/assets/css/new_theme_design.css
+app/resources/views/partials/voter/topbar_new_theme.blade.php
+app/routes/judges.php
+app/routes/web.php

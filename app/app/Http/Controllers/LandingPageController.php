@@ -375,6 +375,87 @@ class LandingPageController extends Controller
         return view('contents.voter.past_winners');
     }
 
+    /**
+     * Public "All Winners" page — a year-by-year, category > sector > award
+     * breakdown of every past edition's winners (2021-2025), consolidated
+     * from the old per-year static pages (winners.blade.php...winners5.blade.php)
+     * into config('all_winners'), plus the live 2026 results once judging
+     * has closed (see liveWinners() below).
+     */
+    public function showAllWinners()
+    {
+        $years = config('all_winners', []);
+        krsort($years);
+
+        return view('contents.voter.all_winners', [
+            'years' => $years,
+            'liveRegions' => [
+                $this->liveWinners('africa', 'Africa', null),
+                $this->liveWinners('europe', 'Europe', 'grcawards_uk'),
+            ],
+        ]);
+    }
+
+    /**
+     * Live winners for the current edition, for one region — the exact same
+     * AwardResultsCalculator::computeAwardResults() ranking (judges' avg x
+     * 75% + public vote share x 25%, with AwardDemotion overrides replayed)
+     * that the admin Award Winners page (AwardWinnerController) uses, so
+     * this can never disagree with what the admin sees for that nominee's
+     * own database. Region = database connection, not a column, exactly
+     * like buildRegionData()/showTopNominees() above: Africa is the default
+     * 'grcawards' connection, Europe is 'grcawards_uk'. There is no separate
+     * admin Award Winners UI for Europe, but the underlying calculator is
+     * already region-aware (it always scores against whichever connection
+     * the $award itself was fetched on), so this is safe to surface here
+     * too. If the Europe connection is unreachable or has no active award
+     * program, that tab's categories list is simply empty — it never
+     * breaks the Africa side.
+     */
+    private function liveWinners($key, $label, $connection)
+    {
+        try {
+            $award_program = AwardProgram::on($connection)->where('status', 1)->latest()->first();
+        } catch (\Throwable $e) {
+            $award_program = null;
+        }
+
+        $categories = $award_program
+            ? Category::on($connection)->where('award_program_id', $award_program->id)->get()
+            : collect();
+
+        $out = [];
+        foreach ($categories as $category) {
+            $sectorsOut = [];
+
+            foreach ($category->sectors as $sector) {
+                $awardsOut = [];
+
+                foreach ($sector->awards as $award) {
+                    $results = AwardResultsCalculator::computeAwardResults($award)['results'];
+                    if ($results->isEmpty()) {
+                        continue;
+                    }
+
+                    $awardsOut[] = [
+                        'award' => $award->name,
+                        'winners' => [['name' => $results->first()['nominee_name'], 'image' => '']],
+                    ];
+                }
+
+                if (!empty($awardsOut)) {
+                    $sectorsOut[] = ['sector' => $sector->name, 'awards' => $awardsOut];
+                }
+            }
+
+            if (!empty($sectorsOut)) {
+                $out[] = ['category' => $category->name, 'sectors' => $sectorsOut];
+            }
+        }
+
+        return ['key' => $key, 'label' => $label, 'categories' => $out];
+    }
+
     public function CodeOfConduct()
     {
         return view('contents.voter.code_of_conduct');

@@ -66,5 +66,6 @@ class Kernel extends HttpKernel
         'lusaka_admin_auth' => \App\Http\Middleware\LusakaAdminAuth::class,
         'judge' => \App\Http\Middleware\EnsureJudge::class,
         'voting_closed' => \App\Http\Middleware\VotingClosed::class,
+        'judge_voting_closed' => \App\Http\Middleware\JudgeVotingClosed::class,
     ];
 }
