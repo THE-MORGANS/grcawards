@@ -10,6 +10,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\VoteCountController;
 use App\Http\Controllers\LandingPageController;
 use App\Http\Controllers\AwardProgramsController;
+use App\Http\Controllers\AdminRegionController;
 use App\Http\Controllers\Auth\AdminAuthController;
 use App\Http\Controllers\Auth\AdminLoginController;
 use App\Http\Controllers\Auth\VoterLoginController;
@@ -52,8 +53,9 @@ Route::prefix('admin')->group(function () {
     Route::post('login', [AdminLoginController::class, 'login'])->name('admin.loginn');
     Route::get('/images/upload', [AdminController::class, 'UploadFile'])->name('admin.UploadFile');
     Route::post('/images/uploads', [AdminController::class, 'UploadFiles'])->name('admin.UploadFiles');
-    Route::get('', [AwardProgramsController::class, 'getAllAwardPrograms'])->name('award.programs');
-    Route::middleware('auth:admin')->prefix('award-programs')->group(function () {
+    Route::middleware('admin_region')->get('', [AwardProgramsController::class, 'getAllAwardPrograms'])->name('award.programs');
+    Route::get('region/{region}', [AdminRegionController::class, 'switch'])->name('admin.region.switch');
+    Route::middleware(['auth:admin', 'admin_region'])->prefix('award-programs')->group(function () {
         Route::post('create', [AwardProgramsController::class, 'AddAwardProgram'])->name('award.program.create');
         Route::prefix('{award_program}')->group(function () {
             Route::get('dashboard', [AwardProgramsController::class, 'getAwardProgramDashboard'])->name('award.program');

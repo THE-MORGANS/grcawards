@@ -1,7 +1,23 @@
 <div class="navbar-custom">
     <ul class="list-unstyled topbar-menu float-end mb-0">
-   
-        
+
+        @php $currentRegion = session('admin_region', 'africa'); @endphp
+        <li class="dropdown notification-list">
+            <a class="nav-link dropdown-toggle arrow-none me-0" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
+                <i class="mdi mdi-earth me-1"></i>
+                @foreach(config('regions', []) as $r)
+                    @if($r['key'] === $currentRegion){{ $r['label'] }}@endif
+                @endforeach
+            </a>
+            <div class="dropdown-menu dropdown-menu-end dropdown-menu-animated topbar-dropdown-menu">
+                @foreach(config('regions', []) as $r)
+                    <a href="{{ route('admin.region.switch', $r['key']) }}" class="dropdown-item notify-item {{ $r['key'] === $currentRegion ? 'active' : '' }}">
+                        <i class="mdi mdi-earth me-1"></i>
+                        <span>{{ $r['label'] }}</span>
+                    </a>
+                @endforeach
+            </div>
+        </li>
 
         <li class="dropdown notification-list">
             <a class="nav-link dropdown-toggle nav-user arrow-none me-0" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">

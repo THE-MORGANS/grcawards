@@ -9,13 +9,26 @@ use Illuminate\Support\Facades\Config;
 class SetAdminRegionConnection
 {
     /**
-     * Resolves a {region} route segment against config('regions') and
-     * switches Eloquent's default database connection for the rest of this
-     * request. This is what lets CategoryController, SectorController,
-     * AwardController, AwardProgramsController (and anything else that
-     * manages one award program's data) stay completely unaware of
-     * regions — their existing bare `Category::where(...)` etc. calls
-     * transparently hit whichever region's database the URL asked for.
+     * Resolves the admin's currently-selected region (session('admin_region'),
+     * set by AdminRegionController::switch — see routes/web.php's
+     * 'admin.region.switch' route and the region-switcher control in the
+     * admin layout) against config('regions'), and switches Eloquent's
+     * default database connection for the rest of this request. This is
+     * what lets CategoryController, SectorController, AwardController,
+     * AwardProgramsController (and anything else that manages one award
+     * program's data) stay completely unaware of regions — their existing
+     * bare `Category::where(...)` etc. calls transparently hit whichever
+     * region's database the admin currently has selected.
+     *
+     * Deliberately session-based rather than a {region} URL segment: this
+     * app already has a precedent for region selection via
+     * VoteSummaryController's `?region=` query param, and award_program
+     * hashids were never meaningfully shareable across regions anyway
+     * (an id from one region's database means nothing on another), so a
+     * URL segment would have added a lot of route/view churn (every
+     * `route('admin.*', $award_program)` call site across every admin
+     * Blade view) for little real benefit. Session-based switching keeps
+     * every existing route signature and view link completely unchanged.
      *
      * Deliberately does NOT touch auth — admin accounts live on the
      * default/shared connection regardless of which region they're
@@ -34,15 +47,14 @@ class SetAdminRegionConnection
      */
     public function handle(Request $request, Closure $next)
     {
-        $regionKey = $request->route('region');
+        $regionKey = session('admin_region', 'africa');
 
-        $region = collect(config('regions', []))->firstWhere('key', $regionKey);
+        $region = collect(config('regions', []))->firstWhere('key', $regionKey)
+            ?? collect(config('regions', []))->firstWhere('key', 'africa');
 
-        if (!$region) {
-            abort(404, "Unknown region '{$regionKey}'.");
+        if ($region) {
+            Config::set('database.default', $region['connection'] ?? config('database.default'));
         }
-
-        Config::set('database.default', $region['connection'] ?? config('database.default'));
 
         // Available to controllers/views without re-resolving the lookup.
         $request->attributes->set('resolved_region', $region);
