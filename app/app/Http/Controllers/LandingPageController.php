@@ -387,12 +387,14 @@ class LandingPageController extends Controller
         $years = config('all_winners', []);
         krsort($years);
 
+        $liveRegions = array_map(
+            fn ($region) => $this->liveWinners($region['key'], $region['label'], $region['connection']),
+            config('regions', [])
+        );
+
         return view('contents.voter.all_winners', [
             'years' => $years,
-            'liveRegions' => [
-                $this->liveWinners('africa', 'Africa', null),
-                $this->liveWinners('europe', 'Europe', 'grcawards_uk'),
-            ],
+            'liveRegions' => $liveRegions,
         ]);
     }
 
@@ -403,14 +405,14 @@ class LandingPageController extends Controller
      * that the admin Award Winners page (AwardWinnerController) uses, so
      * this can never disagree with what the admin sees for that nominee's
      * own database. Region = database connection, not a column, exactly
-     * like buildRegionData()/showTopNominees() above: Africa is the default
-     * 'grcawards' connection, Europe is 'grcawards_uk'. There is no separate
-     * admin Award Winners UI for Europe, but the underlying calculator is
-     * already region-aware (it always scores against whichever connection
-     * the $award itself was fetched on), so this is safe to surface here
-     * too. If the Europe connection is unreachable or has no active award
-     * program, that tab's categories list is simply empty — it never
-     * breaks the Africa side.
+     * like buildRegionData()/showTopNominees() above. The full region list
+     * (key/label/connection) lives in config('regions') — there is no
+     * separate admin Award Winners UI for the non-default regions, but the
+     * underlying calculator is already region-aware (it always scores
+     * against whichever connection the $award itself was fetched on), so
+     * this is safe to surface here too. If a region's connection is
+     * unreachable or has no active award program, that tab's categories
+     * list is simply empty — it never breaks any other region.
      */
     private function liveWinners($key, $label, $connection)
     {
@@ -487,18 +489,17 @@ class LandingPageController extends Controller
      * that. Names are listed alphabetically instead. Ties at the 3rd-place
      * score are all included rather than arbitrarily cut.
      *
-     * Region = database connection, not a column. Africa is the main
-     * 'grcawards' database (Laravel's default connection); Europe is the
-     * separate 'grcawards_uk' database on the same server. If the Europe
-     * connection is unreachable or empty, that tab just shows no results —
-     * it never breaks the Africa side.
+     * Region = database connection, not a column. The full region list
+     * (key/label/connection) lives in config('regions'). If any one
+     * region's connection is unreachable or empty, that tab just shows no
+     * results — it never breaks any other region.
      */
     public function showTopNominees()
     {
-        $regions = [
-            $this->buildRegionData('africa', 'Africa', null),
-            $this->buildRegionData('europe', 'Europe', 'grcawards_uk'),
-        ];
+        $regions = array_map(
+            fn ($region) => $this->buildRegionData($region['key'], $region['label'], $region['connection']),
+            config('regions', [])
+        );
 
         return view('contents.voter.top_nominees')->with([
             'regions' => $regions,

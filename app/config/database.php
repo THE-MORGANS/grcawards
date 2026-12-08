@@ -69,14 +69,56 @@ return [
             ]) : [],
         ],
 
-        // Europe/UK edition — same server, host, and credentials as the main
-        // 'mysql' connection, just a different database. There is no "region"
-        // column anywhere; which database a query runs against IS the region.
+        // Regional editions — same server, host, and credentials as the main
+        // 'mysql' connection (Africa, the default), just a different database
+        // per region. There is no "region" column anywhere; which database a
+        // query runs against IS the region. See config/regions.php for the
+        // single source of truth listing which of these connections are
+        // active regions, and app/Http/Middleware/SetAdminRegionConnection.php
+        // for how a request's default connection gets switched per region.
         'grcawards_uk' => [
             'driver' => 'mysql',
             'host' => env('DB_HOST', '127.0.0.1'),
             'port' => env('DB_PORT', '3306'),
             'database' => env('DB_UK_DATABASE', 'grcawards_uk'),
+            'username' => env('DB_USERNAME', 'forge'),
+            'password' => env('DB_PASSWORD', ''),
+            'unix_socket' => env('DB_SOCKET', ''),
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => true,
+            'engine' => null,
+            'options' => extension_loaded('pdo_mysql') ? array_filter([
+                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+            ]) : [],
+        ],
+
+        'grcawards_me_apac' => [
+            'driver' => 'mysql',
+            'host' => env('DB_HOST', '127.0.0.1'),
+            'port' => env('DB_PORT', '3306'),
+            'database' => env('DB_ME_APAC_DATABASE', 'grcawards_me_apac'),
+            'username' => env('DB_USERNAME', 'forge'),
+            'password' => env('DB_PASSWORD', ''),
+            'unix_socket' => env('DB_SOCKET', ''),
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => true,
+            'engine' => null,
+            'options' => extension_loaded('pdo_mysql') ? array_filter([
+                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+            ]) : [],
+        ],
+
+        'grcawards_americas' => [
+            'driver' => 'mysql',
+            'host' => env('DB_HOST', '127.0.0.1'),
+            'port' => env('DB_PORT', '3306'),
+            'database' => env('DB_AMERICAS_DATABASE', 'grcawards_americas'),
             'username' => env('DB_USERNAME', 'forge'),
             'password' => env('DB_PASSWORD', ''),
             'unix_socket' => env('DB_SOCKET', ''),

@@ -65,11 +65,43 @@ class VoteSummaryController extends Controller
     /**
      * Region = database connection, not a column — same convention as
      * LandingPageController::buildRegionData for the public Top 3 Finalists
-     * page. Africa is the default connection; Europe is 'grcawards_uk'.
+     * page. The full region list (key/label/connection) lives in
+     * config('regions'); an unrecognised/missing ?region= falls back to the
+     * first configured region (Africa, the default connection).
      */
     private function resolveRegion(Request $request)
     {
-        return $request->query('region') === 'europe' ? 'europe' : 'africa';
+        $regions = config('regions', []);
+        $requested = $request->query('region');
+
+        $keys = array_column($regions, 'key');
+
+        return in_array($requested, $keys, true) ? $requested : ($keys[0] ?? 'africa');
+    }
+
+    /**
+     * The database connection for a region key, per config('regions').
+     */
+    private function connectionForRegion(string $region)
+    {
+        foreach (config('regions', []) as $r) {
+            if ($r['key'] === $region) {
+                return $r['connection'];
+            }
+        }
+
+        return null;
+    }
+
+    private function labelForRegion(string $region)
+    {
+        foreach (config('regions', []) as $r) {
+            if ($r['key'] === $region) {
+                return $r['label'];
+            }
+        }
+
+        return ucfirst($region);
     }
 
     /**
@@ -90,17 +122,17 @@ class VoteSummaryController extends Controller
      *
      * Africa keeps the exact behaviour this page always had — the specific
      * award program decoded from the URL, queried on the default connection.
-     * Europe has no equivalent hashid for that same program (raw ids can
-     * collide across the two independent databases), so — same convention as
+     * Every other region has no equivalent hashid for that same program (raw
+     * ids can collide across independent databases), so — same convention as
      * LandingPageController::buildRegionData for the public Top 3 Finalists
-     * page — it always shows the latest active award program on the
-     * 'grcawards_uk' connection, whatever that program's id happens to be.
+     * page — it always shows the latest active award program on that
+     * region's own connection, whatever that program's id happens to be.
      */
     private function buildSummary($award_program, $region = 'africa')
     {
-        $connection = $region === 'europe' ? 'grcawards_uk' : null;
+        $connection = $this->connectionForRegion($region);
 
-        if ($region === 'europe') {
+        if ($connection !== null) {
             try {
                 $awardProgram = AwardProgram::on($connection)->where('status', 1)->latest()->first();
             } catch (\Throwable $e) {
@@ -152,6 +184,8 @@ class VoteSummaryController extends Controller
             'awardProgram' => $awardProgram,
             'award_program' => $award_program,
             'region' => $region,
+            'regionLabel' => $this->labelForRegion($region),
+            'regions' => config('regions', []),
             'nomineesCount' => $nomineesCount,
             'votersCount' => $votersCount,
             'activeVotersCount' => $activeVotersCount,
@@ -182,6 +216,8 @@ class VoteSummaryController extends Controller
             'awardProgram' => null,
             'award_program' => $award_program,
             'region' => $region,
+            'regionLabel' => $this->labelForRegion($region),
+            'regions' => config('regions', []),
             'nomineesCount' => 0,
             'votersCount' => 0,
             'activeVotersCount' => 0,

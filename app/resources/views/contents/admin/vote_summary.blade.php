@@ -155,12 +155,11 @@
 <div class="vs-wrapper">
 
     <div class="vs-region-tabs" role="tablist">
-        <a href="{{ route('admin.vote_summary', $award_program) }}?region=africa" class="vs-region-tab {{ $region === 'africa' ? 'active' : '' }}" role="tab" aria-selected="{{ $region === 'africa' ? 'true' : 'false' }}">
-            Africa
-        </a>
-        <a href="{{ route('admin.vote_summary', $award_program) }}?region=europe" class="vs-region-tab {{ $region === 'europe' ? 'active' : '' }}" role="tab" aria-selected="{{ $region === 'europe' ? 'true' : 'false' }}">
-            Europe
-        </a>
+        @foreach($regions as $r)
+            <a href="{{ route('admin.vote_summary', $award_program) }}?region={{ $r['key'] }}" class="vs-region-tab {{ $region === $r['key'] ? 'active' : '' }}" role="tab" aria-selected="{{ $region === $r['key'] ? 'true' : 'false' }}">
+                {{ $r['label'] }}
+            </a>
+        @endforeach
     </div>
 
     <div class="vs-hero">
@@ -168,7 +167,7 @@
             <div class="vs-hero-title">Vote Summary Report</div>
             <p class="vs-hero-sub">{{ $awardProgram->name ?? 'Award Program' }} &middot; {{ $awardProgram->year ?? '' }}</p>
             <div class="vs-hero-chips">
-                <span class="vs-chip"><i class="mdi mdi-earth"></i> {{ $region === 'europe' ? 'Europe' : 'Africa' }}</span>
+                <span class="vs-chip"><i class="mdi mdi-earth"></i> {{ $regionLabel }}</span>
                 <span class="vs-chip"><i class="mdi mdi-shape-outline"></i> {{ $categoriesCount }} Categories</span>
                 <span class="vs-chip"><i class="mdi mdi-layers-outline"></i> {{ $sectorsCount }} Sectors</span>
                 <span class="vs-chip"><i class="mdi mdi-trophy-outline"></i> {{ $awardsCount }} Awards</span>
@@ -189,7 +188,7 @@
     @if(!$awardProgram)
     <div class="vs-region-empty">
         <i class="mdi mdi-database-search-outline"></i>
-        No active award program found for {{ $region === 'europe' ? 'Europe' : 'Africa' }} yet. Results will appear here once one is available.
+        No active award program found for {{ $regionLabel }} yet. Results will appear here once one is available.
     </div>
     @endif
 

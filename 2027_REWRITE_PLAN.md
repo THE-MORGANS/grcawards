@@ -1,0 +1,223 @@
+# 2027 Regional Expansion — Phased Implementation Plan
+
+Source: `Downloads/2027 Website Content Master Document THE_MORGANS.docx` (content/business-model master doc, not a visual redesign).
+Architecture decision locked in by client: **Option A — keep per-region databases, add 2 more** (Middle East & Asia-Pacific, Americas), alongside today's `mysql` (Africa, default) and `grcawards_uk` (Europe).
+
+Backup of the pre-rewrite codebase taken: `C:\Users\USER\Desktop\JOE_DEV\WORK\GRC_AWARDS_backup_20261204_131557.zip`.
+
+---
+
+## Phase 0 — Decision & Discovery Gate (no code)
+
+Resolve/track the items the source document itself flags as undecided, before the phases that depend on them start:
+
+| Open item | Blocks |
+|---|---|
+| Founding year (2020 vs 2021 dispute), founder bio, drafted personal message | Phase 7 (content) only — can proceed on placeholder copy meanwhile |
+| Actual 2027 dates/fees/deadlines per region | Phase 8 (cutover) |
+| SME <250-employee definition, 5-year Rising Star / 20-year Lifetime Achievement cutoffs | Phase 2 (catalogue eligibility text), Phase 5 (wizard eligibility display) |
+| Public-vote normalisation formula | Phase 3 (rubric rollup) and Phase 4 (70% threshold math) |
+| Exact per-award-code weight percentages, if they vary from the typical 25/20/25/20/10 | Phase 3 seeding |
+| Max-3-awards-per-nominee scope: per edition or lifetime? | Phase 4 / Phase 5 validation |
+
+Region architecture itself is now decided (Option A) — no longer a blocker.
+
+---
+
+## Phase 1 — Region Database Expansion
+
+> **Progress (2026-12-08):** Done — 2 new databases created and migrated (`grcawards_me_apac`, `grcawards_americas`), `config/database.php`/`.env`/`.env.example` updated, `config/regions.php` created, `php artisan regions:migrate` command built, `LandingPageController` (`showAllWinners`/`showTopNominees`/`liveWinners`) and `VoteSummaryController` generalized from hardcoded 2-region arrays to loop over `config('regions')` — verified end-to-end, all 4 regions now render on the public All Winners/Top 3 Finalists pages and the admin Vote Summary tabs with zero errors. `SetAdminRegionConnection` middleware built and functionally tested standalone (confirmed it correctly switches the default DB connection for all 4 regions, and 404s on an unknown region key).
+>
+> **Also fixed along the way (blocking prerequisite, not originally scoped):** discovered `database/migrations/saved/` held 38 of the original 56 migrations, excluded from Laravel's default migration path — meaning fresh databases couldn't be built at all. Verified both live databases already had these recorded as run (safe, no re-execution risk), then moved all files back into the active `database/migrations/` directory.
+>
+> **Not yet done:** the middleware isn't wired into real routes yet. That requires adding a `{region}` segment to the entire `admin/award-programs/{award_program}/...` route tree (not just Category/Sector/Award — ticket-sales, judges, winners, audit-logs, etc. all nest under the same `{award_program}` group and need the same treatment, since an award program only exists in one region's database) and finding every `route('admin.*', $award_program)` call across admin Blade views to add the new parameter. Flagged as its own pass given the blast radius (dozens of routes, many view call sites) — not done blind in the same sitting as the lower-risk infrastructure work above.
+
+**Goal:** Add Middle East & Asia-Pacific and Americas as two more physical databases, and make the admin side region-aware **without** rewriting every controller method.
+
+**Today's pattern** (`config/database.php:43-92`): `mysql` = Africa (default), `grcawards_uk` = Europe — same host/credentials, different schema via `DB_UK_DATABASE`. The *enumeration* of regions is hardcoded as a 2-element array only inside `LandingPageController::showAllWinners()/showTopNominees()/liveWinners()` (~lines 393-500) and `VoteSummaryController`. Everything else (`AwardResultsCalculator`, `AwardWinnerController`, the Category/Sector/Award/Nominee models) is already generically connection-agnostic via `Model::on($connection)`.
+
+**What changes:**
+
+1. **Two new connections** in `config/database.php`, copy-pasted from the `grcawards_uk` block exactly, just swapping the database env key:
+   - `grcawards_me_apac` → `env('DB_ME_APAC_DATABASE', 'grcawards_me_apac')`
+   - `grcawards_americas` → `env('DB_AMERICAS_DATABASE', 'grcawards_americas')`
+   - Add the two new `DB_*_DATABASE` keys to `.env` (and document in `.env.example`, which currently doesn't even list `DB_UK_DATABASE` — fix that gap too).
+
+2. **Provision the databases**: create the two empty schemas on the server, then run the full existing migration set against each:
+   ```
+   php artisan migrate --database=grcawards_me_apac
+   php artisan migrate --database=grcawards_americas
+   ```
+   Build a small wrapper Artisan command (`php artisan regions:migrate`) that loops this across all configured regions, so every *future* migration (Phase 3's new rubric tables, Phase 5's nomination tables, etc.) gets applied to all 4 databases in one step instead of being manually repeated and risking schema drift.
+
+3. **`config/regions.php`** — single source of truth:
+   ```php
+   return [
+       ['key' => 'africa', 'label' => 'Africa', 'connection' => null],
+       ['key' => 'europe', 'label' => 'Europe', 'connection' => 'grcawards_uk'],
+       ['key' => 'middle_east_apac', 'label' => 'Middle East & Asia-Pacific', 'connection' => 'grcawards_me_apac'],
+       ['key' => 'americas', 'label' => 'Americas', 'connection' => 'grcawards_americas'],
+   ];
+   ```
+   Replace the hardcoded 2-element arrays in `LandingPageController` and `VoteSummaryController` with a loop over this config — same fan-out-and-merge pattern already used for 2 regions, just generalized to 4.
+
+4. **Admin region-awareness via middleware, not per-method rewrites.** Add `{region}` as a route segment in the admin group (`admin/{region}/award-programs/{award_program}/...`), and a new `SetAdminRegionConnection` middleware that resolves `{region}` against `config('regions')` and sets the connection Eloquent uses by default for that request (e.g. `DB::setDefaultConnection($connection)` early in the middleware stack). This means `CategoryController`, `SectorController`, `AwardController`, `AwardProgramsController` need **no internal code changes** to become region-aware — their existing bare `Category::where(...)` etc. calls transparently hit the right database.
+   - The real diff surface of this step is every admin Blade view/route call that currently generates URLs like `route('admin.show_categories', $award_program)` — these all need a `{region}` parameter added. Treat this as the main work item, not the middleware itself.
+
+**Why this is actually simpler than it sounds for the rules in later phases:** under per-region databases, "max 3 awards per nominee per region" (Phase 4) and nomination data isolation are automatic — a nominee row can only ever exist in one region's database, so there's no cross-region collision risk to code around. Phase 8's cutover is also safer: a bad migration or bad query against one region's database structurally cannot touch another region's data.
+
+**Key risks:**
+- Operational surface: 4 databases to back up, migrate, and monitor instead of 2 — the `regions:migrate` wrapper command is the mitigation, make it mandatory in the deploy checklist.
+- Breaking existing admin bookmarks/links once `{region}` is added to the URL structure — acceptable since admins navigate from the dashboard, but flag it.
+- Audit for any stray `DB::connection('mysql')`/hardcoded-connection calls that would bypass the dynamic default-connection middleware (none found in this session's research, but re-check before shipping).
+
+**Verification:**
+- `DB::connection('grcawards_me_apac')->getPdo()` doesn't throw once the DB exists.
+- `php artisan regions:migrate` runs clean against fresh empty DBs for both new regions.
+- Seed one distinct dummy `Category` row per region DB; simulate an admin request with each `{region}` segment via `app()->handle($request)` in tinker and confirm each returns only its own region's row (isolation check).
+- Regression-check Africa/Europe admin flows still work unchanged after the route-segment change.
+
+---
+
+## Phase 2 — Standardized Award Catalogue (30 awards × 4 regions)
+
+**Goal:** Seed the fixed 8-category / 30-award catalogue (codes `OE01`–`IN03`) into all 4 region databases.
+
+**What changes:**
+- Migration: add `code` (string, e.g. `OE01`) and `is_judges_only` (boolean, default false) to `awards` (today's schema — `database/migrations/saved/2021_10_01_210829_create_awards_table.php:17-27` — has no such columns). `is_judges_only` implements "PS02/PS03/IN03 are 100%-judges" — this is a new **award-level** flag, distinct from the existing **category-level** `Category.is_non_voting_category`; don't conflate them.
+- `Award` model: add `code`, `is_judges_only` to `$fillable`.
+- `AwardCatalogueSeeder`, idempotent (upsert on `(award_program_id, code)`), run once per connection via the Phase 1 `regions:migrate`-style loop (or a parallel `regions:seed`).
+- **Do not retrofit codes onto the live 2026 Nairobi awards** — today's awards are free-text names with no code. Treat 2026 as a legacy edition displayed by name only in the Hall of Fame; only 2027+ editions use the coded catalogue.
+
+**Blocking open questions:** final confirmed award text per code if the source doc isn't the final version; eligibility cutoffs for Rising Star/Lifetime Achievement (Phase 0).
+
+**Verification:** `php -l`; per-region tinker check that `Award::on($connection)->count()` per program equals 30 and codes are unique within `(award_program_id, code)`.
+
+---
+
+## Phase 3 — 5-Criteria Weighted Judging Rubric
+
+**Goal:** Replace today's single aggregate judge score with 5 weighted criteria (typically 25/20/25/20/10%, 0–5 rated) rolling into the existing 0–100 scale `AwardResultsCalculator` expects.
+
+**Today:** `judges_votes` stores one `votes` value per `(judge, award, nominee)` — no per-criterion breakdown (confirmed; the old `awards_criterias`/`judges_criterias` scaffolding is vestigial/unused — leave it alone, don't extend it).
+
+**What changes:**
+- New tables (created in **every** region database via the Phase 1 migration wrapper): `award_rubric_criteria` (`award_id, label, weight_pct, sort_order`) and `judge_criterion_scores` (`judge_id, award_id, nominee_id, criterion_id, score[0-5], comment, timestamps`).
+- Keep `judges_votes.votes` as a cached rollup (recomputed whenever criterion scores are saved) so `AwardResultsCalculator` keeps a cheap read path.
+- **`AwardResultsCalculator::computeAwardResults()`** (`app/Services/AwardResultsCalculator.php:28-70`): the `/10` normalisation (`$judgesPct = round(($judgesAvg / 10) * 100, 2)`) assumed a 0–10 score. This divisor must change to match whatever scale the new rollup actually writes — this single line silently determines every ranking and podium on the site, so it needs an explicit before/after parity test, not just code review.
+- `is_judges_only` awards (Phase 2's flag) must make the calculator use 100%-judges / 0%-public weighting explicitly — not just rely on "zero votes happened to be cast," which today defaults `publicPct` to 0 anyway but isn't the same as "this award type never counts public votes."
+- Judge-facing voting UI (under `routes/judges.php:29-30`, `TopNomineesController`, `StoreNominessVotesController`) needs a 5-row scoring form instead of one field — the largest UI change in this phase.
+
+**Blocking open questions:** exact weights if any award deviates from 25/20/25/20/10; the public-vote normalisation formula (ties into the same rollup design).
+
+**Verification:** tinker — seed one award with 3 nominees and known per-criterion scores, call `computeAwardResults()`, assert `overall` matches a hand-calculated expected value; repeat for a judges-only award and confirm 100% judges weighting.
+
+---
+
+## Phase 4 — New Business Rules
+
+**Goal:** Enforce what nothing checks today: 70% minimum judging score to win, minimum 3 qualified nominees per competitive award, max 3 awards per nominee **per region**, documented tie-break order, award-withholding.
+
+**What changes:**
+- Extend `AwardResultsCalculator` (or a thin wrapping `AwardEligibilityEvaluator`) to flag `meets_threshold` per nominee and `withheld` on the award when <3 qualified nominees or nobody clears 70%.
+- Tie-break: codify "higher judging score wins" as a secondary sort key after `overall`; the doc's second step ("documented moderation") is inherently manual — surface flagged ties in the existing `AwardWinnerController` podium UI for admin attention rather than auto-resolving.
+- Max-3-per-nominee: enforce primarily at nomination submission time (Phase 5). **This rule is structurally simpler under per-region databases** — a nominee can only exist in one region's database at all, so there's no cross-region query needed, just a count within that region's connection.
+- Model "withheld" the same way `AwardDemotion` already models admin overrides: an append-only flag/event, not a silent mutation — consistent with the pattern already in this codebase.
+- Public pages that assume a winner always exists (`show_top_nominees`, `show_all_winners`) need an explicit "Award Withheld This Cycle" state.
+
+**Blocking open questions:** vote-normalisation formula (affects what "70%" means); confirm the 3-award cap is per-edition, not lifetime.
+
+**Verification:** tinker fixtures — an award with only 2 nominees (expect withheld), an award where the top scorer is under 70% (expect withheld despite 3+ nominees), a 4th-award attempt by one nominee in one region (expect rejection).
+
+---
+
+## Phase 5 — Public Nomination Portal (4-step wizard)
+
+**Goal:** Replace today's single-field, unvalidated "add nominee" with: region → category → award (with description/eligibility/criteria shown) → full submission + moderation queue.
+
+**Today, to extend not replace:** `POST add/new/nominee` → `LandingPageController::AddNewNominee()` (`:101-153`) is genuinely public (outside all auth middleware, confirmed via `routes/web.php:251`), takes only a hashid-encoded award id + bare `nominee_name`, dedupes case-insensitively by name within the sector, and writes straight into the live `Nominee` table — no nominator identity, no consent, no evidence, no moderation.
+
+**What changes:**
+- Give the public wizard routes the **same `{region}` + connection-switching middleware pattern** as admin (Phase 1), e.g. `nominate/{region}/category/{category}/...` — so this controller also needs no manual `::on()` calls; the session carries the chosen region through steps 2–4.
+- New tables (per region database): `nomination_submissions` (status pending/under_review/approved/rejected; nominee identity/type/org/sector/country; nominator contact; 150-word profile; 500–800 word statement; award/category refs), `nomination_achievements` (≥3 rows), `nomination_documents` (≤3 files), `nomination_consents` (third-party consent + accuracy/privacy declarations, timestamped).
+- File uploads: reuse the **only** upload convention in this codebase — Cloudinary (`AdminController::UploadFiles()`, `:23-39`, `cloudinary()->upload(...)->getSecurePath()`), storing URLs on `nomination_documents`, matching the existing `Gallery` model's `path/type` shape. No `Storage::disk`/S3 usage exists anywhere to extend instead.
+- Moderation queue: new admin screen listing pending `nomination_submissions`; approval is what *then* creates/updates the real `Nominee` row (reusing `AddNewNominee`'s existing dedupe logic) — this staging step is the moderation gate that's entirely missing today.
+- Third-party consent: if nominator ≠ nominee, hold the submission in a pending-consent sub-state with an emailed consent link to the nominee, before it reaches the moderation queue at all.
+
+**Recommend sub-phasing** given this is the largest net-new feature: 5a (schema + steps 1–3 picker UI) → 5b (step 4 form + validation) → 5c (moderation queue + approval pipeline) → 5d (third-party consent flow).
+
+**Blocking open questions:** 3-award cap enforcement details (Phase 4); SME definition for SME-scoped award eligibility text; nominee-type taxonomy if not fully specified.
+
+**Verification:** tinker end-to-end simulation through all 4 steps for one happy-path submission; explicit word-count boundary tests (149/150/151, 499/500/800/801 words).
+
+---
+
+## Phase 6 — Admin CRUD Completion
+
+**Goal:** Close gaps that block Phases 2–5 from being manageable day-to-day. (Region-awareness itself is already solved structurally by Phase 1's middleware — this phase is smaller than it would otherwise be.)
+
+**What changes:**
+- `SectorController` has no `updateSector` (only create/read/delete — the update slot exists only as commented-out dead code around line 90). Add it.
+- `AwardController` has the identical gap (dead code around line 98) — add `updateAward`, including the new `code`/`is_judges_only` fields.
+- Fix the confirmed bug in `AwardProgramsController::getAwardProgramDashboard()` (lines 29-37): three queries hardcode `award_program_id = 6` instead of using the resolved `$awp_id` — only "works" today by coincidence because 6 happens to be the current active program.
+- Award-activation versioning: `activateAwardProgram()/deactivateAwardProgram()` (lines ~97-127) just flip `status` in place with no history. Model this the same way `AwardDemotion` already models overrides — a new append-only `AwardActivationHistory` table (`award_program_id, action, admin_id, reason, created_at`) layered **alongside** the existing boolean flip (keep the flip for cheap "is this active" reads; add the log for "what happened and when"). Lives per-region-database, same as everything else under Option A.
+
+**Verification:** `php -l`; tinker-call `updateSector`/`updateAward` directly and confirm persistence; hit activate/deactivate via simulated request and confirm both the status flip and a new history row land.
+
+---
+
+## Phase 7 — Content, Navigation, and SEO Rewrite
+
+**Goal:** Rewrite About/History/Founder/Advisory Council/Vision-Mission-Values copy, FAQs, add Hall of Fame, restructure nav, add per-page SEO.
+
+**What changes:**
+- Nav (`resources/views/partials/voter/topbar_new_theme.blade.php`, currently 9 top-level items) → target IA: Home | About Us | Regional Editions | The Awards | Judges & Assessment | Nominees & Voting | Summits & Exhibitions | Sponsors & Partners | Hall of Fame | Media Centre | Contact Us. "Nairobi 2026" as a standalone item stops making sense once there are 4 parallel editions — "Regional Editions" becomes a landing page fanning out to each region (reading `config('regions')` from Phase 1).
+- Extend, don't rebuild: `about_the_award.blade.php`, `board_members.blade.php`, `past_winners.blade.php`, and this session's `all_winners.blade.php` (already has a working multi-region tab pattern — generalize from 2 tabs to 4, this is the natural base for "Hall of Fame & Historical Archive"), `top_nominees.blade.php`, `faqs.blade.php`.
+- SEO: check existing `resources/views/partials/voter/head.blade.php` (or layout) for current meta scaffolding before adding a new mechanism; add per-page-type title/description per the doc's table.
+
+**Blocking open questions:** founding year dispute and founder bio (Phase 0) — block only this phase's About/History copy, not nav mechanics; can proceed on placeholder copy.
+
+**Verification:** render each rewritten page via `app()->handle($request)` tinker simulation, confirm 200 + no blade errors; manually diff nav hrefs against the target IA.
+
+---
+
+## Phase 8 — Cycle Reopening & Cutover
+
+**Goal:** Open voting/nomination for 2027 per region, without reintroducing an unconditionally-open state.
+
+**Today:** `VotingClosed` and `JudgeVotingClosed` middleware (both added this session) are **unconditional hard redirects with no reopen flag**, covering public register/login/vote and the full judge-voting route group.
+
+**What changes:**
+- Replace the unconditional redirect with a per-`award_program` date-window or boolean flag (`voting_opens_at`/`voting_closes_at`, toggleable from Phase 6's admin screens), so 2026 stays permanently closed while each 2027 region opens independently on its own calendar.
+- Nominations get their own independent open/close window (nominate → judge → public-vote are sequential, not simultaneous, per the rubric).
+- Under Option A, this is naturally safer: 2026's closed state lives entirely in its own database and is structurally incapable of being affected by another region's window logic.
+- Confirm 2026 stays fully **readable** (Hall of Fame, All Winners) throughout — the middleware only ever gated writes.
+
+**Blocking open questions:** actual per-region 2027 dates/deadlines (Phase 0) — code can be written and tested against placeholder dates earlier, but can't go live without real ones.
+
+**Verification:** tinker-simulate both middleware paths before/at/after a configured window boundary, per region independently; confirm 2026 remains closed and readable throughout.
+
+---
+
+## Sequencing
+
+```
+Phase 0 (decisions, ongoing)
+   └─ Phase 1 (region DB expansion — blocks everything below)
+        ├─ Phase 2 (catalogue) ─┐
+        ├─ Phase 3 (rubric)     ├─→ Phase 4 (business rules) ─→ Phase 5 (nomination portal)
+        └─ Phase 6 (admin CRUD) ┘         (can mostly run parallel to 2/3/6)
+   Phase 7 (content/nav/SEO) — largely parallel to all of the above once nav targets agreed
+   Phase 8 (cutover) — last, needs real dates from Phase 0
+```
+
+## Critical files referenced throughout
+
+- `app/config/database.php` — region connections
+- `app/app/Services/AwardResultsCalculator.php` — scoring engine
+- `app/app/Http/Controllers/LandingPageController.php` — public region fan-out pages
+- `app/app/Http/Controllers/{Category,Sector,Award,AwardPrograms}Controller.php` — admin CRUD
+- `app/app/Models/{AwardProgram,Award,Nominee,JudgesVotes,AwardDemotion}.php`
+- `app/routes/web.php`, `app/routes/judges.php`
+- `app/resources/views/partials/voter/topbar_new_theme.blade.php` — nav
+- `app/resources/views/contents/voter/all_winners.blade.php` — Hall of Fame base

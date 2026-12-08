@@ -95,7 +95,7 @@
         <p class="header-title">Vote Summary Report</p>
         <p class="header-sub">{{ $awardProgram->name ?? 'Award Program' }} &middot; {{ $awardProgram->year ?? '' }}</p>
         <p class="header-meta">
-            Region: {{ $region === 'europe' ? 'Europe' : 'Africa' }} &nbsp;&bull;&nbsp;
+            Region: {{ $regionLabel }} &nbsp;&bull;&nbsp;
             {{ $categoriesCount }} Categories &nbsp;&bull;&nbsp; {{ $sectorsCount }} Sectors &nbsp;&bull;&nbsp;
             {{ $awardsCount }} Awards &nbsp;&bull;&nbsp; {{ $demotionsCount }} {{ \Illuminate\Support\Str::plural('Demotion', $demotionsCount) }} &nbsp;&bull;&nbsp;
             Generated {{ now()->format('d M Y, h:i A') }}
