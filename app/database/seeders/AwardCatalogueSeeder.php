@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Admin;
 use App\Models\Award;
 use App\Models\AwardProgram;
+use App\Models\AwardRubricCriterion;
 use App\Models\Category;
 use App\Models\Sector;
 use Illuminate\Database\Seeder;
@@ -14,15 +15,17 @@ class AwardCatalogueSeeder extends Seeder
 {
     /**
      * Seeds the standardized 2027 catalogue (8 categories, 30 coded awards,
-     * OE01-IN03) against whichever connection this seeder is invoked with
-     * (e.g. `php artisan db:seed --class=AwardCatalogueSeeder --database=grcawards_uk`).
+     * OE01-IN03, each with its 5-criterion weighted judging rubric) against
+     * whichever connection this seeder is invoked with (e.g. `php artisan
+     * db:seed --class=AwardCatalogueSeeder --database=grcawards_uk`).
      *
      * Idempotent: upserts the 2027 AwardProgram by (name, year), categories by
-     * (award_program_id, name), and awards by (award_program_id, code) — safe
-     * to re-run after editing catalogue copy without creating duplicates.
+     * (award_program_id, name), awards by (award_program_id, code), and rubric
+     * criteria by (award_id, sort_order) — safe to re-run after editing
+     * catalogue copy without creating duplicates.
      *
      * Deliberately does not touch the live 2026 award program or its awards,
-     * which have no codes and are not part of this catalogue.
+     * which have no codes/rubric and are not part of this catalogue.
      *
      * @return void
      */
@@ -73,6 +76,13 @@ class AwardCatalogueSeeder extends Seeder
                 }
 
                 $award->forceFill($attributes)->save();
+
+                foreach ($awardData['rubric'] as $criterionData) {
+                    AwardRubricCriterion::on($connection)->updateOrCreate(
+                        ['award_id' => $award->id, 'sort_order' => $criterionData['sort_order']],
+                        ['label' => $criterionData['label'], 'weight_pct' => $criterionData['weight_pct']]
+                    );
+                }
             }
         }
     }
@@ -87,6 +97,22 @@ class AwardCatalogueSeeder extends Seeder
     private function criteria(array $eligibility, string $whoCanBeNominated)
     {
         return 'Who can be nominated: ' . $whoCanBeNominated . "\n\nEligibility: " . implode('; ', $eligibility) . '.';
+    }
+
+    /**
+     * Every award in the source doc's catalogue uses the same 25/20/25/20/10
+     * weighting, with the 20% "quality of evidence" criterion worded
+     * identically everywhere — only areas 1, 2, 3 and 5 vary per award.
+     */
+    private function rubric(string $area1, string $area2, string $area3, string $area5)
+    {
+        return [
+            ['label' => $area1, 'weight_pct' => 25, 'sort_order' => 1],
+            ['label' => $area2, 'weight_pct' => 20, 'sort_order' => 2],
+            ['label' => $area3, 'weight_pct' => 25, 'sort_order' => 3],
+            ['label' => 'Quality and credibility of supporting evidence', 'weight_pct' => 20, 'sort_order' => 4],
+            ['label' => $area5, 'weight_pct' => 10, 'sort_order' => 5],
+        ];
     }
 
     private function categories()
@@ -105,6 +131,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Risk identification, assessment, monitoring and reporting',
                             'Internal controls and compliance assurance', 'Measurable improvements and ethical culture',
                         ], 'Private companies, financial institutions, public enterprises, non-profits and institutions across industries.'),
+                        'rubric' => $this->rubric(
+                            'Governance structure and leadership accountability',
+                            'Risk management and compliance effectiveness',
+                            'Measurable organisational achievements',
+                            'Ethical culture and sustainability'
+                        ),
                     ],
                     [
                         'code' => 'OE02',
@@ -115,6 +147,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Monitoring, detection and investigation', 'Escalation and reporting',
                             'Measurable control effectiveness and staff training',
                         ], 'Financial institutions, commercial organisations, regulated businesses, professional services and technology companies.'),
+                        'rubric' => $this->rubric(
+                            'Financial crime prevention strategy and governance',
+                            'Detection, prevention and investigation capabilities',
+                            'Demonstrable financial crime prevention outcomes',
+                            'Ethical conduct and continuous improvement'
+                        ),
                     ],
                     [
                         'code' => 'OE03',
@@ -125,6 +163,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Active regional operations', 'Defined governance and risk responsibilities',
                             'Proportionate controls', 'Measurable improvements relative to resources',
                         ], 'SMEs, start-ups and independent businesses across industries.'),
+                        'rubric' => $this->rubric(
+                            'Governance and risk ownership',
+                            'Proportionality and effectiveness of controls',
+                            'Business improvements and measurable achievements',
+                            'Ethical conduct and sustainable growth'
+                        ),
                     ],
                 ],
             ],
@@ -140,6 +184,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Regulatory authorisation where required', 'Credit, liquidity, operational and conduct risk controls',
                             'AML and KYC', 'Consumer protection and fair treatment', 'Internal assurance and responsible inclusion',
                         ], 'Banks, development banks, digital banks, microfinance institutions, credit unions, cooperatives and lenders.'),
+                        'rubric' => $this->rubric(
+                            'Banking governance and prudential risk management',
+                            'Financial crime prevention and regulatory compliance',
+                            'Customer protection and measurable performance',
+                            'Ethical banking and financial inclusion'
+                        ),
                     ],
                     [
                         'code' => 'SE02',
@@ -150,6 +200,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Insurance fraud prevention', 'Policyholder protection and complaints management',
                             'Regulatory compliance and assurance',
                         ], 'Life and general insurers, reinsurers, brokers and intermediaries.'),
+                        'rubric' => $this->rubric(
+                            'Insurance governance and risk management',
+                            'Fraud prevention and regulatory compliance',
+                            'Policyholder protection and measurable outcomes',
+                            'Ethics and sustainable insurance practices'
+                        ),
                     ],
                     [
                         'code' => 'SE03',
@@ -160,6 +216,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Market, liquidity and operational risk controls', 'Financial crime and investor due diligence',
                             'Transparent disclosures and beneficiary protection',
                         ], 'Asset managers, investment firms, fund managers, wealth managers, pension administrators, custodians and securities firms.'),
+                        'rubric' => $this->rubric(
+                            'Investment governance and fiduciary accountability',
+                            'Risk management and regulatory compliance',
+                            'Investor and beneficiary protection outcomes',
+                            'Transparency and responsible investment'
+                        ),
                     ],
                     [
                         'code' => 'SE04',
@@ -170,6 +232,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Transaction monitoring and fraud prevention', 'AML, sanctions and digital asset risk controls',
                             'Cybersecurity, privacy and consumer protection', 'Operational services with results',
                         ], 'FinTech, payment providers, mobile money, e-money institutions, blockchain businesses, digital asset custodians, exchanges and VASPs.'),
+                        'rubric' => $this->rubric(
+                            'Digital financial risk governance',
+                            'Financial crime prevention and regulatory controls',
+                            'Innovation, consumer protection and measurable outcomes',
+                            'Responsible technology and business conduct'
+                        ),
                     ],
                     [
                         'code' => 'SE05',
@@ -180,6 +248,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Patient and research data protection', 'Ethical procurement and anti-bribery',
                             'Quality assurance and regulatory compliance', 'Measurable safety or performance improvements',
                         ], 'Hospitals, healthcare providers, pharmaceuticals, medical devices, laboratories, biotechnology and health technology.'),
+                        'rubric' => $this->rubric(
+                            'Clinical, product and organisational governance',
+                            'Regulatory compliance and ethical procurement',
+                            'Safety, quality and measurable performance outcomes',
+                            'Patient protection and ethical practices'
+                        ),
                     ],
                     [
                         'code' => 'SE06',
@@ -190,6 +264,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Anti-bribery and corruption', 'Supplier due diligence', 'Continuity and resilience',
                             'Sustainable business practices',
                         ], 'Oil and gas, renewables, electricity, water utilities, mining and related operators.'),
+                        'rubric' => $this->rubric(
+                            'Operational and environmental governance',
+                            'Regulatory compliance and supply chain integrity',
+                            'Safety, resilience and measurable outcomes',
+                            'Responsible resource management'
+                        ),
                     ],
                     [
                         'code' => 'SE07',
@@ -199,6 +279,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Technology governance', 'Cybersecurity and data protection', 'Regulatory compliance',
                             'Digital supply chain risk management', 'Responsible development', 'Service reliability and resilience',
                         ], 'Telecom operators, software companies, cloud providers, data centres, digital platforms and cybersecurity businesses.'),
+                        'rubric' => $this->rubric(
+                            'Technology governance and digital risk management',
+                            'Cybersecurity, privacy and regulatory compliance',
+                            'Innovation, reliability and measurable outcomes',
+                            'Digital ethics and responsible technology'
+                        ),
                     ],
                     [
                         'code' => 'SE08',
@@ -209,6 +295,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Responsible procurement and third-party checks', 'Fraud and anti-corruption controls',
                             'Applicable regulatory compliance', 'Measurable improvements',
                         ], 'Manufacturing, engineering, construction, infrastructure, aviation, maritime, logistics, agriculture, retail, hospitality, real estate and professional services.'),
+                        'rubric' => $this->rubric(
+                            'Sector-specific governance and operational risk management',
+                            'Regulatory compliance and procurement integrity',
+                            'Quality, safety and measurable business outcomes',
+                            'Ethical and sustainable business practices'
+                        ),
                     ],
                 ],
             ],
@@ -225,6 +317,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Sound technical knowledge', 'Organisational or industry improvements',
                             'Ethical conduct and professional development',
                         ], 'GRC practitioners, risk managers, compliance officers, regulatory affairs and assurance professionals.'),
+                        'rubric' => $this->rubric(
+                            'Professional expertise and technical competence',
+                            'Innovation and practical implementation',
+                            'Measurable individual contributions',
+                            'Professional ethics and continuous development'
+                        ),
                     ],
                     [
                         'code' => 'IL02',
@@ -235,6 +333,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Board and stakeholder engagement', 'Measurable governance or control improvements',
                             'Team development and ethical leadership',
                         ], 'CROs, CCOs, governance directors, heads of GRC and senior assurance leaders.'),
+                        'rubric' => $this->rubric(
+                            'Strategic leadership and vision',
+                            'Governance transformation and stakeholder engagement',
+                            'Measurable organisational and industry impact',
+                            'Ethical leadership and talent development'
+                        ),
                     ],
                     [
                         'code' => 'IL03',
@@ -245,6 +349,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Oversight of monitoring, investigations and reporting', 'Measurable control improvements',
                             'Lawful and ethical practice',
                         ], 'MLROs, heads of financial crime, fraud leaders, sanctions specialists, forensic leaders and senior investigators.'),
+                        'rubric' => $this->rubric(
+                            'Strategic leadership and financial crime expertise',
+                            'Prevention, detection and investigation effectiveness',
+                            'Measurable professional and institutional outcomes',
+                            'Ethics, accountability and professional development'
+                        ),
                     ],
                     [
                         'code' => 'IL04',
@@ -254,6 +364,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Relevant achievements', 'Individual contribution', 'Leadership, influence or innovation',
                             'Measurable impact', 'Ethical conduct; mentorship encouraged, not mandatory',
                         ], 'Women in governance, risk, compliance, internal control, regulatory affairs and assurance across industries.'),
+                        'rubric' => $this->rubric(
+                            'Professional expertise and leadership',
+                            'Strategic contribution and innovation',
+                            'Measurable organisational or industry impact',
+                            'Professional integrity and advancement of opportunity'
+                        ),
                     ],
                     [
                         'code' => 'IL05',
@@ -263,6 +379,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Relevant experience', 'Individual prevention or investigation contributions',
                             'Leadership or technical innovation', 'Measurable effectiveness', 'Lawful and ethical practice',
                         ], 'Women in AML, CTF, sanctions, fraud, forensic investigations, intelligence and anti-corruption.'),
+                        'rubric' => $this->rubric(
+                            'Financial crime expertise and professional leadership',
+                            'Innovation and effectiveness of interventions',
+                            'Measurable prevention or investigation outcomes',
+                            'Professional integrity and industry contribution'
+                        ),
                     ],
                     [
                         'code' => 'IL06',
@@ -272,6 +394,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Relevant audit experience', 'Risk-based assurance activities', 'Independence and objectivity',
                             'Measurable control improvements', 'Stakeholder communication and remediation monitoring',
                         ], 'Internal auditors, chief audit executives, IT auditors and risk or compliance assurance practitioners.'),
+                        'rubric' => $this->rubric(
+                            'Professional competence and audit methodology',
+                            'Independence, objectivity and assurance quality',
+                            'Measurable governance and control improvements',
+                            'Professional ethics and continuous development'
+                        ),
                     ],
                     [
                         'code' => 'IL07',
@@ -282,6 +410,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Achievements relative to career stage', 'Initiative and problem-solving',
                             'Continuous learning and leadership potential',
                         ], 'Graduates, analysts, junior practitioners and career transitioners.'),
+                        'rubric' => $this->rubric(
+                            'Professional development and technical potential',
+                            'Initiative, innovation and problem-solving',
+                            'Measurable early-career achievements',
+                            'Professional integrity and leadership potential'
+                        ),
                     ],
                 ],
             ],
@@ -298,6 +432,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Measurable improvements', 'Cybersecurity and privacy', 'Customer support and product governance',
                             'Responsible AI where applicable',
                         ], 'GRC software, RegTech, risk intelligence, AML, screening, fraud, identity and monitoring providers.'),
+                        'rubric' => $this->rubric(
+                            'Product capabilities and innovation',
+                            'Security, integration and implementation effectiveness',
+                            'Verified customer outcomes and business impact',
+                            'Responsible technology and product governance'
+                        ),
                     ],
                     [
                         'code' => 'SP02',
@@ -307,6 +447,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Established advisory services', 'Relevant expertise', 'Completed engagements',
                             'Independence and confidentiality', 'Client satisfaction and measurable results',
                         ], 'Management consultancies, GRC specialists, forensic and risk advisory firms.'),
+                        'rubric' => $this->rubric(
+                            'Advisory expertise and professional quality',
+                            'Delivery methodology and client engagement',
+                            'Measurable client outcomes',
+                            'Professional independence and ethical conduct'
+                        ),
                     ],
                     [
                         'code' => 'SP03',
@@ -317,6 +463,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Industry-relevant curricula and assessment', 'Successful delivery',
                             'Measurable learning outcomes',
                         ], 'Universities, professional institutes, certification bodies, corporate and online training providers.'),
+                        'rubric' => $this->rubric(
+                            'Curriculum quality and industry relevance',
+                            'Training delivery and educational quality assurance',
+                            'Measurable learner and professional outcomes',
+                            'Accessibility and educational integrity'
+                        ),
                     ],
                     [
                         'code' => 'SP04',
@@ -327,6 +479,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Candidate assessment methodology', 'Fair recruitment, privacy and employment ethics',
                             'Positive client and candidate outcomes',
                         ], 'Recruitment agencies, executive search, staffing and talent development organisations.'),
+                        'rubric' => $this->rubric(
+                            'Specialist industry knowledge and recruitment capability',
+                            'Candidate assessment and service quality',
+                            'Measurable client and candidate outcomes',
+                            'Ethical recruitment and inclusive talent development'
+                        ),
                     ],
                 ],
             ],
@@ -343,6 +501,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Procurement and financial controls', 'Anti-corruption measures',
                             'Measurable service or institutional improvements',
                         ], 'Ministries, agencies, local authorities, departments, state-owned enterprises and public bodies.'),
+                        'rubric' => $this->rubric(
+                            'Institutional governance and public accountability',
+                            'Procurement integrity and internal control effectiveness',
+                            'Measurable public service and institutional outcomes',
+                            'Transparency and ethical stewardship'
+                        ),
                     ],
                     [
                         'code' => 'PS02',
@@ -354,6 +518,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Verified outcomes',
                         ], 'Police, FIUs, anti-corruption commissions, economic crime agencies, customs and authorised investigators.'),
                         'is_judges_only' => true,
+                        'rubric' => $this->rubric(
+                            'Investigative governance and institutional accountability',
+                            'Investigation effectiveness and professional standards',
+                            'Verified prevention, enforcement or institutional outcomes',
+                            'Ethics, legality and procedural integrity'
+                        ),
                     ],
                     [
                         'code' => 'PS03',
@@ -365,6 +535,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Measurable market or consumer outcomes',
                         ], 'Central banks, securities, insurance, pension, privacy and competition authorities and statutory supervisors.'),
                         'is_judges_only' => true,
+                        'rubric' => $this->rubric(
+                            'Regulatory strategy and risk-based supervision',
+                            'Transparency, proportionality and supervisory effectiveness',
+                            'Measurable regulatory and market outcomes',
+                            'Institutional independence and integrity'
+                        ),
                     ],
                 ],
             ],
@@ -380,6 +556,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Relevant contributions', 'Published work or educational campaigns', 'Accuracy and independence',
                             'Audience engagement', 'Meaningful educational or societal impact',
                         ], 'Journalists, publishers, authors, academics, researchers, influencers, podcasters, associations, NGOs and advocates.'),
+                        'rubric' => $this->rubric(
+                            'Content quality, accuracy and professional relevance',
+                            'Thought leadership, accessibility and engagement',
+                            'Measurable educational or societal impact',
+                            'Editorial independence and ethical communication'
+                        ),
                     ],
                 ],
             ],
@@ -396,6 +578,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Team governance and accountability', 'Control or operational improvements',
                             'Measurable outcomes', 'Professional development and ethics',
                         ], 'GRC, risk, AML, fraud, sanctions, monitoring, investigation, audit, cyber risk and multidisciplinary teams.'),
+                        'rubric' => $this->rubric(
+                            'Team governance, collaboration and professional capability',
+                            'Innovation and operational effectiveness',
+                            'Measurable collective achievements',
+                            'Team culture, integrity and professional development'
+                        ),
                     ],
                 ],
             ],
@@ -412,6 +600,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Measurable improvements', 'Technology risk and data protection',
                             'Human oversight and model governance where applicable', 'Ethical implementation',
                         ], 'Individuals, organisations and teams implementing responsible technology and digital innovation.'),
+                        'rubric' => $this->rubric(
+                            'Innovation, technical quality and strategic relevance',
+                            'Security, governance and implementation effectiveness',
+                            'Measurable risk reduction or transformation outcomes',
+                            'Responsible technology and ethical innovation'
+                        ),
                     ],
                     [
                         'code' => 'IN02',
@@ -422,6 +616,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Relevant environmental, social, operational and third-party controls', 'Measurable improvements',
                             'Transparent reporting and safeguards against misleading claims',
                         ], 'Organisations and teams in public, private and non-profit sectors.'),
+                        'rubric' => $this->rubric(
+                            'Strategic governance and initiative relevance',
+                            'Implementation, risk management and control effectiveness',
+                            'Measurable sustainability or resilience outcomes',
+                            'Ethical stewardship and long-term value'
+                        ),
                     ],
                     [
                         'code' => 'IN03',
@@ -433,6 +633,12 @@ class AwardCatalogueSeeder extends Seeder
                             'Established ethical leadership; career-wide assessment',
                         ], 'Distinguished executives, regulators, policymakers, academics, pioneers and professional leaders.'),
                         'is_judges_only' => true,
+                        'rubric' => $this->rubric(
+                            'Sustained distinguished professional service',
+                            'Contribution to institutional and industry development',
+                            'Lasting professional and societal impact',
+                            'Professional integrity and ethical legacy'
+                        ),
                     ],
                 ],
             ],

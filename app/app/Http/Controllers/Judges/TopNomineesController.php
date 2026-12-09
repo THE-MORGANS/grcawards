@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Judges;
 
 use App\Http\Controllers\Controller;
 use App\Models\Award;
+use App\Models\AwardRubricCriterion;
 use App\Models\JudgeAuditLog;
+use App\Models\JudgeCriterionScore;
 use App\Models\JudgeFeedbackSurvey;
 use App\Models\JudgesVotes;
 use App\Models\Nominee;
@@ -47,6 +49,13 @@ class TopNomineesController extends Controller
                 ->get()
                 ->groupBy('nominee_id');
 
+            // Phase 3: awards seeded from the 2027 catalogue carry a 5-criterion
+            // rubric; awards left over from before (the live 2026 edition) don't,
+            // and keep scoring via the original single 1-10 field below.
+            $criteria = AwardRubricCriterion::where('award_id', $award->id)
+                ->orderBy('sort_order')
+                ->get();
+
             $categories[] = [
                 'award' => $award,
                 'sector' => $award->sector?->name ?? 'Uncategorised',
@@ -54,6 +63,7 @@ class TopNomineesController extends Controller
                 'already_voted' => $myVotes->isNotEmpty(),
                 'my_votes' => $myVotes,
                 'evidence' => $evidence,
+                'criteria' => $criteria,
             ];
         }
 
@@ -74,7 +84,6 @@ class TopNomineesController extends Controller
     public function SubmitVote(Request $request, $award_program_id)
     {
         $award_id = (int) $request->award_id;
-        $scores = (array) $request->input('scores', []);
         $comments = (array) $request->input('comments', []);
         $judgeId = auth('admin')->id();
 
@@ -82,6 +91,14 @@ class TopNomineesController extends Controller
             $request->session()->flash('danger', 'You have already voted for this award.');
             return redirect()->back();
         }
+
+        $criteria = AwardRubricCriterion::where('award_id', $award_id)->orderBy('sort_order')->get();
+
+        if ($criteria->isNotEmpty()) {
+            return $this->submitRubricVote($request, $award_id, $award_program_id, $judgeId, $criteria, $comments);
+        }
+
+        $scores = (array) $request->input('scores', []);
 
         foreach ($scores as $nomineeId => $score) {
             $score = trim((string) $score);
@@ -112,6 +129,87 @@ class TopNomineesController extends Controller
                 'nominee_id' => $nomineeId,
                 'nominee_name' => Nominee::find($nomineeId)?->name,
                 'votes' => $score !== '' ? $score : null,
+                'comment' => $comment !== '' ? $comment : null,
+            ]);
+        }
+
+        $awardProgramId = Hashids::connection('awardProgram')->decode($award_program_id)[0] ?? null;
+        JudgeAuditLog::record(auth('admin')->user(), 'vote', $award_id, $awardProgramId);
+
+        $request->session()->flash('success', 'Your vote has been submitted successfully.');
+        return redirect()->back();
+    }
+
+    /**
+     * Phase 3's 5-criterion rubric path, kept separate from the legacy
+     * single-score SubmitVote body above rather than threading an if/else
+     * through it — the validation and persistence shapes genuinely differ
+     * (one score per nominee vs. one score per nominee per criterion).
+     *
+     * Same "score everything, or comment instead" semantics as the legacy
+     * path: a nominee needs either all criteria scored 0-5, or a comment
+     * explaining why they weren't (never a partial set of criteria).
+     */
+    private function submitRubricVote(Request $request, int $award_id, $award_program_id, $judgeId, $criteria, array $comments)
+    {
+        $criterionScores = (array) $request->input('criterion_scores', []);
+
+        foreach ($criterionScores as $nomineeId => $scores) {
+            $scores = array_filter((array) $scores, fn ($s) => trim((string) $s) !== '');
+            $comment = trim((string) ($comments[$nomineeId] ?? ''));
+            $nomineeName = Nominee::find($nomineeId)?->name ?? "nominee #$nomineeId";
+
+            if (empty($scores) && $comment === '') {
+                $request->session()->flash('danger', "Please score or add a comment for $nomineeName before submitting.");
+                return redirect()->back()->withInput();
+            }
+
+            if (!empty($scores) && count($scores) < $criteria->count()) {
+                $request->session()->flash('danger', "Please score every criterion for $nomineeName, or clear all scores and add a comment instead.");
+                return redirect()->back()->withInput();
+            }
+
+            foreach ($scores as $criterionId => $score) {
+                if (!ctype_digit((string) $score) || (int) $score < 0 || (int) $score > 5) {
+                    $request->session()->flash('danger', "Scores for $nomineeName must be between 0 and 5.");
+                    return redirect()->back()->withInput();
+                }
+            }
+        }
+
+        foreach ($criterionScores as $nomineeId => $scores) {
+            $scores = array_filter((array) $scores, fn ($s) => trim((string) $s) !== '');
+            $comment = trim((string) ($comments[$nomineeId] ?? ''));
+            $cachedVotes = null;
+
+            if (!empty($scores)) {
+                $rollupPct = 0;
+
+                foreach ($criteria as $criterion) {
+                    $score = (int) $scores[$criterion->id];
+                    $rollupPct += ($score / 5) * $criterion->weight_pct;
+
+                    JudgeCriterionScore::create([
+                        'judge_id' => $judgeId,
+                        'award_id' => $award_id,
+                        'nominee_id' => $nomineeId,
+                        'criterion_id' => $criterion->id,
+                        'score' => $score,
+                    ]);
+                }
+
+                // Rescale the 0-100 rubric rollup back down to the legacy 0-10
+                // scale so AwardResultsCalculator's /10 formula needs no
+                // changes — see the comment on computeAwardResults().
+                $cachedVotes = round($rollupPct / 10, 2);
+            }
+
+            JudgesVotes::create([
+                'judge_id' => $judgeId,
+                'award_id' => $award_id,
+                'nominee_id' => $nomineeId,
+                'nominee_name' => Nominee::find($nomineeId)?->name,
+                'votes' => $cachedVotes,
                 'comment' => $comment !== '' ? $comment : null,
             ]);
         }

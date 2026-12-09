@@ -3,3 +3,10 @@ app/app/Models/Award.php
 app/app/Console/Commands/SeedAwardCatalogue.php
 app/database/migrations/2026_12_09_064016_add_code_and_is_judges_only_to_awards_table.php
 app/database/seeders/AwardCatalogueSeeder.php
+app/database/migrations/2026_12_09_070000_create_award_rubric_criteria_table.php
+app/database/migrations/2026_12_09_070001_create_judge_criterion_scores_table.php
+app/app/Models/AwardRubricCriterion.php
+app/app/Models/JudgeCriterionScore.php
+app/app/Services/AwardResultsCalculator.php
+app/app/Http/Controllers/Judges/TopNomineesController.php
+app/resources/views/contents/admin/judge/top_nominees.blade.php

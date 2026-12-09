@@ -217,7 +217,13 @@
                                         <th>Nominee Name</th>
                                         <th style="width: 12%">Public Votes</th>
                                         <th style="width: 10%">You Voted</th>
-                                        <th style="width: 12%">Score (1-10)</th>
+                                        <th style="width: 12%">
+                                            @if ($category['criteria']->isNotEmpty())
+                                                Rubric Score
+                                            @else
+                                                Score (1-10)
+                                            @endif
+                                        </th>
                                         <th style="width: 15%">Comment</th>
                                     </tr>
                                 </thead>
@@ -318,6 +324,34 @@
                                             @endif
                                         </td>
                                         <td>
+                                            @if ($category['criteria']->isNotEmpty())
+                                            @php
+                                                $oldCriterionScores = old('criterion_scores.'.$nominee->nominee_id, []);
+                                                $filledCount = collect($oldCriterionScores)->filter(fn ($s) => trim((string) $s) !== '')->count();
+                                            @endphp
+                                            <div class="d-flex align-items-center gap-1">
+                                                @foreach ($category['criteria'] as $criterion)
+                                                <input type="hidden"
+                                                    name="criterion_scores[{{ $nominee->nominee_id }}][{{ $criterion->id }}]"
+                                                    id="criterion-score-{{ $category['award']->id }}-{{ $nominee->nominee_id }}-{{ $criterion->id }}"
+                                                    class="criterion-score-input"
+                                                    value="{{ $oldCriterionScores[$criterion->id] ?? '' }}">
+                                                @endforeach
+                                                <button type="button" class="btn btn-sm btn-outline-secondary comment-btn rubric-score-btn {{ $filledCount === $category['criteria']->count() ? 'has-comment' : '' }}"
+                                                    data-award-id="{{ $category['award']->id }}"
+                                                    data-nominee-id="{{ $nominee->nominee_id }}"
+                                                    data-nominee-name="{{ $nominee->nominee?->name }}"
+                                                    data-criteria='{{ $category['criteria']->map(fn ($c) => ['id' => $c->id, 'label' => $c->label, 'weight_pct' => $c->weight_pct])->toJson() }}'
+                                                    onClick="openRubricModal(this)"
+                                                    @if($category['already_voted']) disabled @endif>
+                                                    <i class="mdi mdi-{{ $filledCount === $category['criteria']->count() ? 'check-circle-outline' : 'star-outline' }} me-1"></i>
+                                                    {{ $filledCount === $category['criteria']->count() ? 'Scored' : 'Score Nominee' }}
+                                                </button>
+                                                <button type="button" class="clear-btn" title="Clear score" onClick="clearRubricScore(this)" @if($category['already_voted']) disabled @endif>
+                                                    <i class="mdi mdi-close-circle-outline"></i>
+                                                </button>
+                                            </div>
+                                            @else
                                             <div class="d-flex align-items-center gap-1">
                                                 <select name="scores[{{ $nominee->nominee_id }}]" id="score-{{ $category['award']->id }}-{{ $nominee->nominee_id }}" class="form-select form-select-sm score-select" @if($category['already_voted']) disabled @endif>
                                                     <option value="">Select</option>
@@ -329,6 +363,7 @@
                                                     <i class="mdi mdi-close-circle-outline"></i>
                                                 </button>
                                             </div>
+                                            @endif
                                         </td>
                                         <td>
                                             <input type="hidden" name="comments[{{ $nominee->nominee_id }}]" id="comment-input-{{ $category['award']->id }}-{{ $nominee->nominee_id }}" class="comment-input" value="{{ $oldComment }}">
@@ -441,6 +476,30 @@
         </div>
     </div>
 </div>
+
+<!-- Rubric Score Modal -->
+<div class="modal fade" id="rubricModal" tabindex="-1" aria-labelledby="rubricModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="rubricModalLabel">Score Nominee</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h6 id="rubricModalNomineeName" class="mb-3 fw-bold"></h6>
+                <div id="rubricCriteriaRows"></div>
+                <div class="d-flex justify-content-between align-items-center mt-3 pt-2" style="border-top: 1px solid #eef2f7;">
+                    <span class="text-muted small">Weighted overall</span>
+                    <strong id="rubricOverallPreview">&mdash;</strong>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onClick="saveRubricScore()">Save Scores</button>
+            </div>
+        </div>
+    </div>
+</div>
 @endsection
 
 @section('scripts')
@@ -519,6 +578,116 @@ function clearScore(button) {
     updateRowState(row);
 }
 
+let currentRubricTarget = null;
+
+function rubricOverallPct(criteria, scores) {
+    let total = 0;
+    criteria.forEach(function (c) {
+        const s = scores[c.id];
+        if (s !== '' && s !== undefined) total += (Number(s) / 5) * c.weight_pct;
+    });
+    return Math.round(total * 100) / 100;
+}
+
+function openRubricModal(element) {
+    const awardId = element.getAttribute('data-award-id');
+    const nomineeId = element.getAttribute('data-nominee-id');
+    const nomineeName = element.getAttribute('data-nominee-name');
+    const criteria = JSON.parse(element.getAttribute('data-criteria'));
+    currentRubricTarget = { awardId, nomineeId, criteria };
+
+    document.getElementById('rubricModalNomineeName').innerText = nomineeName;
+
+    const rows = document.getElementById('rubricCriteriaRows');
+    rows.innerHTML = '';
+
+    criteria.forEach(function (c) {
+        const hidden = document.getElementById(`criterion-score-${awardId}-${nomineeId}-${c.id}`);
+        const current = hidden ? hidden.value : '';
+
+        const row = document.createElement('div');
+        row.className = 'mb-2';
+        row.innerHTML = `
+            <label class="form-label small mb-1">${c.label} <span class="text-muted">(${c.weight_pct}%)</span></label>
+            <select class="form-select form-select-sm rubric-criterion-select" data-criterion-id="${c.id}">
+                <option value="">Select (0-5)</option>
+                ${[0, 1, 2, 3, 4, 5].map(function (i) {
+                    return `<option value="${i}" ${String(current) === String(i) ? 'selected' : ''}>${i}</option>`;
+                }).join('')}
+            </select>`;
+        rows.appendChild(row);
+    });
+
+    updateRubricPreview();
+    rows.querySelectorAll('.rubric-criterion-select').forEach(function (select) {
+        select.addEventListener('change', updateRubricPreview);
+    });
+
+    const myModal = new bootstrap.Modal(document.getElementById('rubricModal'));
+    myModal.show();
+}
+
+function updateRubricPreview() {
+    if (!currentRubricTarget) return;
+    const scores = {};
+    document.querySelectorAll('#rubricCriteriaRows .rubric-criterion-select').forEach(function (select) {
+        scores[select.getAttribute('data-criterion-id')] = select.value;
+    });
+    const allFilled = currentRubricTarget.criteria.every(function (c) { return scores[c.id] !== ''; });
+    document.getElementById('rubricOverallPreview').innerText = allFilled
+        ? rubricOverallPct(currentRubricTarget.criteria, scores) + '%'
+        : '—';
+}
+
+function saveRubricScore() {
+    if (!currentRubricTarget) return;
+    const { awardId, nomineeId, criteria } = currentRubricTarget;
+
+    const scores = {};
+    document.querySelectorAll('#rubricCriteriaRows .rubric-criterion-select').forEach(function (select) {
+        scores[select.getAttribute('data-criterion-id')] = select.value;
+    });
+
+    const filledCount = criteria.filter(function (c) { return scores[c.id] !== ''; }).length;
+    if (filledCount !== 0 && filledCount !== criteria.length) {
+        toastr.options = { "closeButton": true, "progressBar": true, "preventDuplicates": true };
+        toastr.error('Please score every criterion, or leave all of them blank and add a comment instead.');
+        return;
+    }
+
+    criteria.forEach(function (c) {
+        const hidden = document.getElementById(`criterion-score-${awardId}-${nomineeId}-${c.id}`);
+        if (hidden) hidden.value = scores[c.id];
+    });
+
+    const btn = document.querySelector(`.rubric-score-btn[data-award-id="${awardId}"][data-nominee-id="${nomineeId}"]`);
+    if (btn) {
+        if (filledCount === criteria.length) {
+            btn.classList.add('has-comment');
+            btn.innerHTML = '<i class="mdi mdi-check-circle-outline me-1"></i> Scored';
+        } else {
+            btn.classList.remove('has-comment');
+            btn.innerHTML = '<i class="mdi mdi-star-outline me-1"></i> Score Nominee';
+        }
+    }
+
+    bootstrap.Modal.getInstance(document.getElementById('rubricModal')).hide();
+    if (btn) updateRowState(btn.closest('tr.nominee-row'));
+}
+
+function clearRubricScore(button) {
+    const row = button.closest('tr.nominee-row');
+    row.querySelectorAll('input.criterion-score-input').forEach(function (input) {
+        input.value = '';
+    });
+    const btn = row.querySelector('.rubric-score-btn');
+    if (btn) {
+        btn.classList.remove('has-comment');
+        btn.innerHTML = '<i class="mdi mdi-star-outline me-1"></i> Score Nominee';
+    }
+    updateRowState(row);
+}
+
 function clearComment(button) {
     const row = button.closest('tr.nominee-row');
     const commentInput = row.querySelector('input.comment-input');
@@ -541,6 +710,21 @@ function clearComment(button) {
 function updateRowState(row) {
     if (!row) return;
     const select = row.querySelector('select.score-select');
+    const rubricInputs = row.querySelectorAll('input.criterion-score-input');
+
+    if (rubricInputs.length) {
+        const rubricBtn = row.querySelector('.rubric-score-btn');
+        if (rubricBtn && rubricBtn.disabled) {
+            row.classList.remove('row-incomplete');
+            return;
+        }
+        const filledCount = Array.from(rubricInputs).filter(function (i) { return i.value !== ''; }).length;
+        const hasScore = filledCount === rubricInputs.length;
+        const hasComment = row.querySelector('input.comment-input').value.trim() !== '';
+        row.classList.toggle('row-incomplete', !hasScore && !hasComment);
+        return;
+    }
+
     if (select.disabled) {
         row.classList.remove('row-incomplete');
         return;

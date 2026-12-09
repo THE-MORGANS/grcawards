@@ -13,9 +13,21 @@ class AwardResultsCalculator
 {
     /**
      * Overall Score = (Judges' Avg / 10 x 75%) + (Public Vote Share x 25%),
-     * computed per nominee within a single award. Nominees with no judge
-     * score and/or no public votes simply score 0% on that side rather
-     * than being excluded.
+     * computed per nominee within a single award — except `is_judges_only`
+     * awards (Phase 3, e.g. PS02/PS03/IN03), which score 100% on judges and
+     * ignore public votes entirely, even if some happen to exist. Nominees
+     * with no judge score and/or no public votes simply score 0% on that
+     * side rather than being excluded.
+     *
+     * `judges_avg` is always read as a 0-10 scale here, regardless of
+     * whether it came from legacy single-score judges_votes rows or from
+     * Phase 3's 5-criterion rubric. The rubric's natural output is a 0-100
+     * weighted percentage (score/5 x weight, summed); TopNomineesController
+     * deliberately rescales that back down (/10) before caching it onto
+     * judges_votes.votes, specifically so this formula never has to know
+     * which scoring path produced the number. If that caching convention
+     * ever changes, this /10 must change with it — this line decides every
+     * ranking and podium on the site.
      *
      * Shared by the admin Award Winners pages (AwardWinnerController) and the
      * public Top 3 Finalists page (LandingPageController) so both always show
@@ -50,7 +62,9 @@ class AwardResultsCalculator
 
         $totalPublicVotes = (int) $publicCounts->sum();
 
-        $results = $nominees->map(function ($nominee) use ($judgesVotes, $publicCounts, $totalPublicVotes) {
+        $judgesOnly = (bool) $award->is_judges_only;
+
+        $results = $nominees->map(function ($nominee) use ($judgesVotes, $publicCounts, $totalPublicVotes, $judgesOnly) {
             $rows = $judgesVotes->get($nominee->id, collect());
             $numeric = $rows->filter(fn ($v) => is_numeric($v->votes));
             $judgesAvg = $numeric->count() ? round($numeric->avg(fn ($v) => (float) $v->votes), 2) : null;
@@ -59,7 +73,13 @@ class AwardResultsCalculator
             $publicCount = (int) ($publicCounts[$nominee->id] ?? 0);
             $publicPct = $totalPublicVotes > 0 ? round(($publicCount / $totalPublicVotes) * 100, 2) : 0;
 
-            $overall = round(($judgesPct * 0.75) + ($publicPct * 0.25), 2);
+            // Judges-only awards (Phase 2's is_judges_only flag, e.g. PS02/PS03/
+            // IN03) are 100% judges by design, not just "0% public because no
+            // public votes happened to be cast" — so public votes, even if some
+            // exist (e.g. a stale UI path), are never weighted in here.
+            $overall = $judgesOnly
+                ? $judgesPct
+                : round(($judgesPct * 0.75) + ($publicPct * 0.25), 2);
 
             return [
                 'nominee_id' => $nominee->id,
@@ -69,6 +89,7 @@ class AwardResultsCalculator
                 'judges_pct' => $judgesPct,
                 'public_votes' => $publicCount,
                 'public_pct' => $publicPct,
+                'judges_only' => $judgesOnly,
                 'overall' => $overall,
             ];
         })->sortByDesc('overall')->values();
