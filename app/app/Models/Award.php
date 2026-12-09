@@ -12,7 +12,7 @@ class Award extends Model
 
     protected $table = "awards";
 
-    protected $fillable = ['name', 'sector_id','award_program_id', 'name', 'description', 'criteria'];
+    protected $fillable = ['name', 'sector_id','award_program_id', 'name', 'description', 'criteria', 'code', 'is_judges_only'];
 
     public function awardProgram(){
         return $this->belongsTo(AwardProgram::class, 'award_program_id');

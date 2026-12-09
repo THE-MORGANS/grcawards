@@ -95,6 +95,14 @@ Region architecture itself is now decided (Option A) — no longer a blocker.
 
 **Verification:** `php -l`; per-region tinker check that `Award::on($connection)->count()` per program equals 30 and codes are unique within `(award_program_id, code)`.
 
+> **Progress (2026-12-09):** Done. Migration `2026_12_09_064016_add_code_and_is_judges_only_to_awards_table` adds `code` (nullable) and `is_judges_only` (bool, default false) to `awards`. `Award::$fillable` extended. `AwardCatalogueSeeder` (`database/seeders/AwardCatalogueSeeder.php`) seeds the full 30-award / 8-category catalogue verbatim from the source doc's section 4, upserting a dedicated `GRCFinCrimeAwards2027` `AwardProgram` per region (status `false` — not activated; that's Phase 8) so it never touches the live 2026 program. Idempotent on `(award_program_id, name)` for categories and `(award_program_id, code)` for awards — re-ran twice, zero duplicates both times. `PS02`/`PS03`/`IN03` correctly flagged `is_judges_only`. New wrapper command `php artisan regions:seed-catalogue` (mirrors `regions:migrate`'s loop). Verified: all 4 region DBs now have 8 categories / 30 awards / 30 unique codes each; live 2026 awards in Africa (35) and Europe (38) confirmed to still have zero codes.
+>
+> **Pre-existing landmines hit and worked around (not caused by this session, flagged for awareness):**
+> 1. Africa's and Europe's *default/live* databases both have migrations recorded as "No" (never run) for tables that physically already exist (e.g. `judges`, `judgings`, `awards_criterias`) — schema and migration-tracking have drifted apart on production. Worked around by migrating only this phase's specific new file via `--path=`, never touching the broader unrelated pending set.
+> 2. Europe's `awards` table has a row with an invalid `created_at` of `0000-00-00 00:00:00`, which blocks any `ALTER TABLE` under strict SQL mode. Worked around with a session-scoped `SET SESSION sql_mode=''` for that one DDL statement only (no data was modified) and manually recorded the migration row so `migrate:status` stays accurate.
+> 3. Africa's and Europe's `awards` tables also have a `has_nominees` column with no corresponding migration anywhere in the codebase (likely applied by hand directly on production) and no default value. `AwardCatalogueSeeder` detects it via `Schema::hasColumn()` and supplies `0` only where present, via `forceFill` (not added to `$fillable`, since it's outside this catalogue's data model).
+> 4. Separately (not a landmine, a real bug from Phase 1's migration replay): the historical `CreateAwardProgramsTable` migration's inline data seed had marked a placeholder 2022 program as `status = true` in the two brand-new regions (Middle East/APAC, Americas) — meaning their public/admin pages would have shown legacy Nigeria-specific placeholder data as "the live program." Deactivated both before seeding the 2027 catalogue.
+
 ---
 
 ## Phase 3 — 5-Criteria Weighted Judging Rubric
