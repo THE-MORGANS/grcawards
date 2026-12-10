@@ -45,3 +45,9 @@ app/resources/views/contents/admin/nominations/_style.blade.php
 app/resources/views/contents/admin/nominations/index.blade.php
 app/resources/views/contents/admin/nominations/show.blade.php
 app/resources/views/partials/admin/sidebar.blade.php
+app/app/Http/Controllers/AdminController.php
+app/app/Http/Middleware/Authenticate.php
+app/app/Http/Middleware/JudgeVotingClosed.php
+app/resources/views/contents/admin/dashboard.blade.php
+app/resources/views/contents/admin/index.blade.php
+app/routes/judges.php

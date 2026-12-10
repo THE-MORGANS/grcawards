@@ -21,11 +21,13 @@
                             <h1>Award Programs</h1>
                             <p class="hero-description">Manage and organize your annual award ceremonies, categories, and judging processes from a single high-performance dashboard.</p>
                         </div>
+                        @if((int) auth('admin')->user()->role_id === 1)
                         <div class="hero-actions">
                             <a href="{{route('award.program.create')}}" data-action="create" class="btn btn-create-program" data-bs-toggle="modal" data-bs-target="#award-modal">
                                 <i class="lni lni-plus me-2"></i> Create New Program
                             </a>
                         </div>
+                        @endif
                     </div>
 
                     <!-- Stats Row -->
@@ -116,6 +118,7 @@
                                             </span>
                                         </td>
                                         <td class="text-end">
+                                            @if((int) auth('admin')->user()->role_id === 1)
                                             <div class="dropdown">
                                                 <button class="action-dot-btn dropdown-toggle arrow-none" data-bs-toggle="dropdown">
                                                     <i class="mdi mdi-dots-vertical"></i>
@@ -134,6 +137,7 @@
                                                     </a>
                                                 </div>
                                             </div>
+                                            @endif
                                         </td>
                                     </tr>
                                     @endforeach

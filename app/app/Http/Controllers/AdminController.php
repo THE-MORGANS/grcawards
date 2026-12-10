@@ -21,6 +21,11 @@ class AdminController extends Controller
         ->with('awardProgram', AwardProgram::get());
 }
     public function UploadFiles(Request $request){
+        $request->validate([
+            'images' => ['required', 'array'],
+            'images.*' => ['mimes:jpg,jpeg,png,gif,webp', 'max:10240'],
+            'award_program' => ['required', 'integer'],
+        ]);
 
         foreach($request->file('images') as $images){
             $image_url = cloudinary()->upload($images->getRealPath(), [

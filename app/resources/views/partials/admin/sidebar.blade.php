@@ -227,6 +227,7 @@
 
     @endif
 
+    @if (Auth::guard('admin')->user()->role_id == 1)
     <li class="side-nav-item">
         <a data-bs-toggle="collapse" href="#data" aria-expanded="false" aria-controls="data" class="side-nav-link">
             <i class="mdi mdi-database-cog-outline"></i>
@@ -241,6 +242,7 @@
             </ul>
         </div>
     </li>
+    @endif
 
 
     {{-- <li class="side-nav-item">

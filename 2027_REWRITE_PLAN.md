@@ -187,7 +187,7 @@ Region architecture itself is now decided (Option A) — no longer a blocker.
 > **Progress 5c (2026-12-10):** Done — moderation queue at Admin → Nominations, per region, super admins only (`super_admin` middleware, since judges share the `auth:admin` guard). `NominationModerator` handles review / approve / reject / reopen; approval publishes the `Nominee` row. `pending_consent` submissions can't be approved. Documents download through an admin-only route. Migration `2026_12_10_110000` adds review fields in all 4 regions. Verified: 14 tests covering access, all 4 regions, transitions, consent and downloads.
 > - **Phase 4 issue (2) fixed:** the 3-award cap is now checked at approval, across every sector in the region. It matches on exact name, so admins can correct the spelling when approving. The old check in `AddNewNominee()` was removed: it only affected 2026.
 > - **Bypass closed:** `AddNewNominee()` refuses awards from 2027 onwards, so nothing skips moderation.
-> - **Security gaps found, not fixed (pre-existing):** most other admin routes only check `auth:admin`, so judges can open them by URL, including demoting winners; `admin/images/uploads` and the `admin` program list have no login check.
+> - **Security gaps fixed (2026-12-10):** admin routes are super-admin only by default; judges keep the dashboard, scoring and survey through `withoutMiddleware('super_admin')`. Any new page judges need must opt out the same way. Image upload now needs a super admin and only accepts images; voter emails are hidden from judges.
 
 ---
 

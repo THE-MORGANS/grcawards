@@ -21,8 +21,11 @@ class JudgeVotingClosed
      */
     public function handle(Request $request, Closure $next)
     {
+        // Judges can't open the judge-management page.
+        $destination = (int) optional(auth('admin')->user())->role_id === 1 ? 'admin.get_judges' : 'award.program';
+
         return redirect()
-            ->route('admin.get_judges', $request->route('award_program'))
+            ->route($destination, $request->route('award_program'))
             ->with('danger', 'Judging has closed for this edition. Thank you to all our judges — winners will be announced at the Gala.');
     }
 }

@@ -53,14 +53,16 @@ use App\Http\Controllers\NominationModerationController;
 Route::prefix('admin')->group(function () {
     Route::get('login', [AdminLoginController::class, 'showAdminLoginForm'])->name('admin.login');
     Route::post('login', [AdminLoginController::class, 'login'])->name('admin.loginn');
-    Route::get('/images/upload', [AdminController::class, 'UploadFile'])->name('admin.UploadFile');
-    Route::post('/images/uploads', [AdminController::class, 'UploadFiles'])->name('admin.UploadFiles');
-    Route::middleware('admin_region')->get('', [AwardProgramsController::class, 'getAllAwardPrograms'])->name('award.programs');
-    Route::get('region/{region}', [AdminRegionController::class, 'switch'])->name('admin.region.switch');
-    Route::middleware(['auth:admin', 'admin_region'])->prefix('award-programs')->group(function () {
+    Route::middleware(['auth:admin', 'super_admin'])->get('/images/upload', [AdminController::class, 'UploadFile'])->name('admin.UploadFile');
+    Route::middleware(['auth:admin', 'super_admin'])->post('/images/uploads', [AdminController::class, 'UploadFiles'])->name('admin.UploadFiles');
+    Route::middleware(['auth:admin', 'admin_region'])->get('', [AwardProgramsController::class, 'getAllAwardPrograms'])->name('award.programs');
+    Route::middleware('auth:admin')->get('region/{region}', [AdminRegionController::class, 'switch'])->name('admin.region.switch');
+    // Super admins only by default: judges share the auth:admin guard, so pages
+    // they need must opt out with withoutMiddleware('super_admin').
+    Route::middleware(['auth:admin', 'super_admin', 'admin_region'])->prefix('award-programs')->group(function () {
         Route::post('create', [AwardProgramsController::class, 'AddAwardProgram'])->name('award.program.create');
         Route::prefix('{award_program}')->group(function () {
-            Route::get('dashboard', [AwardProgramsController::class, 'getAwardProgramDashboard'])->name('award.program');
+            Route::get('dashboard', [AwardProgramsController::class, 'getAwardProgramDashboard'])->name('award.program')->withoutMiddleware('super_admin');
             Route::get('edit', [AwardProgramsController::class, 'editAwardProgram'])->name('award.program.edit');
             Route::get('delete', [AwardProgramsController::class, 'deleteAwardProgram'])->name('award.program.delete');
             Route::put('update', [AwardProgramsController::class, 'updateAwardProgram'])->name('award.program.update');

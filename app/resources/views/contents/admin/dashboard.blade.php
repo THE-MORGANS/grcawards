@@ -23,6 +23,10 @@ use Illuminate\Support\Facades\Http;
         </div>
     </div>
 
+    @if(session('danger'))
+    <div class="alert alert-warning" role="alert">{{ session('danger') }}</div>
+    @endif
+
     <!-- Statistics Grid -->
     <div class="stat-grid">
         <!-- Voters -->
@@ -92,6 +96,7 @@ use Illuminate\Support\Facades\Http;
         </div>
     </div>
 
+    @if((int) auth('admin')->user()->role_id === 1)
     <!-- Data Table Section -->
     <div class="row">
         <div class="col-12">
@@ -154,6 +159,7 @@ use Illuminate\Support\Facades\Http;
             </div>
         </div>
     </div>
+    @endif
 </div>
 @endsection
 
