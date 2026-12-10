@@ -11,7 +11,7 @@ class StoreNominationRequest extends FormRequest
 {
     public function authorize()
     {
-        return (bool) config('nominations.open');
+        return true; // The cycle_open middleware checks the dates.
     }
 
     protected function prepareForValidation()

@@ -128,6 +128,11 @@
                                                         <i class="lni {{ $awp->status == 1 ? 'lni-cross-circle' : 'lni-checkmark-circle' }} me-2 text-primary"></i>
                                                         {{$awp->status == 1 ? 'Deactivate' : 'Activate' }}
                                                     </a>
+                                                    @if($awp->hasCycle())
+                                                    <a class="dropdown-item py-2" href="{{route('award.program.dates', $awp->hashid)}}">
+                                                        <i class="lni lni-calendar me-2 text-primary"></i> Dates
+                                                    </a>
+                                                    @endif
                                                     <a class="dropdown-item py-2" href="{{route('award.program.history', $awp->hashid)}}">
                                                         <i class="lni lni-timer me-2 text-primary"></i> Activation history
                                                     </a>

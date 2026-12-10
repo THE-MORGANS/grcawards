@@ -67,6 +67,7 @@ class Kernel extends HttpKernel
         'judge' => \App\Http\Middleware\EnsureJudge::class,
         'voting_closed' => \App\Http\Middleware\VotingClosed::class,
         'judge_voting_closed' => \App\Http\Middleware\JudgeVotingClosed::class,
+        'cycle_open' => \App\Http\Middleware\EnsureCycleOpen::class,
         'admin_region' => \App\Http\Middleware\SetAdminRegionConnection::class,
         'nomination_region' => \App\Http\Middleware\SetNominationRegionConnection::class,
         'super_admin' => \App\Http\Middleware\EnsureSuperAdmin::class,

@@ -1,4 +1,6 @@
 @php
+    $nominationsOpen = \App\Services\CycleWindows::anyOpen('nominations');
+    $votingOpen = \App\Services\CycleWindows::anyOpen('voting');
     $nav = [
         ['Home', route('landing.index'), ['/'], []],
         ['About Us', route('about_the_award'), ['the-award/about-the-award', 'about/*', 'advisory/*'], array_filter([
@@ -24,9 +26,9 @@
             ['Judging Panel', route('judging_process') . '#panel'],
         ]],
         ['Nominees & Voting', route('show_top_nominees'), ['the-award/top-nominees', 'nominate*', 'vote*', 'login'], array_filter([
-            config('nominations.open') ? ['Nominate', route('nominate.region')] : null,
+            $nominationsOpen ? ['Nominate', route('nominate.region')] : null,
             ['Top 3 Finalists', route('show_top_nominees')],
-            ['Vote', route('show_login_form')],
+            ['Vote', route('vote.index')],
         ])],
         ['Summits & Exhibitions', route('show_summit'), ['summit*', 'event*', 'tickets'], [
             ['The Summit', route('show_summit')],
@@ -69,10 +71,12 @@
             @endforeach
         </ul>
         <div class="nav-cta">
-            @if(config('nominations.open'))
+            @if($nominationsOpen)
             <a class="btn btn-crimson btn-sm" href="{{ route('nominate.region') }}">Nominate Now</a>
+            @elseif($votingOpen)
+            <a class="btn btn-crimson btn-sm" href="{{ route('vote.index') }}">Vote Now</a>
             @else
-            <a class="btn btn-crimson btn-sm" href="{{ route('show_login_form') }}">Voting Closed</a>
+            <a class="btn btn-crimson btn-sm" href="{{ route('vote.index') }}">Voting Closed</a>
             @endif
         </div>
     </div>

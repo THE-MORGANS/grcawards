@@ -10,6 +10,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\VoteCountController;
 use App\Http\Controllers\LandingPageController;
 use App\Http\Controllers\AwardProgramsController;
+use App\Http\Controllers\AwardProgramDatesController;
 use App\Http\Controllers\AdminRegionController;
 use App\Http\Controllers\Auth\AdminAuthController;
 use App\Http\Controllers\Auth\AdminLoginController;
@@ -68,6 +69,8 @@ Route::prefix('admin')->group(function () {
             Route::get('edit', [AwardProgramsController::class, 'editAwardProgram'])->name('award.program.edit');
             Route::get('delete', [AwardProgramsController::class, 'deleteAwardProgram'])->name('award.program.delete');
             Route::put('update', [AwardProgramsController::class, 'updateAwardProgram'])->name('award.program.update');
+            Route::get('dates', [AwardProgramDatesController::class, 'edit'])->name('award.program.dates');
+            Route::put('dates', [AwardProgramDatesController::class, 'update'])->name('award.program.dates.update');
             Route::get('history', [AwardProgramsController::class, 'activationHistory'])->name('award.program.history');
             Route::post('activate', [AwardProgramsController::class, 'activateAwardProgram'])->name('award.program.activate');
             Route::post('deactivate', [AwardProgramsController::class, 'deactivateAwardProgram'])->name('award.program.deactivate');
@@ -232,8 +235,6 @@ Route::get('winners/2025', [LandingPageController::class, 'showWinners2025'])->n
 Route::get('media/pictures', [LandingPageController::class, 'showPicturesCategories'])->name('show_pictures_categories');
 Route::get('media/pictures/{award_program}', [LandingPageController::class, 'showPictures'])->name('show_pictures');
 
-Route::get('vote/{category?}', [LandingPageController::class, 'showVote'])->name('show_vote')->middleware(['voting_closed', 'auth:voter']);
-Route::get('{category}/vote', [VoteController::class, 'showVotingPage'])->name('show_awards')->middleware('voting_closed');
 Route::get('summit/wigrc-2026', [LandingPageController::class, 'showSummitWGRC2026'])->name('show_summit_wgrc_2026');
 Route::get('summit/grc-summit-2026', [LandingPageController::class, 'showSummitLusaka2026'])->name('show_summit_2026');
 
@@ -269,10 +270,21 @@ Route::get('summit/register', [LandingPageController::class, 'SummitRegister'])-
 Route::post('summit/register/submit', [LandingPageController::class, 'SubmitRegisterForm'])->name('grcformRegister');
 Route::get('code-of-conduct', [LandingPageController::class, 'CodeOfConduct'])->name('CodeOfConduct');
 // Route::get('{award}/vote/{nominee}', [VoteController::class, 'addVote'])->name('add.vote');
-Route::post('/vote/nominees', [VoteController::class, 'addVote'])->name('add.vote')->middleware('voting_closed');
-Route::get('{award}/vote/media/{nominee}', [VoteController::class, 'addMediaVote'])->name('add.media.vote')->middleware('voting_closed');
 Route::get('logout', [VoterLoginController::class, 'logout'])->name('logout');
-Route::post('add/new/nominee', [LandingPageController::class, 'AddNewNominee'])->name('add.nominee_new');
+
+Route::prefix('vote')->name('vote.')->group(function () {
+    Route::get('', [VoteController::class, 'index'])->name('index');
+
+    Route::middleware('nomination_region')->prefix('{region}')->group(function () {
+        Route::get('', [VoteController::class, 'show'])->name('region');
+
+        Route::middleware('cycle_open:voting')->group(function () {
+            Route::post('start', [VoteController::class, 'start'])->middleware('throttle:20,60')->name('start');
+            Route::get('confirm/{voter}', [VoteController::class, 'confirm'])->name('confirm');
+            Route::post('award/{award}', [VoteController::class, 'store'])->middleware('throttle:120,10')->name('store');
+        });
+    });
+});
 
 Route::prefix('nominate')->name('nominate.')->group(function () {
     Route::get('', [NominationController::class, 'chooseRegion'])->name('region');
@@ -281,7 +293,7 @@ Route::prefix('nominate')->name('nominate.')->group(function () {
         Route::get('', [NominationController::class, 'chooseCategory'])->name('category');
         Route::get('category/{category}', [NominationController::class, 'chooseAward'])->name('award');
         Route::get('category/{category}/award/{award}', [NominationController::class, 'startSubmission'])->name('submission');
-        Route::post('category/{category}/award/{award}', [NominationController::class, 'storeSubmission'])->middleware('throttle:20,60')->name('store');
+        Route::post('category/{category}/award/{award}', [NominationController::class, 'storeSubmission'])->middleware(['cycle_open:nominations', 'throttle:20,60'])->name('store');
         Route::get('consent/{token}', [NominationConsentController::class, 'show'])->middleware('throttle:30,1')->name('consent');
         Route::post('consent/{token}', [NominationConsentController::class, 'respond'])->middleware('throttle:30,1')->name('consent.respond');
     });

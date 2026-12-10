@@ -70,6 +70,7 @@ class NominationController extends Controller
             'region' => $request->attributes->get('resolved_region'),
             'category' => $category,
             'award' => $award,
+            'program' => $this->program(),
         ]);
     }
 

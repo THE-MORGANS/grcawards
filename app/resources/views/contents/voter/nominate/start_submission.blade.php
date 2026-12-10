@@ -12,8 +12,8 @@
         asked for their consent by email. It can't be assessed until they accept.</p>
     </div>
     <a href="{{ route('nominate.category', $region['key']) }}">Make another nomination →</a>
-  @elseif(!config('nominations.open'))
-    <p class="nm-pending">Nominations for this award are not open yet. Please check back soon.</p>
+  @elseif(!$program->isOpen('nominations'))
+    <p class="nm-pending">{{ $program->phaseMessage('nominations') }}</p>
     <a href="{{ route('nominate.award', [$region['key'], $category->hashid]) }}">← Choose a different award</a>
   @else
     @if($errors->any())

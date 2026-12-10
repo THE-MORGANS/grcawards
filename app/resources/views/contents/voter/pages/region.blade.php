@@ -16,11 +16,10 @@
     <div class="grid g3">
       <div class="card">
         <h3>Nominations</h3>
-        @if(config('nominations.open'))
-          <p>Nominations for the 2027 awards are open.</p>
+        <p>2027 awards: {{ $program ? lcfirst($program->phaseMessage('nominations')) : 'nominations are not open yet.' }}</p>
+        @if($program && $program->isOpen('nominations'))
           <a class="btn btn-crimson btn-sm" style="margin-top:14px" href="{{ route('nominate.category', $region['key']) }}">Nominate Now</a>
         @else
-          <p>Nominations for the 2027 awards are not open yet. Dates will be published here.</p>
           <a class="btn btn-navy btn-sm" style="margin-top:14px" href="{{ route('award.guidelines') }}">Read the Guidelines</a>
         @endif
       </div>

@@ -125,8 +125,7 @@ class VoteSummaryController extends Controller
      * Every other region has no equivalent hashid for that same program (raw
      * ids can collide across independent databases), so — same convention as
      * LandingPageController::buildRegionData for the public Top 3 Finalists
-     * page — it always shows the latest active award program on that
-     * region's own connection, whatever that program's id happens to be.
+     * page — it shows that region's program for the same year.
      */
     private function buildSummary($award_program, $region = 'africa')
     {
@@ -134,7 +133,8 @@ class VoteSummaryController extends Controller
 
         if ($connection !== null) {
             try {
-                $awardProgram = AwardProgram::on($connection)->where('status', 1)->latest()->first();
+                $year = AwardProgram::whereKey(Hashids::connection('awardProgram')->decode($award_program))->value('year');
+                $awardProgram = AwardProgram::on($connection)->where('year', $year)->latest()->first();
             } catch (\Throwable $e) {
                 $awardProgram = null;
             }

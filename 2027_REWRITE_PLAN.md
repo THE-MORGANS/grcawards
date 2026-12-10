@@ -240,6 +240,14 @@ Region architecture itself is now decided (Option A) — no longer a blocker.
 
 **Goal:** Open voting/nomination for 2027 per region, without reintroducing an unconditionally-open state.
 
+> **Progress (2026-12-10):** Built and tested with placeholder dates; real dates are still needed before go-live. Each 2027 program has its own nomination, judging and voting dates per region, set at Admin > program menu > Dates. Nothing opens, and no dates are shown publicly, until "These dates are confirmed" is ticked; unticking closes that region at once. Placeholders (UTC, same in every region): nominations 1 Feb-31 Mar 2027, judging 12 Apr-16 May, voting 24 May-30 Jun. Migration `2026_12_10_130000` must run in all four databases; `NOMINATIONS_OPEN` is no longer used.
+>
+> Editions before 2027 can never open, and the old voting, media-vote and add-nominee routes are gone (add-nominee let anyone add a 2026 nominee). Public results pages are pinned to `RESULTS_YEAR` (2026), so activating 2027 doesn't hide the 2026 winners or publish interim 2027 scores; change it once 2027 results are final.
+>
+> Voting is now per region at `/vote`: voters confirm their email by link, then vote once per award. Judges score every approved 2027 nominee (there are no public votes yet at that stage) and can read the nomination text; uploaded documents are not shown to judges yet. Verified in all four regions before, at and after every opening and closing time, plus full voting and judging runs.
+>
+> **Still open:** real dates, and the public-vote normalisation and zero-vote rules, which must be published before voting opens.
+
 **Today:** `VotingClosed` and `JudgeVotingClosed` middleware (both added this session) are **unconditional hard redirects with no reopen flag**, covering public register/login/vote and the full judge-voting route group.
 
 **What changes:**

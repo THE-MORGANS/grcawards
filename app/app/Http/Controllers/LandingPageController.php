@@ -40,7 +40,7 @@ class LandingPageController extends Controller
     public function showSectorsAndCategories()
     {  
 
-        $current_award_program = AwardProgram::where('status', 1)->latest()->first();
+        $current_award_program = AwardProgram::published()->latest()->first();
         $categories = Category::where('award_program_id', $current_award_program->id)->get();
 
         foreach($categories as $category){
@@ -67,99 +67,8 @@ class LandingPageController extends Controller
         return view('contents.voter.contact');
     }
 
-    public function showVote(Request $req, $categories_id = null)
-    {  
-        // return back();
-       
-        $current_award_program = AwardProgram::where('status', 1)->latest()->first();
-        $categories = Category::where(['award_program_id' => $current_award_program->id])->simplePaginate(1);
-       foreach($categories  as $category){
-        $category->hashid = Hashids::connection('category')->encode($category->id);
-        // $sector = Sector::where(['category_id' => $category->id])->get();
-        foreach($category->sectors as $sectors){
-            $sectors->hashid = Hashids::connection('sector')->encode($sectors->id);
-        foreach($sectors->awards as $sec){
-            $sec->hashid = Hashids::connection('award')->encode($sec->id);
-        }
-    } 
-    }
-
-
-
-
-        // foreach($categories as $category){
-           
-            // foreach($category->sectors as $sector){
-            //     $sector->hashid = Hashids::connection('sector')->encode($sector->id);
-            // }
-        // }
-
-        // dd($category);
-        return view('contents.voter.vote')->with(['categories'=>$categories]);
-    }
-
-    public function AddNewNominee(Request $req)
-    {
-        $award_id_decoded = Hashids::connection('award')->decode($req->awards_id);
-        
-        if (empty($award_id_decoded)) {
-            Session::flash('error', 'Invalid award selection.');
-            return back();
-        }
-
-        $award_id = $award_id_decoded[0];
-        $award = Award::find($award_id);
-
-        if($award)
-        {
-            // From 2027, nominees go through the moderated nomination form.
-            if (optional($award->awardProgram)->year >= 2027) {
-                Session::flash('error', 'Please use the nomination form for this award.');
-                return back();
-            }
-
-            $sector = $award->sector;
-            
-            // Check for duplicates in the SECTOR (case-insensitive)
-            $existing_nominee = \App\Models\Nominee::where('sector_id', $sector->id)
-                ->where('name', 'LIKE', $req->nominee_name)
-                ->first();
-
-            if ($existing_nominee) {
-                // Check if this award is already in the award_ids array
-                $award_ids = json_decode($existing_nominee->award_ids, true) ?? [];
-                if (in_array($award_id, $award_ids)) {
-                    Session::flash('error', 'This nominee is already listed for this award.');
-                    return back();
-                }
-
-                // Append new award_id to existing nominee
-                $award_ids[] = $award_id;
-                $existing_nominee->award_ids = json_encode($award_ids);
-                $existing_nominee->save();
-
-                Session::flash('msg', 'Nominee added to this award program successfully!');
-                return back();
-            }
-
-            // Create new Official Nominee
-            \App\Models\Nominee::create([
-                'name' => $req->nominee_name,
-                'sector_id' => $sector->id,
-                'award_program_id' => $award->award_program_id,
-                'award_ids' => json_encode([$award_id])
-            ]);
-
-            Session::flash('msg', 'New nominee added to the official list successfully!');
-            return back();
-        }
-
-        Session::flash('error', 'Award not found.');
-        return back();
-    }
-
     public function showJudges(){
-        $award_program = AwardProgram::where('status', 1)->first();
+        $award_program = AwardProgram::published()->first();
         $judges = Judge::where('award_program_id',$award_program->id)->inRandomOrder()->get();
         foreach($judges as $judge){
             $judge->hashid = Hashids::connection('email')->encode($judge->id);
@@ -424,7 +333,7 @@ class LandingPageController extends Controller
     private function liveWinners($key, $label, $connection)
     {
         try {
-            $award_program = AwardProgram::on($connection)->where('status', 1)->latest()->first();
+            $award_program = AwardProgram::on($connection)->published()->latest()->first();
         } catch (\Throwable $e) {
             $award_program = null;
         }
@@ -529,7 +438,7 @@ class LandingPageController extends Controller
     private function buildRegionData($key, $label, $connection)
     {
         try {
-            $award_program = AwardProgram::on($connection)->where('status', 1)->latest()->first();
+            $award_program = AwardProgram::on($connection)->published()->latest()->first();
         } catch (\Throwable $e) {
             $award_program = null;
         }

@@ -154,7 +154,7 @@
                     <div class="row align-items-center">
                         <div class="col-lg-8">
                             <h2 class="nom-title">Top Nominees <span style="color:#c9cff6">by Category</span></h2>
-                            <p class="nom-subtitle">Top 5 nominees by public votes in each award category &middot; ties at 5th place are included</p>
+                            <p class="nom-subtitle">Score the nominees in each award category</p>
                         </div>
                         <div class="col-lg-4">
                             <div class="d-flex justify-content-lg-end gap-2 flex-wrap">
@@ -213,9 +213,9 @@
                             <table class="nominees-table mb-0">
                                 <thead>
                                     <tr>
-                                        <th style="width: 6%">Rank</th>
+                                        <th style="width: 6%">{{ $category['by_votes'] ? 'Rank' : 'No.' }}</th>
                                         <th>Nominee Name</th>
-                                        <th style="width: 12%">Public Votes</th>
+                                        @if($category['by_votes'])<th style="width: 12%">Public Votes</th>@endif
                                         <th style="width: 10%">You Voted</th>
                                         <th style="width: 12%">
                                             @if ($category['criteria']->isNotEmpty())
@@ -233,7 +233,7 @@
                                     @php $rank++; @endphp
                                     <tr class="nominee-row @if($category['already_voted']) row-voted @endif">
                                         <td>
-                                            <span class="rank-badge @if($rank <= 3) top3 @endif">{{ $rank }}</span>
+                                            <span class="rank-badge @if($category['by_votes'] && $rank <= 3) top3 @endif">{{ $rank }}</span>
                                         </td>
                                         @php
                                             $nomineeEvidence = $category['evidence'][$nominee->nominee_id] ?? collect();
@@ -249,6 +249,21 @@
                                                 </button>
                                             </div>
                                             <template id="evidence-template-{{ $category['award']->id }}-{{ $nominee->nominee_id }}">
+                                                @foreach ($nominee->submissions ?? [] as $submission)
+                                                <div class="evidence-item">
+                                                    <div class="evidence-item-head"><h5>Nomination</h5></div>
+                                                    <p class="evidence-text" style="white-space:pre-line">{{ $submission->profile_text }}</p>
+                                                    <p class="evidence-text" style="white-space:pre-line">{{ $submission->statement_text }}</p>
+                                                    <ul>
+                                                        @foreach ($submission->achievements as $achievement)
+                                                        <li>{{ $achievement->description }}</li>
+                                                        @endforeach
+                                                    </ul>
+                                                    @if($submission->conduct_disclosure)
+                                                    <p class="evidence-note" style="white-space:pre-line"><strong>Disclosures:</strong> {{ $submission->conduct_disclosure }}</p>
+                                                    @endif
+                                                </div>
+                                                @endforeach
                                                 @forelse ($nomineeEvidence as $item)
                                                 <div class="evidence-item">
                                                     <div class="evidence-item-head">
@@ -304,11 +319,13 @@
                                                     @endif
                                                 </div>
                                                 @empty
+                                                @if(count($nominee->submissions ?? []) === 0)
                                                 <p class="text-muted mb-0">No evidence on file for this nominee yet.</p>
+                                                @endif
                                                 @endforelse
                                             </template>
                                         </td>
-                                        <td><span class="votes-badge">{{ $nominee->voteCount }}</span></td>
+                                        @if($category['by_votes'])<td><span class="votes-badge">{{ $nominee->voteCount }}</span></td>@endif
                                         @php
                                             $oldScore = old('scores.'.$nominee->nominee_id);
                                             $oldComment = old('comments.'.$nominee->nominee_id);
@@ -406,7 +423,7 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-body text-center text-muted py-5">
-                    No votes have been recorded for any award category yet.
+                    There are no nominees to score yet.
                 </div>
             </div>
         </div>

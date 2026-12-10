@@ -31,7 +31,7 @@
         governance, risk management, regulatory compliance, financial crime prevention, internal audit,
         cybersecurity, ethical leadership and institutional integrity.</p>
       <div class="cta-row">
-        @if(config('nominations.open'))
+        @if(\App\Services\CycleWindows::anyOpen('nominations'))
         <a class="btn btn-gold" href="{{ route('nominate.region') }}">Nominate Now →</a><a class="btn btn-ghost"
           href="{{ route('award.categories') }}">Explore Award Categories</a>
         @else

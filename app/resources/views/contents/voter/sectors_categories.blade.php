@@ -18,8 +18,7 @@
     <div class="wrap">
       <div class="crumb"><a href="{{ route('landing.index') }}">Home</a> · Sectors &amp; Categories</div>
       <h1>Excellence recognised across <span class="ac">every sector.</span></h1>
-      <p>Six pillars spanning every regulated sector. Browse the categories below, and nominate a candidate directly
-        into the official list.</p>
+      <p>Six pillars spanning every regulated sector. Browse the categories below.</p>
     </div>
   </header>
 
@@ -65,26 +64,6 @@
                                 <div class="criteria-text">{!! $award->criteria !!}</div>
                               @endif
 
-                              <div>
-                                <!-- <button type="button" class="btn-nominate"
-                                  onclick="toggleNominationForm(event, '{{ $award->hashid }}')">+ Nominate
-                                  Someone</button> -->
-                              </div>
-
-                              <div id="nomination-form-{{ $award->hashid }}" class="nom-form" style="display:none">
-                                <form action="{{ route('add.nominee_new') }}" method="POST">
-                                  @csrf
-                                  <input type="hidden" name="awards_id" value="{{ $award->hashid }}">
-                                  <label>Nominee Name</label>
-                                  <input type="text" name="nominee_name" placeholder="Enter name or organization"
-                                    required>
-                                  <div class="nom-actions">
-                                    <button type="submit" class="btn-submit-nom">Add Official Nominee</button>
-                                    <button type="button" class="btn-cancel-nom"
-                                      onclick="toggleNominationForm(event, '{{ $award->hashid }}')">Cancel</button>
-                                  </div>
-                                </form>
-                              </div>
                             </div>
                           @endforeach
                         @endif
@@ -152,22 +131,6 @@
         requestAnimationFrame(() => {
           header.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
-      }
-    }
-
-    function toggleNominationForm(event, awardId) {
-      if (event) event.preventDefault();
-      const formContainer = document.getElementById(`nomination-form-${awardId}`);
-      const isVisible = formContainer.style.display !== 'none';
-
-      document.querySelectorAll('.nom-form').forEach(form => {
-        form.style.display = 'none';
-      });
-
-      if (!isVisible) {
-        formContainer.style.display = 'block';
-      } else {
-        formContainer.style.display = 'none';
       }
     }
   </script>

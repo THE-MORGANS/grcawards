@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AwardProgram;
 use App\Models\Category;
+use App\Services\CycleWindows;
 
 class SiteContentController extends Controller
 {
@@ -58,6 +59,7 @@ class SiteContentController extends Controller
             'region' => $region,
             'coverage' => self::COVERAGE[$region['key']] ?? '',
             'categories' => $this->catalogue($region['connection']),
+            'program' => CycleWindows::regionProgram($region),
             'seoTitle' => $region['label'] . ' GRC & Financial Crime Prevention Awards & Summit',
             'seoDescription' => 'The ' . $region['label'] . ' edition of the GRC & Financial Crime Prevention Awards & Summit: award categories, nominations, winners and partnership opportunities.',
         ]);

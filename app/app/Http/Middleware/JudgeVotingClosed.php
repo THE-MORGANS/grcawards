@@ -8,12 +8,9 @@ use Illuminate\Http\Request;
 class JudgeVotingClosed
 {
     /**
-     * Blocks judges from viewing the vote-casting UI or submitting award
-     * votes now that judging has closed for this edition, mirroring the
-     * public VotingClosed middleware. Deliberately NOT applied to
-     * results-viewing routes (votes-results*, *results) or judge/category
-     * admin-management routes — only the actual voting screens and their
-     * submit endpoints are blocked here.
+     * Permanently closes the scoring screens used before 2027. Results and
+     * judge-management pages stay open. Judging from 2027 uses the cycle_open
+     * middleware instead.
      *
      * @param  \Illuminate\Http\Request  $request
      * @param  \Closure  $next

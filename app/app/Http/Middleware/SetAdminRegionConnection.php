@@ -2,9 +2,11 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\AwardProgram;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Config;
+use Vinkla\Hashids\Facades\Hashids;
 
 class SetAdminRegionConnection
 {
@@ -58,6 +60,12 @@ class SetAdminRegionConnection
 
         // Available to controllers/views without re-resolving the lookup.
         $request->attributes->set('resolved_region', $region);
+
+        // More than one program can be active, so admin pages must show the
+        // one being viewed rather than AppServiceProvider's first active one.
+        if ($hashid = $request->route('award_program')) {
+            view()->share('currentYear', AwardProgram::whereKey(Hashids::connection('awardProgram')->decode($hashid))->first());
+        }
 
         return $next($request);
     }

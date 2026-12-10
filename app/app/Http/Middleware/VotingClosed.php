@@ -8,9 +8,8 @@ use Illuminate\Http\Request;
 class VotingClosed
 {
     /**
-     * Blocks public voting (registration/login and vote submission) now that
-     * the voting window has ended, regardless of whether the visitor already
-     * holds a voter session from before closure.
+     * Permanently closes the 2026 edition's voter registration and login.
+     * Voting from 2027 uses the cycle_open middleware instead.
      *
      * @param  \Illuminate\Http\Request  $request
      * @param  \Closure  $next

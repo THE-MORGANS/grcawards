@@ -26,8 +26,8 @@ Route::prefix('judges')->group(function(){
     Route::get('nomineesresults/{award_id}', [NomineeVotesResultController::class, 'ViewNominessVotesResults'])->name('admin.view_nominess_awards_results');
     Route::middleware('judge_voting_closed')->post('nominess/store', [StoreNominessVotesController::class, 'StoreNominessVotes'])->name('admin.StoreNominessVotes');
 
-    Route::middleware(['judge', 'judge_voting_closed'])->get('top-nominees', [TopNomineesController::class, 'ViewTopNominees'])->name('admin.top_nominees')->withoutMiddleware('super_admin');
-    Route::middleware(['judge', 'judge_voting_closed'])->post('top-nominees/vote', [TopNomineesController::class, 'SubmitVote'])->name('admin.top_nominees.vote')->withoutMiddleware('super_admin');
+    Route::middleware(['judge', 'cycle_open:judging'])->get('top-nominees', [TopNomineesController::class, 'ViewTopNominees'])->name('admin.top_nominees')->withoutMiddleware('super_admin');
+    Route::middleware(['judge', 'cycle_open:judging'])->post('top-nominees/vote', [TopNomineesController::class, 'SubmitVote'])->name('admin.top_nominees.vote')->withoutMiddleware('super_admin');
 
     Route::middleware('judge')->get('feedback-survey', [JudgeFeedbackSurveyController::class, 'show'])->name('admin.judge_feedback_survey')->withoutMiddleware('super_admin');
     Route::middleware('judge')->post('feedback-survey', [JudgeFeedbackSurveyController::class, 'submit'])->name('admin.judge_feedback_survey.submit')->withoutMiddleware('super_admin');

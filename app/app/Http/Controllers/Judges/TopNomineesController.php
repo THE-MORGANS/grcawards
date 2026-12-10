@@ -9,6 +9,7 @@ use App\Models\JudgeAuditLog;
 use App\Models\JudgeCriterionScore;
 use App\Models\JudgeFeedbackSurvey;
 use App\Models\JudgesVotes;
+use App\Models\NominationSubmission;
 use App\Models\Nominee;
 use App\Models\NomineeEvidence;
 use App\Models\VoteCount;
@@ -22,7 +23,7 @@ class TopNomineesController extends Controller
         $award_program = Hashids::connection('awardProgram')->decode($award_program_id)[0] ?? null;
         $judgeId = auth('admin')->id();
 
-        $awards = Award::with('sector')
+        $awards = Award::with(['sector', 'awardProgram'])
             ->when($award_program, fn ($query) => $query->where('award_program_id', $award_program))
             ->get();
 
@@ -35,6 +36,19 @@ class TopNomineesController extends Controller
                 ->get()
                 ->filter(fn ($vote) => $vote->nominee)
                 ->values();
+
+            // From 2027 judging comes before public voting, so there are no votes
+            // to shortlist from: judges score every approved nominee.
+            $byVotes = !$award->awardProgram->hasCycle();
+            if (!$byVotes) {
+                $votes = Nominee::forAward($award)->map(fn ($nominee) => (object) [
+                    'nominee_id' => $nominee->id,
+                    'nominee' => $nominee,
+                    'submissions' => NominationSubmission::with('achievements')
+                        ->where(['award_id' => $award->id, 'nominee_id' => $nominee->id, 'status' => 'approved'])
+                        ->get(),
+                ]);
+            }
 
             if ($votes->isEmpty()) {
                 continue;
@@ -59,7 +73,8 @@ class TopNomineesController extends Controller
             $categories[] = [
                 'award' => $award,
                 'sector' => $award->sector?->name ?? 'Uncategorised',
-                'nominees' => $this->topFiveWithTies($votes),
+                'nominees' => $byVotes ? $this->topFiveWithTies($votes) : $votes,
+                'by_votes' => $byVotes,
                 'already_voted' => $myVotes->isNotEmpty(),
                 'my_votes' => $myVotes,
                 'evidence' => $evidence,
@@ -86,6 +101,11 @@ class TopNomineesController extends Controller
         $award_id = (int) $request->award_id;
         $comments = (array) $request->input('comments', []);
         $judgeId = auth('admin')->id();
+
+        // The open dates only cover this program's awards, so refuse any other.
+        $award = Award::where('award_program_id', Hashids::connection('awardProgram')->decode($award_program_id)[0] ?? null)->findOrFail($award_id);
+        $nomineeIds = array_keys((array) $request->input('scores', []) + (array) $request->input('criterion_scores', []) + $comments);
+        abort_if(array_diff($nomineeIds, Nominee::forAward($award)->pluck('id')->all()), 422);
 
         if (JudgesVotes::where(['award_id' => $award_id, 'judge_id' => $judgeId])->exists()) {
             $request->session()->flash('danger', 'You have already voted for this award.');
