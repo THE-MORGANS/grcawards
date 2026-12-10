@@ -7,8 +7,8 @@
 <style>
     .wn-header-card {
         border: none;
-        border-radius: 14px;
-        background: linear-gradient(135deg, #0b1730 0%, #14264d 55%, #1c2f5c 100%);
+        border-radius: 0;
+        background: #000000;
         color: #fff;
         overflow: hidden;
         position: relative;
@@ -21,8 +21,8 @@
         left: -80px;
         width: 260px;
         height: 260px;
-        border-radius: 50%;
-        background: rgba(201, 162, 39, .14);
+        border-radius: 0;
+        background: rgba(224,181,91,.14);
     }
     .wn-header-card::after {
         content: '';
@@ -31,20 +31,20 @@
         right: -60px;
         width: 260px;
         height: 260px;
-        border-radius: 50%;
-        background: rgba(201, 162, 39, .10);
+        border-radius: 0;
+        background: rgba(224,181,91,.10);
     }
     .wn-back-link { position: relative; z-index: 2; font-size: 12.5px; color: rgba(255,255,255,.6); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 14px; }
     .wn-back-link:hover { color: #fff; }
-    .wn-breadcrumb { position: relative; z-index: 2; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #d9b64d; margin-bottom: 8px; }
-    .wn-eyebrow { position: relative; z-index: 2; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.45); margin-bottom: 6px; }
+    .wn-breadcrumb { position: relative; z-index: 2; font-size: 11px;   color: #d9b64d; margin-bottom: 8px; }
+    .wn-eyebrow { position: relative; z-index: 2; font-size: 11px;   color: rgba(255,255,255,.45); margin-bottom: 6px; }
     .wn-title { position: relative; z-index: 2; font-size: 26px; font-weight: 700; margin-bottom: 4px; text-wrap: balance; }
     .wn-sub { position: relative; z-index: 2; font-size: 12.5px; color: rgba(255,255,255,.55); }
     .wn-export-row { position: relative; z-index: 2; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
-    .wn-btn { border-radius: 30px; font-size: 12.5px; font-weight: 600; padding: 8px 18px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.08); color: #fff; transition: background .15s ease; }
+    .wn-btn { border-radius: 0; font-size: 12.5px; font-weight: 600; padding: 8px 18px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.08); color: #fff; transition: background .15s ease; }
     .wn-btn:hover { background: rgba(255,255,255,.16); color: #fff; }
-    .wn-btn.wn-btn-gold { background: linear-gradient(135deg, #e0bb3e, #b6871a); border-color: transparent; color: #1a1200; }
-    .wn-btn.wn-btn-gold:hover { filter: brightness(1.08); color: #1a1200; }
+    .wn-btn.wn-btn-gold { background: #e0b55b; border-color: transparent; color: #1a1a1a; }
+    .wn-btn.wn-btn-gold:hover { filter: brightness(1.08); color: #1a1a1a; }
 </style>
 @endsection
 
@@ -87,27 +87,7 @@
 @section('scripts')
 @include('contents.admin.award_winners.partials._podium_scripts')
 
-@if(Session::has('success'))
-<script>
-    toastr.options = {
-        "closeButton": true,
-        "progressBar": true,
-        "preventDuplicates": true,
-        "preventOpenDuplicates": true
-    }
-    toastr.success("{{ session('success') }}");
-</script>
-@endif
 
-@if($errors->any())
-<script>
-    toastr.options = {
-        "closeButton": true,
-        "progressBar": true,
-        "preventDuplicates": true,
-        "preventOpenDuplicates": true
-    }
-    toastr.error("{{ $errors->first() }}");
-</script>
-@endif
+
+
 @endsection

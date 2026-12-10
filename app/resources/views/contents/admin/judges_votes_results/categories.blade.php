@@ -1,6 +1,6 @@
 @extends('layouts.admin.master')
 
-@section('title', 'Judges Votes Results')
+@section('title', 'Judges’ scores')
 
 @section('style')
 <style>
@@ -14,12 +14,12 @@
         width: 100%;
         display: flex;
         flex-direction: column;
-        border: 1px solid #eef2f7;
+        border: 1px solid #e4ddcd;
         border-left: 3px solid transparent;
         transition: border-left-color .18s ease;
     }
     .category-card:hover {
-        border-left-color: #727cf5;
+        border-left-color: #8a5c05;
     }
     .category-card .card-body {
         flex: 1 1 auto;
@@ -28,19 +28,19 @@
     }
     .category-card .category-eyebrow {
         font-size: 11px;
-        letter-spacing: .06em;
-        text-transform: uppercase;
-        color: #98a6ad;
+        
+        
+        color: #5c5443;
         margin-bottom: 8px;
     }
     .category-card .category-title {
         font-size: 17px;
         font-weight: 700;
-        color: #313a46;
+        color: #1a1a1a;
         margin-bottom: 10px;
     }
     .category-card .category-desc {
-        color: #6c757d;
+        color: #5c5443;
         font-size: 13.5px;
         line-height: 1.6;
         margin-bottom: 16px;
@@ -48,18 +48,18 @@
     .category-card .category-footer {
         margin-top: auto;
         padding-top: 14px;
-        border-top: 1px solid #eef2f7;
+        border-top: 1px solid #e4ddcd;
         display: flex;
         align-items: center;
         justify-content: space-between;
         font-size: 13px;
     }
     .category-card .category-sectors {
-        color: #6c757d;
+        color: #5c5443;
     }
     .category-card .view-link {
         font-weight: 600;
-        color: #727cf5;
+        color: #8a5c05;
         display: inline-flex;
         align-items: center;
         gap: 3px;
@@ -73,16 +73,9 @@
 
 @section('content')
 <div class="container">
-    <div class="row">
-        <div class="col-12">
-            <div class="page-title-box" style="margin-top: 20px; margin-bottom: 20px;">
-                <div class="page-title">
-                    <div style="width: 55px;float: left;height: 55px;background: turquoise;margin-right: 15px;"></div>
-                    <h4 style="display: block;">Judges Votes Results</h4>
-                    <h4 style="display: block;" class="text-muted fw-normal mt-0 mb-0">Award Year {{$currentYear?->year}} &middot; how judges scored nominees, by category</h4>
-                </div>
-            </div>
-        </div>
+    <div class="adm-head">
+        <h1>Judges’ scores</h1>
+        <p>Award year {{ $currentYear?->year ?? 'not set' }}</p>
     </div>
 
     <div class="row">

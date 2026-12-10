@@ -46,7 +46,7 @@
             <a href="{{ route('show_tc') }}" target="_blank" rel="noopener">terms and conditions</a>.</span></label>
           @error('agree')<p class="nm-error">{{ $message }}</p>@enderror
         </fieldset>
-        <button type="submit" class="btn btn-gold">Email me a voting link →</button>
+        <button type="submit" class="btn btn-gold" data-loading="Sending…">Email me a voting link →</button>
       </form>
 
     @elseif($categories->isEmpty())
@@ -69,7 +69,7 @@
                   @foreach($award->ballot as $nominee)
                     <label class="nm-check"><input type="radio" name="nominee" value="{{ $nominee->hashid }}" required> {{ $nominee->name }}</label>
                   @endforeach
-                  <button type="submit" class="btn btn-gold btn-sm">Vote</button>
+                  <button type="submit" class="btn btn-gold btn-sm" data-loading="Voting…">Vote</button>
                 </form>
               @endif
             </article>

@@ -98,7 +98,7 @@
         style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
         <div>
           <h3 style="color:#fff">Want to be on this list next?</h3>
-          <p style="color:#c2cae0;font-size:14px">See the award categories and how to enter.</p>
+          <p style="color:#d9d2c4;font-size:14px">See the award categories and how to enter.</p>
         </div>
         <a class="btn btn-gold" href="{{ route('award.categories') }}">Explore the Awards →</a>
       </div>

@@ -1,55 +1,38 @@
-<div class="navbar-custom">
-    <ul class="list-unstyled topbar-menu float-end mb-0">
+@php
+    $currentRegion = session('admin_region', 'africa');
+    $regions = collect(config('regions', []));
+    $adminUser = auth('admin')->user();
+    $inProgram = request()->route('award_program') && $currentYear;
+@endphp
+<header class="adm-top">
+    <button type="button" class="adm-menu" data-adm-open aria-label="Open menu" aria-controls="adm-side" aria-expanded="false"><i class="mdi mdi-menu"></i></button>
 
-        @php $currentRegion = session('admin_region', 'africa'); @endphp
-        <li class="dropdown notification-list">
-            <a class="nav-link dropdown-toggle arrow-none me-0" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
-                <i class="mdi mdi-earth me-1"></i>
-                @foreach(config('regions', []) as $r)
-                    @if($r['key'] === $currentRegion){{ $r['label'] }}@endif
-                @endforeach
-            </a>
-            <div class="dropdown-menu dropdown-menu-end dropdown-menu-animated topbar-dropdown-menu">
-                @foreach(config('regions', []) as $r)
-                    <a href="{{ route('admin.region.switch', $r['key']) }}" class="dropdown-item notify-item {{ $r['key'] === $currentRegion ? 'active' : '' }}">
-                        <i class="mdi mdi-earth me-1"></i>
-                        <span>{{ $r['label'] }}</span>
-                    </a>
-                @endforeach
-            </div>
-        </li>
-
-        <li class="dropdown notification-list">
-            <a class="nav-link dropdown-toggle nav-user arrow-none me-0" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
-                <span class="account-user-avatar" style="height: 2rem;width: 2rem;">
-                    <span class="avatar-title bg-primary-lighten text-primary rounded">
-                        {{Auth::guard('admin')->user()->initials}}
-                    </span>
-                </span>
-                <span>
-                    <span class="account-user-name">{{Auth::guard('admin')->user()->fullname}} </span>
-                </span>
-            </a>
-            <div class="dropdown-menu dropdown-menu-end dropdown-menu-animated topbar-dropdown-menu profile-dropdown">
-              
-                <a href="{{route('admin.logout')}}" class="dropdown-item notify-item">
-                    <i class="mdi mdi-logout me-1"></i>
-                    <span>Logout</span>
-                </a>
-            </div>
-        </li>
-
-    </ul>
-    <button class="button-menu-mobile open-left">
-        <i class="mdi mdi-menu"></i>
-    </button>
-    <div class="app-search dropdown d-none d-lg-block">
-        <form>
-            <div class="input-group">
-                <input type="text" class="form-control dropdown-toggle" placeholder="Search..." id="top-search">
-                <span class="mdi mdi-magnify search-icon"></span>
-                <button class="input-group-text btn-primary" type="submit">Search</button>
-            </div>
-        </form>
+    <div class="adm-where">
+        @if($inProgram)
+        <b>{{ $currentYear->name }}</b>
+        <span class="adm-tag {{ $currentYear->status ? 'is-on' : '' }}">{{ $currentYear->status ? 'Active' : 'Inactive' }}</span>
+        @else
+        <b>Awards admin</b>
+        @endif
     </div>
-</div>
+
+    <div class="dropdown">
+        <button type="button" class="adm-drop" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Change region">
+            <i class="mdi mdi-earth"></i> <span>{{ $regions->firstWhere('key', $currentRegion)['label'] ?? 'Africa' }}</span> <i class="mdi mdi-chevron-down"></i>
+        </button>
+        <div class="dropdown-menu dropdown-menu-end">
+            @foreach($regions as $r)
+            <a href="{{ route('admin.region.switch', $r['key']) }}" class="dropdown-item {{ $r['key'] === $currentRegion ? 'active' : '' }}">{{ $r['label'] }}</a>
+            @endforeach
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <button type="button" class="adm-drop" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Your account">
+            <b class="adm-ini">{{ $adminUser->initials }}</b> <span>{{ $adminUser->fullname }}</span> <i class="mdi mdi-chevron-down"></i>
+        </button>
+        <div class="dropdown-menu dropdown-menu-end">
+            <a href="{{ route('admin.logout') }}" class="dropdown-item"><i class="mdi mdi-logout me-1"></i> Log out</a>
+        </div>
+    </div>
+</header>

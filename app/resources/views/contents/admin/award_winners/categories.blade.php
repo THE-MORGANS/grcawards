@@ -1,6 +1,6 @@
 @extends('layouts.admin.master')
 
-@section('title', 'Award Winners')
+@section('title', 'Award winners')
 
 @section('style')
 <style>
@@ -14,12 +14,12 @@
         width: 100%;
         display: flex;
         flex-direction: column;
-        border: 1px solid #eef2f7;
+        border: 1px solid #e4ddcd;
         border-left: 3px solid transparent;
         transition: border-left-color .18s ease;
     }
     .category-card:hover {
-        border-left-color: #c9a227;
+        border-left-color: #e0b55b;
     }
     .category-card .card-body {
         flex: 1 1 auto;
@@ -28,19 +28,19 @@
     }
     .category-card .category-eyebrow {
         font-size: 11px;
-        letter-spacing: .06em;
-        text-transform: uppercase;
-        color: #98a6ad;
+        
+        
+        color: #5c5443;
         margin-bottom: 8px;
     }
     .category-card .category-title {
         font-size: 17px;
         font-weight: 700;
-        color: #313a46;
+        color: #1a1a1a;
         margin-bottom: 10px;
     }
     .category-card .category-desc {
-        color: #6c757d;
+        color: #5c5443;
         font-size: 13.5px;
         line-height: 1.6;
         margin-bottom: 16px;
@@ -48,18 +48,18 @@
     .category-card .category-footer {
         margin-top: auto;
         padding-top: 14px;
-        border-top: 1px solid #eef2f7;
+        border-top: 1px solid #e4ddcd;
         display: flex;
         align-items: center;
         justify-content: space-between;
         font-size: 13px;
     }
     .category-card .category-sectors {
-        color: #6c757d;
+        color: #5c5443;
     }
     .category-card .view-link {
         font-weight: 600;
-        color: #a4790f;
+        color: #8a5c05;
         display: inline-flex;
         align-items: center;
         gap: 3px;
@@ -73,16 +73,9 @@
 
 @section('content')
 <div class="container">
-    <div class="row">
-        <div class="col-12">
-            <div class="page-title-box" style="margin-top: 20px; margin-bottom: 20px;">
-                <div class="page-title">
-                    <div style="width: 55px;float: left;height: 55px;background: #c9a227;margin-right: 15px;"></div>
-                    <h4 style="display: block;">Award Winners</h4>
-                    <h4 style="display: block;" class="text-muted fw-normal mt-0 mb-0">Award Year {{$currentYear?->year}} &middot; Overall Score = (Judges&nbsp;75%) + (Public&nbsp;Vote&nbsp;25%)</h4>
-                </div>
-            </div>
-        </div>
+    <div class="adm-head">
+        <h1>Award winners</h1>
+        <p>Overall score = judges 75% + public vote 25%</p>
     </div>
 
     <div class="row">
@@ -93,7 +86,7 @@
                     <div class="card-body">
                         <div class="d-flex justify-content-between align-items-start">
                             <h6 class="category-eyebrow mb-0">Category</h6>
-                            <span class="badge ms-1" style="padding:4px 8px; font-size:12px; white-space:nowrap; background:rgba(201,162,39,.15); color:#a4790f;">{{$category->award_count}} {{ Str::plural('award', $category->award_count) }}</span>
+                            <span class="badge ms-1" style="padding:4px 8px; font-size:12px; white-space:nowrap; background:rgba(224,181,91,.15); color:#8a5c05;">{{$category->award_count}} {{ Str::plural('award', $category->award_count) }}</span>
                         </div>
                         <h4 class="category-title">{{$category->name}}</h4>
                         <p class="category-desc">{{ \Illuminate\Support\Str::limit($category->description, 130) }}</p>

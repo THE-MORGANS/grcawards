@@ -1,13 +1,13 @@
 @extends('layouts.admin.master')
 
-@section('title', 'Judging Setup')
+@section('title', 'Judging criteria')
 
 @section('style')
 <style>
     .jg-hero {
         border: none;
-        border-radius: 14px;
-        background: linear-gradient(135deg, #313a46 0%, #3a4453 100%);
+        border-radius: 0;
+        background: #000000;
         color: #fff;
         overflow: hidden;
         position: relative;
@@ -19,8 +19,8 @@
         right: -60px;
         width: 220px;
         height: 220px;
-        border-radius: 50%;
-        background: rgba(114, 124, 245, .18);
+        border-radius: 0;
+        background: rgba(224,181,91,0.32);
     }
     .jg-back-link {
         font-size: 12.5px;
@@ -60,7 +60,7 @@
     .jg-stat {
         background: rgba(255,255,255,.08);
         border: 1px solid rgba(255,255,255,.12);
-        border-radius: 10px;
+        border-radius: 0;
         padding: 12px 18px;
         min-width: 110px;
         text-align: center;
@@ -73,13 +73,13 @@
     }
     .jg-stat .lbl {
         font-size: 10.5px;
-        letter-spacing: .05em;
-        text-transform: uppercase;
+        
+        
         color: rgba(255,255,255,.55);
         margin-top: 4px;
     }
     .jg-stat.is-progress .val {
-        color: #ffbc00;
+        color: #e0b55b;
     }
 
     /* Info banner */
@@ -90,7 +90,7 @@
         background: #fff7e6;
         border: 1px solid #ffe3a3;
         color: #8a6100;
-        border-radius: 10px;
+        border-radius: 0;
         padding: 12px 16px;
         font-size: 13px;
         margin-bottom: 20px;
@@ -107,7 +107,7 @@
     .jg-sector-title {
         font-size: 15px;
         font-weight: 700;
-        color: #313a46;
+        color: #1a1a1a;
         display: flex;
         align-items: center;
         gap: 10px;
@@ -117,11 +117,11 @@
         content: '';
         width: 4px;
         height: 18px;
-        background: #ffbc00;
-        border-radius: 4px;
+        background: #e0b55b;
+        border-radius: 0;
     }
     .jg-sector-title .badge {
-        background: rgba(255,188,0,.12);
+        background: rgba(224,181,91,.12);
         color: #b58200;
         font-weight: 600;
     }
@@ -132,8 +132,8 @@
         width: 100%;
         display: flex;
         flex-direction: column;
-        border: 1px solid #eef2f7;
-        border-radius: 12px;
+        border: 1px solid #e4ddcd;
+        border-radius: 0;
         padding: 20px;
         background: #fff;
     }
@@ -147,7 +147,7 @@
     .jg-award-title {
         font-size: 15px;
         font-weight: 700;
-        color: #313a46;
+        color: #1a1a1a;
         margin: 0;
         line-height: 1.35;
     }
@@ -157,14 +157,14 @@
     }
     .jg-award-desc {
         font-size: 13px;
-        color: #6c757d;
+        color: #5c5443;
         line-height: 1.6;
         margin-bottom: 14px;
     }
     .jg-read-more-btn {
         border: none;
         background: none;
-        color: #727cf5;
+        color: #8a5c05;
         font-weight: 600;
         font-size: 12.5px;
         padding: 0;
@@ -177,7 +177,7 @@
     .jg-award-actions {
         margin-top: auto;
         padding-top: 14px;
-        border-top: 1px solid #eef2f7;
+        border-top: 1px solid #e4ddcd;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -185,7 +185,7 @@
         flex-wrap: wrap;
     }
     .jg-award-actions .btn {
-        border-radius: 30px;
+        border-radius: 0;
         font-size: 12px;
     }
     .criteria-ready-indicator {
@@ -194,7 +194,7 @@
         gap: 5px;
         font-weight: 700;
         font-size: 11.5px;
-        color: #0acf97;
+        color: #1f7a4d;
     }
     .criteria-pending-indicator {
         display: inline-flex;
@@ -202,7 +202,7 @@
         gap: 5px;
         font-weight: 600;
         font-size: 11.5px;
-        color: #98a6ad;
+        color: #5c5443;
     }
 
     /* Pagination */
@@ -212,14 +212,14 @@
     }
     .judge-pagination .page-link {
         border: none;
-        background: #f1f3fa;
-        border-radius: 8px;
+        background: #e4ddcd;
+        border-radius: 0;
         margin: 0 3px;
-        color: #6c757d;
+        color: #5c5443;
         font-weight: 600;
     }
     .judge-pagination .page-item.active .page-link {
-        background: #727cf5;
+        background: #8a5c05;
         color: #fff;
     }
 
@@ -227,7 +227,7 @@
     .criteria-html-content h1,
     .criteria-html-content h2,
     .criteria-html-content h3 {
-        color: #313a46;
+        color: #1a1a1a;
         font-weight: 700;
         margin-top: 1.25rem;
         margin-bottom: 0.6rem;
@@ -238,7 +238,7 @@
         margin-bottom: 1.2rem;
     }
     .criteria-html-content strong {
-        color: #727cf5;
+        color: #8a5c05;
         font-weight: 700;
     }
 </style>
@@ -247,14 +247,9 @@
 @section('content')
 <div class="container">
     <!-- start page title -->
-    <div class="row">
-        <div class="col-12">
-            <div class="page-title-box" style="margin-top: 20px; margin-bottom: 20px;">
-                <div class="page-title">
-                    <h4>Judging Setup &middot; Award Year {{$currentYear?->year ?? 'N/A'}}</h4>
-                </div>
-            </div>
-        </div>
+    <div class="adm-head">
+        <h1>Judging criteria</h1>
+        <p>Award year {{ $currentYear?->year ?? 'not set' }}</p>
     </div>
     <!-- end page title -->
 
@@ -298,11 +293,6 @@
             <div class="card">
                 <div class="card-body">
 
-                    <div class="jg-info-banner">
-                        <i class="mdi mdi-information-outline"></i>
-                        <span>Voting must be closed for an award before nominees can be added here. "Add Nominee Voting Criteria" pulls in the top 4 most-voted nominees so their judging details can be filled in.</span>
-                    </div>
-
                     <div class="judge-pagination mb-3">
                         {{$categories->links()}}
                     </div>
@@ -311,7 +301,7 @@
                     <div class="jg-sector">
                         <h3 class="jg-sector-title">
                             {{$sector->name}}
-                            <span class="badge rounded-pill px-3">{{ count($sector->awards) }} Awards</span>
+                            <span class="badge px-3">{{ count($sector->awards) }} Awards</span>
                         </h3>
 
                         <div class="row">
@@ -347,10 +337,6 @@
                                             <i class="mdi mdi-information-outline me-1"></i> View Criteria
                                         </button>
                                         <template id="criteria-template-{{$index}}">{!! $award->criteria !!}</template>
-
-                                        <a href="{{route('admin.create_nominess_awards',[request()->segment(3), $award->hashid])}}" class="btn btn-sm btn-primary">
-                                            <i class="mdi mdi-account-multiple-plus-outline me-1"></i> Add Nominee Voting Criteria
-                                        </a>
                                     </div>
                                 </div>
                             </div> <!-- end col -->
@@ -370,7 +356,7 @@
     @empty
     <div class="row">
         <div class="col-12">
-            <div class="text-center p-5 bg-white rounded-4 shadow-sm">
+            <div class="text-center p-5 bg-white">
                 <i class="mdi mdi-file-search-outline fs-1 text-muted mb-3 d-block"></i>
                 <h5 class="fw-bold mb-1">No categories to set up yet</h5>
                 <p class="text-muted mb-0">Categories for this award programme haven't been set up yet.</p>
@@ -433,17 +419,7 @@ function openCriteriaModal(element) {
 }
 </script>
 
-@if (Session::has('success'))
-<script>
-    toastr.options = { "closeButton": true, "progressBar": true, "preventDuplicates": true };
-    toastr.success("{{ session('success') }}");
-</script>
-@endif
 
-@if (Session::has('danger'))
-<script>
-    toastr.options = { "closeButton": true, "progressBar": true, "preventDuplicates": true };
-    toastr.error("{{ session('danger') }}");
-</script>
-@endif
+
+
 @endsection

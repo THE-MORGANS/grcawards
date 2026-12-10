@@ -10,6 +10,7 @@ use App\Models\Award;
 use App\Models\NominationSubmission;
 use App\Models\Nominee;
 use App\Models\Sector;
+use App\Models\Vote;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\Rule;
 
@@ -137,9 +138,13 @@ class AwardController extends Controller
 
     public function deleteAward(Request $request, $award_program, $award)
     {
-        $award_id = Hashids::connection('award')->decode($award)[0];
+        $award_id = Hashids::connection('award')->decode($award)[0] ?? null;
 
         if ($temp_award = Award::where('id', $award_id)->first()) {
+            if ($this->isInUse($temp_award) || Vote::where('award_id', $temp_award->id)->exists()) {
+                return redirect()->route('admin.show_awards', $award_program)
+                    ->with('danger', 'This award already has nominees or votes, so it cannot be deleted.');
+            }
             $temp_award->delete();
             $request->session()->flash('success', 'Award deleted successfully');
             return redirect()->route('admin.show_awards',$award_program);

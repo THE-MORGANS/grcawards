@@ -29,8 +29,15 @@ class RemiderMail extends Mailable
      */
     public function build()
     {
-        return $this->from('event@grcfincrimeawards.com', 'GRC Awards 2024')->subject($this->data['subject'])->view('contents.mails.reminderMail')->with('data', $this->data)
-        ->attach($this?->data['attachment'], [ 'as'  => 'GRC Summit and Awards Invitation.pdf',
-        'mime' => 'application/pdf']);
+        $mail = $this->from('event@grcfincrimeawards.com', 'GRC & Financial Crime Prevention Awards')
+            ->subject($this->data['subject'])
+            ->view('contents.mails.reminderMail')
+            ->with('data', $this->data);
+
+        if (!empty($this->data['attachment'])) {
+            $mail->attach($this->data['attachment'], ['as' => 'GRC Awards.pdf', 'mime' => 'application/pdf']);
+        }
+
+        return $mail;
     }
 }

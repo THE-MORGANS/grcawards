@@ -277,9 +277,7 @@
       }
 
       const payButton = document.getElementById('pay-btn');
-      const originalText = payButton.textContent;
-      payButton.disabled = true;
-      payButton.innerHTML = 'Processing...';
+      btnLoading.start(payButton);
 
       const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ||
         "{{ csrf_token() }}";
@@ -314,15 +312,13 @@
             window.location.href = data.checkout_url;
           } else {
             alert('Error: ' + (data.message || 'Payment initiation failed.'));
-            payButton.disabled = false;
-            payButton.textContent = originalText;
+            btnLoading.stop(payButton);
           }
         })
         .catch(error => {
           console.error('Payment Error:', error);
           alert('An error occurred. Please try again.');
-          payButton.disabled = false;
-          payButton.textContent = originalText;
+          btnLoading.stop(payButton);
         });
     }
   </script>

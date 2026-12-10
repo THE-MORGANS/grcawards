@@ -1,23 +1,13 @@
 @extends('layouts.admin.master')
 
-@section('title', 'Admin Dashboard')
+@section('title', 'Judging')
 @section('content')
 <div class="container-fluid">
 
     <!-- start page title -->
-    <div class="row">
-        <div class="col-12">
-            <div class="page-title-box" style="margin-top: 20px; margin-bottom: 20px;">
-
-                <div class="page-title">
-                    <div style="width: 55px;float: left;height: 55px;background: turquoise;margin-right: 15px;">
-                    </div>
-                    <h4 style="display: block;">Award Year {{$currentYear?->year}}</h4>
-                    <h4 style="display: block;" class=" text-muted fw-normal mt-0 mb-0">
-                    </h4>
-                </div>
-            </div>
-        </div>
+    <div class="adm-head">
+        <h1>Judging</h1>
+        <p>Award year {{ $currentYear?->year ?? 'not set' }}</p>
     </div>
     <!-- end page title -->
     <div class="row">
@@ -122,7 +112,4 @@
 @endsection
 
 @section('scripts')
-<!-- demo app -->
-<script src="assets/js/pages/demo.dashboard-analytics.js"></script>
-<!-- end demo js-->
 @endsection

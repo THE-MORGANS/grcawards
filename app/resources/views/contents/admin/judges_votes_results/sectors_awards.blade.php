@@ -1,13 +1,13 @@
 @extends('layouts.admin.master')
 
-@section('title', 'Judges Votes Results')
+@section('title', 'Judges’ scores')
 
 @section('style')
 <style>
     .sa-header-card {
         border: none;
-        border-radius: 14px;
-        background: linear-gradient(135deg, #313a46 0%, #3a4453 100%);
+        border-radius: 0;
+        background: #000000;
         color: #fff;
         overflow: hidden;
         position: relative;
@@ -19,8 +19,8 @@
         right: -60px;
         width: 220px;
         height: 220px;
-        border-radius: 50%;
-        background: rgba(114, 124, 245, .18);
+        border-radius: 0;
+        background: rgba(224,181,91,0.32);
     }
     .sa-back-link {
         font-size: 12.5px;
@@ -36,54 +36,47 @@
     .sa-category-name { font-size: 24px; font-weight: 700; margin-bottom: 8px; position: relative; z-index: 2; }
     .sa-category-desc { color: rgba(255,255,255,.65); font-size: 13.5px; max-width: 640px; margin-bottom: 0; position: relative; z-index: 2; }
     .sa-stats { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 2; }
-    .sa-stat { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 12px 18px; min-width: 110px; text-align: center; }
+    .sa-stat { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 0; padding: 12px 18px; min-width: 110px; text-align: center; }
     .sa-stat .val { font-size: 22px; font-weight: 700; line-height: 1; color: #fff; }
-    .sa-stat .lbl { font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: rgba(255,255,255,.55); margin-top: 4px; }
-    .sa-stat.is-votes .val { color: #0acf97; }
+    .sa-stat .lbl { font-size: 10.5px;   color: rgba(255,255,255,.55); margin-top: 4px; }
+    .sa-stat.is-votes .val { color: #1f7a4d; }
 
     .sa-sector-tabs { border: none; gap: 8px; flex-wrap: wrap; }
-    .sa-sector-tabs .nav-link { border-radius: 30px !important; padding: 9px 18px; font-size: 13px; font-weight: 600; color: #6c757d; background: #f1f3fa; border: 1px solid transparent; display: flex; align-items: center; gap: 8px; transition: all .15s ease; }
-    .sa-sector-tabs .nav-link .badge { background: rgba(108,117,125,.15); color: #6c757d; font-weight: 700; }
-    .sa-sector-tabs .nav-link.active { background: #727cf5; color: #fff; }
+    .sa-sector-tabs .nav-link { border-radius: 0 !important; padding: 9px 18px; font-size: 13px; font-weight: 600; color: #5c5443; background: #e4ddcd; border: 1px solid transparent; display: flex; align-items: center; gap: 8px; transition: all .15s ease; }
+    .sa-sector-tabs .nav-link .badge { background: rgba(108,117,125,.15); color: #5c5443; font-weight: 700; }
+    .sa-sector-tabs .nav-link.active { background: #8a5c05; color: #fff; }
     .sa-sector-tabs .nav-link.active .badge { background: rgba(255,255,255,.22); color: #fff; }
-    .sa-sector-tabs .nav-link:not(.active):hover { background: #e9ebf7; color: #313a46; }
+    .sa-sector-tabs .nav-link:not(.active):hover { background: #e4ddcd; color: #1a1a1a; }
 
-    .award-card { height: 100%; width: 100%; display: flex; flex-direction: column; border: 1px solid #eef2f7; border-radius: 12px; padding: 20px; background: #fff; }
+    .award-card { height: 100%; width: 100%; display: flex; flex-direction: column; border: 1px solid #e4ddcd; border-radius: 0; padding: 20px; background: #fff; }
     .award-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
-    .award-card-title { font-size: 15.5px; font-weight: 700; color: #313a46; margin: 0; line-height: 1.35; }
+    .award-card-title { font-size: 15.5px; font-weight: 700; color: #1a1a1a; margin: 0; line-height: 1.35; }
     .award-card-votes { white-space: nowrap; flex-shrink: 0; }
     .award-card-actions { margin-bottom: 14px; }
-    .award-card-actions .btn { border-radius: 30px; font-size: 12px; }
+    .award-card-actions .btn { border-radius: 0; font-size: 12px; }
 
     .nominee-list { display: flex; flex-direction: column; gap: 8px; }
-    .nominee-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; background: #fafbfe; }
-    .nominee-row.rank-1 { background: rgba(255,188,0,.08); }
-    .nominee-row.rank-2 { background: rgba(152,166,173,.10); }
-    .nominee-row.rank-3 { background: rgba(253,126,20,.08); }
-    .nominee-rank { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #98a6ad; background: #eef2f7; }
-    .nominee-row.rank-1 .nominee-rank { background: #ffbc00; color: #fff; }
-    .nominee-row.rank-2 .nominee-rank { background: #98a6ad; color: #fff; }
-    .nominee-row.rank-3 .nominee-rank { background: #fd7e14; color: #fff; }
+    .nominee-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 0; background: #faf7f0; }
+    .nominee-row.rank-1 { background: rgba(224,181,91,.08); }
+    .nominee-row.rank-2 { background: rgba(224,181,91,.10); }
+    .nominee-row.rank-3 { background: rgba(224,181,91,.08); }
+    .nominee-rank { flex-shrink: 0; width: 24px; height: 24px; border-radius: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #5c5443; background: #e4ddcd; }
+    .nominee-row.rank-1 .nominee-rank { background: #e0b55b; color: #000; }
+    .nominee-row.rank-2 .nominee-rank { background: #5c5443; color: #fff; }
+    .nominee-row.rank-3 .nominee-rank { background: #e0b55b; color: #000; }
     .nominee-info { flex: 1 1 auto; min-width: 0; }
-    .nominee-name { font-size: 13px; font-weight: 600; color: #313a46; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .nominee-sub { font-size: 11px; color: #98a6ad; }
-    .nominee-score { flex-shrink: 0; font-size: 13px; font-weight: 700; color: #313a46; min-width: 66px; text-align: right; }
-    .nominee-score small { font-weight: 500; color: #98a6ad; font-size: 10.5px; display: block; }
+    .nominee-name { font-size: 13px; font-weight: 600; color: #1a1a1a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nominee-sub { font-size: 11px; color: #5c5443; }
+    .nominee-score { flex-shrink: 0; font-size: 13px; font-weight: 700; color: #1a1a1a; min-width: 66px; text-align: right; }
+    .nominee-score small { font-weight: 500; color: #5c5443; font-size: 10.5px; display: block; }
 </style>
 @endsection
 
 @section('content')
 <div class="container">
-    <div class="row">
-        <div class="col-12">
-            <div class="page-title-box" style="margin-top: 20px; margin-bottom: 20px;">
-                <div class="page-title">
-                    <div style="width: 55px;float: left;height: 55px;background: turquoise;margin-right: 15px;"></div>
-                    <h4 style="display: block;">Judges Votes Results</h4>
-                    <h4 style="display: block;" class="text-muted fw-normal mt-0 mb-0">Award Year {{$currentYear?->year}}</h4>
-                </div>
-            </div>
-        </div>
+    <div class="adm-head">
+        <h1>Judges’ scores</h1>
+        <p>Award year {{ $currentYear?->year ?? 'not set' }}</p>
     </div>
 
     <div class="row">

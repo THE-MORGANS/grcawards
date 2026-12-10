@@ -18,14 +18,14 @@
             <td>{{ $delegate['reg_name'] }}</td>
             <td>
                 <span class="badge badge-{{ $delegate['payment_status'] }}">
-                    {{ strtoupper($delegate['payment_status']) }}
+                    {{ ucfirst($delegate['payment_status']) }}
                 </span>
             </td>
             <td>
                 <button 
                     onclick="toggleAttendance(this, {{ $delegate['db_id'] }}, {{ $delegate['index'] }})" 
                     class="btn {{ ($delegate['attended'] ?? false) ? 'btn-attended' : 'btn-mark' }}"
-                    style="padding: 6px 12px; font-size: 12px;"
+                   
                 >
                     {{ ($delegate['attended'] ?? false) ? 'Attended' : 'Mark Attended' }}
                 </button>

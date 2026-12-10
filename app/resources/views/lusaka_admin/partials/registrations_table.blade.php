@@ -11,7 +11,6 @@
                 <th>Attendance</th>
                 <th>Delegates</th>
                 <th>Amount</th>
-                {{-- <th>SSTH Ref</th> --}}
                 <th>Status</th>
                 <th>Date</th>
             </tr>
@@ -27,29 +26,17 @@
                 <td>{{ $reg->organization ?? 'N/A' }}</td>
                 <td>{{ $reg->attendance_option }}</td>
                 <td>
-                    <span class="delegate-link" 
-                          onclick="showDelegates('{{ $reg->registration_id }}', {{ json_encode($reg->delegates_data) }})">
-                        {{ $reg->delegate_count }}
-                    </span>
+                    <button type="button" class="delegate-link" onclick="showDelegates('{{ $reg->registration_id }}', {{ json_encode($reg->delegates_data) }})">{{ $reg->delegate_count }}</button>
                 </td>
                 <td>
                     {{ $reg->currency }} {{ number_format($reg->amount, 2) }}
                     @if($reg->created_at->between('2026-03-02 00:00:00', '2026-03-15 23:59:59'))
-                        <br><small class="badge badge-paid" style="background: #fee2e2; color: #991b1b; font-size: 10px; padding: 2px 4px;">EARLY BIRD</small>
+                        <br><small class="badge">Early bird</small>
                     @endif
                 </td>
-                {{-- 
-                <td>
-                    @if($reg->referred_by_ssth)
-                        <span class="badge badge-paid" style="background: #dcfce7; color: #166534;">YES</span>
-                    @else
-                        <span class="badge badge-secondary" style="background: #f1f5f9; color: #475569;">NO</span>
-                    @endif
-                </td>
-                --}}
                 <td>
                     <span class="badge badge-{{ $reg->payment_status }}">
-                        {{ strtoupper($reg->payment_status) }}
+                        {{ ucfirst($reg->payment_status) }}
                     </span>
                 </td>
                 <td>{{ $reg->created_at->format('M d, Y') }}</td>

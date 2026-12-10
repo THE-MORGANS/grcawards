@@ -2,39 +2,24 @@
 <html lang="en">
 
 <head>
-@include('partials.admin.head')
+    @include('partials.admin.head')
 </head>
 
-<body class="loading"
-    data-layout-config='{"leftSideBarTheme":"dark","layoutBoxed":false, "leftSidebarCondensed":false, "leftSidebarScrollable":false,"darkMode":false, "showRightSidebarOnStart": true}'>
-    <!-- Global page wrapper-->
+<body class="adm">
     <div class="wrapper">
-        <!-- Left Sidebar Start -->
         @include('partials.admin.sidebar')
-        <!-- Left Sidebar End -->
 
-        <!-- Page content wrapper -->
         <div class="content-page">
-            <div class="content">
-                <!-- Topbar Start -->
-              
-                @include('partials.admin.topbar')
-                <!-- end Topbar -->
+            @include('partials.admin.topbar')
 
-                <!-- Start Content-->
+            <main class="content">
                 @yield('content')
-                
-                <!-- container -->
-            </div>
-            <!-- Footer Start -->
-            @include('partials.admin.footer')
-            <!-- end Footer -->
-        </div>
-        <!-- End Page content -->
-    </div>
-    <!-- END wrapper -->
+            </main>
 
-    <!-- scripts -->
+            @include('partials.admin.footer')
+        </div>
+    </div>
+
     @include('partials.admin.scripts')
 </body>
 

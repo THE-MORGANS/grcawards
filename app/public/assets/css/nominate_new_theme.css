@@ -1,19 +1,19 @@
 .nm-steps { display: flex; flex-wrap: wrap; gap: 10px 26px; list-style: none; padding: 0; margin: 0 0 30px; }
 .nm-steps li { display: flex; align-items: center; gap: 8px; font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--muted); }
 .nm-steps li.active { color: var(--navy); }
-.nm-step-num { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--cream); font-size: 12px; }
+.nm-step-num { width: 26px; height: 26px; border-radius: 0; display: flex; align-items: center; justify-content: center; background: var(--cream); font-size: 13px; }
 .nm-steps li.active .nm-step-num, .nm-steps li.done .nm-step-num { background: var(--gold); color: var(--navy); }
 
 .nm-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-.nm-card, .nm-award { background: #fff; border: 1px solid var(--line-soft); border-radius: 14px; padding: 24px 26px; }
+.nm-card, .nm-award { background: #fff; border: 1px solid var(--line-soft); border-radius: 0; padding: 24px 26px; }
 .nm-card { display: flex; flex-direction: column; gap: 10px; text-decoration: none; transition: border-color .2s, box-shadow .2s; }
 .nm-card:hover, .nm-card:focus-visible { border-color: var(--gold); box-shadow: var(--sh); }
-.nm-card-title { font-family: var(--sans); font-weight: 800; font-size: 18px; color: var(--navy); margin: 0; }
+.nm-card-title { font-family: var(--sans); font-weight: 600; font-size: 18px; color: var(--navy); margin: 0; }
 .nm-card-text { font-size: 14px; line-height: 1.6; color: var(--muted); }
-.nm-card-go { margin-top: auto; font-family: var(--sans); font-size: 12.5px; font-weight: 700; color: var(--gold-deep); }
+.nm-card-go { margin-top: auto; font-family: var(--sans); font-size: 13px; font-weight: 700; color: var(--gold-deep); }
 
 .nm-awards { display: flex; flex-direction: column; gap: 20px; }
-.nm-award-code { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--crimson); margin-bottom: 6px; }
+.nm-award-code { font-family: var(--sans); font-size: 13px; font-weight: 700; color: var(--crimson); margin-bottom: 6px; }
 .nm-award p { margin: 8px 0; }
 .nm-award .btn { margin-top: 10px; }
 .nm-rubric { list-style: none; padding: 0; margin: 6px 0 14px; max-width: 640px; }
@@ -23,14 +23,14 @@
 @media (max-width: 760px) { .nm-grid { grid-template-columns: 1fr; } }
 
 .nm-form { max-width: 760px; }
-.nm-form fieldset { border: 1px solid var(--line-soft); border-radius: 14px; padding: 24px 26px; margin: 0 0 22px; min-width: 0; }
-.nm-form legend { float: left; width: 100%; padding: 0; margin: 0 0 16px; font-family: var(--sans); font-weight: 800; font-size: 18px; color: var(--navy); }
+.nm-form fieldset { border: 1px solid var(--line-soft); border-radius: 0; padding: 24px 26px; margin: 0 0 22px; min-width: 0; }
+.nm-form legend { float: left; width: 100%; padding: 0; margin: 0 0 16px; font-family: var(--sans); font-weight: 600; font-size: 18px; color: var(--navy); }
 .nm-form legend + * { clear: both; }
 .nm-field { margin-bottom: 18px; }
 .nm-field > label:not(.nm-check), .nm-label { display: block; font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: var(--navy); margin-bottom: 5px; }
-.nm-hint { font-size: 12.5px; line-height: 1.5; color: var(--muted); margin: 0 0 6px; }
-.nm-error { font-size: 12.5px; color: var(--crimson); margin: 5px 0 0; }
-.nm-field input:not([type=radio]):not([type=file]), .nm-field select, .nm-field textarea { width: 100%; padding: 11px 13px; border: 1px solid var(--line-soft); border-radius: 8px; background: #fff; font-family: var(--sans); font-size: 14px; color: var(--ink); margin-bottom: 4px; }
+.nm-hint { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 0 0 6px; }
+.nm-error { font-size: 13px; color: var(--crimson); margin: 5px 0 0; }
+.nm-field input:not([type=radio]):not([type=file]), .nm-field select, .nm-field textarea { width: 100%; padding: 11px 13px; border: 1px solid var(--line-soft); border-radius: 0; background: #fff; font-family: var(--sans); font-size: 14px; color: var(--ink); margin-bottom: 4px; }
 .nm-field textarea { height: auto; min-height: 0; line-height: 1.6; resize: vertical; }
 .nm-field :is(input, select, textarea):focus { outline: 2px solid var(--gold); outline-offset: 1px; }
 .nm-check { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.5; margin-bottom: 10px; cursor: pointer; }

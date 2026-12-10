@@ -1,13 +1,13 @@
 @extends('layouts.admin.master')
 
-@section('title', 'Judging Management')
+@section('title', 'Judging')
 
 @section('style')
 <style>
     .jc-hero {
         border: none;
-        border-radius: 14px;
-        background: linear-gradient(135deg, #313a46 0%, #3a4453 100%);
+        border-radius: 0;
+        background: #000000;
         color: #fff;
         overflow: hidden;
         position: relative;
@@ -19,8 +19,8 @@
         right: -60px;
         width: 220px;
         height: 220px;
-        border-radius: 50%;
-        background: rgba(114, 124, 245, .18);
+        border-radius: 0;
+        background: rgba(224,181,91,0.32);
     }
     .jc-back-link {
         font-size: 12.5px;
@@ -60,7 +60,7 @@
     .jc-stat {
         background: rgba(255,255,255,.08);
         border: 1px solid rgba(255,255,255,.12);
-        border-radius: 10px;
+        border-radius: 0;
         padding: 12px 18px;
         min-width: 110px;
         text-align: center;
@@ -73,16 +73,16 @@
     }
     .jc-stat .lbl {
         font-size: 10.5px;
-        letter-spacing: .05em;
-        text-transform: uppercase;
+        
+        
         color: rgba(255,255,255,.55);
         margin-top: 4px;
     }
     .jc-stat.is-progress .val {
-        color: #0acf97;
+        color: #1f7a4d;
     }
     .jc-stat.is-progress.is-complete .val {
-        color: #0acf97;
+        color: #1f7a4d;
     }
 
     /* Sector sections */
@@ -92,7 +92,7 @@
     .jc-sector-title {
         font-size: 15px;
         font-weight: 700;
-        color: #313a46;
+        color: #1a1a1a;
         display: flex;
         align-items: center;
         gap: 10px;
@@ -102,12 +102,12 @@
         content: '';
         width: 4px;
         height: 18px;
-        background: #727cf5;
-        border-radius: 4px;
+        background: #8a5c05;
+        border-radius: 0;
     }
     .jc-sector-title .badge {
-        background: rgba(114,124,245,.1);
-        color: #727cf5;
+        background: rgba(224,181,91,0.18);
+        color: #8a5c05;
         font-weight: 600;
     }
 
@@ -117,8 +117,8 @@
         width: 100%;
         display: flex;
         flex-direction: column;
-        border: 1px solid #eef2f7;
-        border-radius: 12px;
+        border: 1px solid #e4ddcd;
+        border-radius: 0;
         padding: 20px;
         background: #fff;
     }
@@ -132,7 +132,7 @@
     .jc-award-title {
         font-size: 15px;
         font-weight: 700;
-        color: #313a46;
+        color: #1a1a1a;
         margin: 0;
         line-height: 1.35;
     }
@@ -142,14 +142,14 @@
     }
     .jc-award-desc {
         font-size: 13px;
-        color: #6c757d;
+        color: #5c5443;
         line-height: 1.6;
         margin-bottom: 14px;
     }
     .jc-read-more-btn {
         border: none;
         background: none;
-        color: #727cf5;
+        color: #8a5c05;
         font-weight: 600;
         font-size: 12.5px;
         padding: 0;
@@ -162,7 +162,7 @@
     .jc-award-actions {
         margin-top: auto;
         padding-top: 14px;
-        border-top: 1px solid #eef2f7;
+        border-top: 1px solid #e4ddcd;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -170,7 +170,7 @@
         flex-wrap: wrap;
     }
     .jc-award-actions .btn {
-        border-radius: 30px;
+        border-radius: 0;
         font-size: 12px;
     }
     .voted-indicator {
@@ -179,7 +179,7 @@
         gap: 5px;
         font-weight: 700;
         font-size: 11.5px;
-        color: #0acf97;
+        color: #1f7a4d;
     }
 
     /* Pagination */
@@ -189,14 +189,14 @@
     }
     .judge-pagination .page-link {
         border: none;
-        background: #f1f3fa;
-        border-radius: 8px;
+        background: #e4ddcd;
+        border-radius: 0;
         margin: 0 3px;
-        color: #6c757d;
+        color: #5c5443;
         font-weight: 600;
     }
     .judge-pagination .page-item.active .page-link {
-        background: #727cf5;
+        background: #8a5c05;
         color: #fff;
     }
 
@@ -204,7 +204,7 @@
     .criteria-html-content h1,
     .criteria-html-content h2,
     .criteria-html-content h3 {
-        color: #313a46;
+        color: #1a1a1a;
         font-weight: 700;
         margin-top: 1.25rem;
         margin-bottom: 0.6rem;
@@ -215,7 +215,7 @@
         margin-bottom: 1.2rem;
     }
     .criteria-html-content strong {
-        color: #727cf5;
+        color: #8a5c05;
         font-weight: 700;
     }
 </style>
@@ -224,18 +224,9 @@
 @section('content')
 <div class="container">
     <!-- start page title -->
-    <div class="row">
-        <div class="col-12">
-            <div class="page-title-box" style="margin-top: 20px; margin-bottom: 20px;">
-                <div class="page-title">
-                    <div style="width: 55px;float: left;height: 55px;background: turquoise;margin-right: 15px;">
-                    </div>
-                    <h4 style="display: block;">Award Year {{$currentYear?->year}}</h4>
-                    <h4 style="display: block;" class=" text-muted fw-normal mt-0 mb-0">
-                    </h4>
-                </div>
-            </div>
-        </div>
+    <div class="adm-head">
+        <h1>Judging</h1>
+        <p>Award year {{ $currentYear?->year ?? 'not set' }}</p>
     </div>
     <!-- end page title -->
 
@@ -293,7 +284,7 @@
                     <div class="jc-sector">
                         <h3 class="jc-sector-title">
                             {{$sector->name}}
-                            <span class="badge rounded-pill px-3">{{ count($sector->awards) }} Awards</span>
+                            <span class="badge px-3">{{ count($sector->awards) }} Awards</span>
                         </h3>
 
                         <div class="row">
@@ -354,7 +345,7 @@
     @empty
     <div class="row">
         <div class="col-12">
-            <div class="text-center p-5 bg-white rounded-4 shadow-sm">
+            <div class="text-center p-5 bg-white">
                 <i class="mdi mdi-file-search-outline fs-1 text-muted mb-3 d-block"></i>
                 <h5 class="fw-bold mb-1">No categories to judge yet</h5>
                 <p class="text-muted mb-0">Categories for this award programme haven't been set up, or judging hasn't opened.</p>
@@ -417,17 +408,7 @@ function openCriteriaModal(element) {
 }
 </script>
 
-@if (Session::has('success'))
-<script>
-    toastr.options = { "closeButton": true, "progressBar": true, "preventDuplicates": true };
-    toastr.success("{{ session('success') }}");
-</script>
-@endif
 
-@if (Session::has('danger'))
-<script>
-    toastr.options = { "closeButton": true, "progressBar": true, "preventDuplicates": true };
-    toastr.error("{{ session('danger') }}");
-</script>
-@endif
+
+
 @endsection

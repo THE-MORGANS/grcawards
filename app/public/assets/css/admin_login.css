@@ -1,0 +1,38 @@
+/* Admin sign-in pages: self-contained. */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
+* { box-sizing: border-box; margin: 0; }
+body { font: 400 15px/1.55 Poppins, -apple-system, "Segoe UI", sans-serif; color: #1a1a1a; background: #fff; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.lg-side { background: #000; color: #fff; padding: 48px 56px; display: flex; flex-direction: column; justify-content: space-between; border-bottom: 6px solid #e0b55b; position: sticky; top: 0; height: 100vh; }
+.lg-brand { display: flex; align-items: center; gap: 18px; color: #fff; text-decoration: none; font-size: 17px; font-weight: 600; line-height: 1.35; }
+.lg-brand img { width: 72px; height: 72px; object-fit: contain; }
+.lg-line { font-size: clamp(30px, 3.4vw, 50px); font-weight: 600; line-height: 1.16; max-width: 14ch; color: #ead3aa; }
+.lg-org { color: #bfb59d; font-size: 14px; }
+.lg-main { display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.lg-form { width: 100%; max-width: 420px; }
+h1 { font-size: 34px; font-weight: 600; line-height: 1.2; }
+.lg-sub { color: #5c5443; margin: 4px 0 28px; }
+.lg-form > label { display: block; font-weight: 500; margin-bottom: 6px; }
+input[type="email"], input[type="text"], input[type="password"] { width: 100%; height: 50px; padding: 0 16px; border: 1px solid #857c69; border-radius: 0; font: inherit; font-size: 16px; margin-bottom: 20px; background: #fff; color: inherit; }
+input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid #8a5c05; outline-offset: 2px; }
+.lg-brand:focus-visible { outline-color: #e0b55b; }
+.lg-pass { position: relative; }
+.lg-pass input:has(+ button) { padding-right: 76px; }
+.lg-pass button { position: absolute; right: 4px; top: 3px; height: 44px; padding: 0 14px; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 500; color: #8a5c05; cursor: pointer; }
+.lg-decl { border-left: 4px solid #e0b55b; background: #faf7f0; padding: 16px 18px; margin-bottom: 22px; }
+.lg-decl h2 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.lg-decl p { font-size: 13px; color: #5c5443; margin-bottom: 12px; }
+.lg-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; font-weight: 500; cursor: pointer; }
+.lg-check input { width: 20px; height: 20px; accent-color: #000; flex: none; margin-top: 1px; }
+.lg-btn { width: 100%; height: 52px; border: 0; background: #e0b55b; color: #000; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+.lg-btn:hover { background: #000; color: #fff; }
+.lg-err, .lg-ok { padding: 12px 16px; margin-bottom: 20px; border-left: 4px solid #b3261e; background: #fbeceb; color: #8c1d17; }
+.lg-ok { border-color: #1f7a4d; background: #e9f3ed; color: #14562f; }
+@media (max-width: 860px) {
+    body { display: block; }
+    .lg-side { position: static; height: auto; padding: 18px 20px; }
+    .lg-brand { gap: 12px; font-size: 14px; }
+    .lg-brand img { width: 48px; height: 48px; }
+    .lg-line, .lg-org { display: none; }
+    .lg-main { padding: 32px 20px 48px; }
+    h1 { font-size: 28px; }
+}

@@ -6,43 +6,43 @@
 <style>
     .audit-wrapper { max-width: 1200px; }
     .audit-header { margin-bottom: 1.5rem; }
-    .audit-header h1 { font-size: 22px; font-weight: 700; color: #313a46; margin-bottom: 4px; }
-    .audit-header p { color: #6c757d; font-size: 13.5px; margin: 0; }
+    .audit-header h1 { font-size: 22px; font-weight: 700; color: #1a1a1a; margin-bottom: 4px; }
+    .audit-header p { color: #5c5443; font-size: 13.5px; margin: 0; }
 
-    .audit-card { background: #fff; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.06); border: 1px solid #eef2f7; }
-    .audit-filter-bar { padding: 16px 20px; border-bottom: 1px solid #eef2f7; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .audit-card { background: #fff; border-radius: 0; box-shadow: none; border: 1px solid #e4ddcd; }
+    .audit-filter-bar { padding: 16px 20px; border-bottom: 1px solid #e4ddcd; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .audit-filter-bar select { max-width: 220px; }
 
     .audit-table { width: 100%; border-collapse: collapse; }
     .audit-table thead th {
-        background: #f7f8fc; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em;
-        color: #6c757d; padding: 12px 20px; text-align: left; border-bottom: 1px solid #eef2f7;
+        background: #faf7f0; font-size: 11px; font-weight: 700;  
+        color: #5c5443; padding: 12px 20px; text-align: left; border-bottom: 1px solid #e4ddcd;
     }
-    .audit-table tbody td { padding: 14px 20px; border-bottom: 1px solid #f4f5f9; font-size: 13.5px; vertical-align: middle; }
+    .audit-table tbody td { padding: 14px 20px; border-bottom: 1px solid #faf7f0; font-size: 13.5px; vertical-align: middle; }
     .audit-table tbody tr:last-child td { border-bottom: none; }
-    .audit-table tbody tr:hover { background: #fbfbfe; }
+    .audit-table tbody tr:hover { background: #faf7f0; }
 
     .judge-cell { display: flex; align-items: center; gap: 10px; }
     .judge-avatar {
-        width: 34px; height: 34px; border-radius: 50%; background: #eef2ff; color: #727cf5;
+        width: 34px; height: 34px; border-radius: 0; background: #faf7f0; color: #8a5c05;
         display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0;
     }
-    .judge-name { font-weight: 600; color: #313a46; }
-    .judge-email { font-size: 12px; color: #98a6ad; }
+    .judge-name { font-weight: 600; color: #1a1a1a; }
+    .judge-email { font-size: 12px; color: #5c5443; }
 
     .event-badge {
         display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700;
-        text-transform: uppercase; letter-spacing: .03em; padding: 4px 11px; border-radius: 30px;
+          padding: 4px 11px; border-radius: 0;
     }
-    .event-badge.login { background: rgba(10,207,151,.1); color: #0acf97; }
-    .event-badge.logout { background: rgba(152,166,173,.15); color: #6c757d; }
-    .event-badge.vote { background: rgba(114,124,245,.1); color: #727cf5; }
+    .event-badge.login { background: rgba(31,122,77,.1); color: #1f7a4d; }
+    .event-badge.logout { background: rgba(224,181,91,.15); color: #5c5443; }
+    .event-badge.vote { background: rgba(224,181,91,0.18); color: #8a5c05; }
 
-    .audit-award { color: #313a46; }
-    .audit-award small { display: block; color: #98a6ad; font-size: 11.5px; }
-    .audit-muted { color: #98a6ad; }
+    .audit-award { color: #1a1a1a; }
+    .audit-award small { display: block; color: #5c5443; font-size: 11.5px; }
+    .audit-muted { color: #5c5443; }
 
-    .audit-empty { padding: 60px 20px; text-align: center; color: #98a6ad; }
+    .audit-empty { padding: 60px 20px; text-align: center; color: #5c5443; }
     .audit-empty i { font-size: 40px; display: block; margin-bottom: 10px; opacity: .5; }
 
     .audit-pagination { padding: 16px 20px; }
@@ -58,7 +58,7 @@
 
     <div class="audit-card">
         <form method="GET" class="audit-filter-bar">
-            <label for="event" class="mb-0 fw-semibold" style="font-size: 13px; color: #6c757d;">Event</label>
+            <label for="event" class="mb-0 fw-semibold" style="font-size: 13px; color: #5c5443;">Event</label>
             <select name="event" id="event" class="form-select form-select-sm" onchange="this.form.submit()">
                 <option value="" {{ !$eventFilter ? 'selected' : '' }}>All events</option>
                 <option value="login" {{ $eventFilter === 'login' ? 'selected' : '' }}>Login</option>

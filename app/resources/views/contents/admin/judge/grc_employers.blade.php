@@ -117,17 +117,7 @@
 @endsection
 
 @section('scripts')
-@if(Session::has('success'))
-<script>
-    toastr.options = { "closeButton": true, "progressBar": true, "preventDuplicates": true };
-    toastr.success("{{ session('success') }}");
-</script>
-@endif
 
-@if(Session::has('danger'))
-<script>
-    toastr.options = { "closeButton": true, "progressBar": true, "preventDuplicates": true };
-    toastr.error("{{ session('danger') }}");
-</script>
-@endif
+
+
 @endsection

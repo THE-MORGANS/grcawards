@@ -23,6 +23,7 @@ $(document).ready(function($){
         let hrefo = $('a[data-action=create]').attr('href');
         $('#form-award').attr('action', hrefo);
         $("#form-award input[name=_method]").remove();
+        $('#award_name, #award_location, #award_year').val('');
         $('#modal-title').html('Create Awards Program');
         $('#btn-save').html('Create');
         
@@ -45,7 +46,9 @@ $(document).ready(function($){
         $('#form-award').prepend('<input type="hidden" name="_method" value="PUT">');
         $('#modal-title').html('Edit Awards Program');
         $('#award_name').val($(this).attr('data-name'));
-        $('#init').replaceWith('<option id=init value='+ year +' selected>'+year+'</option>');
+        // Past editions aren't in the list, which starts at this year.
+        if (!$('#award_year option[value="' + year + '"]').length) $('#award_year').append($('<option>').val(year).text(year));
+        $('#award_year').val(year);
         $('#award_location').val($(this).attr('data-loc'));
         $('#btn-save').html('Update');
         

@@ -20,7 +20,7 @@ class VoteCountController extends Controller
 
     public function getCatSec($award_program_id )
     {
-        $award_program = Hashids::connection('awardProgram')->decode($award_program_id)[0];
+        $award_program = Hashids::connection('awardProgram')->decode($award_program_id)[0] ?? abort(404);
 
         $categories = Category::where('award_program_id', $award_program)->get();
 
@@ -43,11 +43,11 @@ class VoteCountController extends Controller
 
     public function getSectorsAwards($award_program_id, $category_id)
     {
-        $award_program = Hashids::connection('awardProgram')->decode($award_program_id)[0];
-        $category= Hashids::connection('category')->decode($category_id)[0];
+        $award_program = Hashids::connection('awardProgram')->decode($award_program_id)[0] ?? abort(404);
+        $category= Hashids::connection('category')->decode($category_id)[0] ?? abort(404);
 
         $sectors = Sector::where([['award_program_id','=', $award_program],['category_id','=',$category]])->get();
-        $category_dets = Category::find($category);
+        $category_dets = Category::findOrFail($category);
         $nominees = Nominee::where('award_program_id', $award_program)->get();
 
         foreach($sectors as $sector){

@@ -9,8 +9,9 @@ class AdminRegionController extends Controller
     /**
      * Switches the admin's currently-selected region (session('admin_region'),
      * read by SetAdminRegionConnection middleware on every subsequent
-     * request) and sends them back to wherever they switched from — or the
-     * award-programs listing if there's no sensible referrer.
+     * request) and sends them to that region's programme list. Not back to the
+     * page they were on: programme ids repeat across regions, so it would open
+     * a different programme, or a 404.
      */
     public function switch(Request $request, string $region)
     {
@@ -20,6 +21,6 @@ class AdminRegionController extends Controller
             $request->session()->put('admin_region', $region);
         }
 
-        return redirect($request->headers->get('referer') ?: route('award.programs'));
+        return redirect()->route('award.programs');
     }
 }

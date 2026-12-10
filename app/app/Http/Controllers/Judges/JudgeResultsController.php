@@ -25,7 +25,7 @@ class JudgeResultsController extends Controller
      */
     public function categories($award_program_id)
     {
-        $award_program = Hashids::connection('awardProgram')->decode($award_program_id)[0];
+        $award_program = Hashids::connection('awardProgram')->decode($award_program_id)[0] ?? abort(404);
 
         $categories = Category::where('award_program_id', $award_program)->get();
 
@@ -52,11 +52,11 @@ class JudgeResultsController extends Controller
      */
     public function sectorsAwards($award_program_id, $category_id)
     {
-        $award_program = Hashids::connection('awardProgram')->decode($award_program_id)[0];
-        $category = Hashids::connection('category')->decode($category_id)[0];
+        $award_program = Hashids::connection('awardProgram')->decode($award_program_id)[0] ?? abort(404);
+        $category = Hashids::connection('category')->decode($category_id)[0] ?? abort(404);
 
         $sectors = Sector::where([['award_program_id', '=', $award_program], ['category_id', '=', $category]])->get();
-        $category_dets = Category::find($category);
+        $category_dets = Category::findOrFail($category);
 
         foreach ($sectors as $sector) {
             $sector->hashid = Hashids::connection('sector')->encode($sector->id);
@@ -136,7 +136,7 @@ class JudgeResultsController extends Controller
                 return [
                     'judge_name' => $judge?->fullname ?? "Judge #{$v->judge_id}",
                     'judge_email' => $judge?->email,
-                    'score' => is_numeric($v->votes) ? (int) $v->votes : null,
+                    'score' => is_numeric($v->votes) ? (float) $v->votes : null,
                     'comment' => $v->comment,
                     'submitted_at' => $v->created_at,
                 ];

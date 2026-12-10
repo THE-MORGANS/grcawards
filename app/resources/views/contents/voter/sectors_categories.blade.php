@@ -98,7 +98,7 @@
         style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
         <div>
           <h3 style="color:#fff">Voting has closed</h3>
-          <p style="color:#c2cae0;font-size:14px">Thank you to everyone who took part — winners will be announced at the Gala.</p>
+          <p style="color:#d9d2c4;font-size:14px">Thank you to everyone who took part — winners will be announced at the Gala.</p>
         </div>
         <a class="btn btn-gold" href="{{ route('show_top_nominees') }}">See Top 3 Finalists →</a>
       </div>

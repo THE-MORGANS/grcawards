@@ -1,4 +1,5 @@
 <meta charset="utf-8" />
+<script src="{{ asset('assets/js/loading.js') }}?v=1" defer></script>
 @php
     $seoPage = config('seo.pages')[optional(request()->route())->getName()] ?? [];
     $seoTitle = $seoTitle ?? $seoPage['title'] ?? null;

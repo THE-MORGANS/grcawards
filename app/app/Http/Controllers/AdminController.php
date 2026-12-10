@@ -10,10 +10,6 @@ use Illuminate\Support\Facades\Session;
 
 class AdminController extends Controller
 {
-    public function getAdmins()
-    {
-        echo "This is the Admin Page";
-    }
 
     public function UploadFile(){
 
@@ -32,7 +28,6 @@ class AdminController extends Controller
                 'folder' => 'grcfincrimeawards/gallery/'
             ])->getSecurePath();
 
-            $progam = AwardProgram::where('status', 1)->first();
       Gallery::create([
             'award_program_id' => $request->award_program,
             'path' => $image_url,
@@ -40,7 +35,7 @@ class AdminController extends Controller
 
          ]);
 }
-return back();
+return back()->with('success', count($request->file('images')) . ' image(s) uploaded.');
 }
 
 }

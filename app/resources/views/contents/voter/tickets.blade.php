@@ -37,11 +37,11 @@
             <h3>Full Delegate Pass</h3>
             @if($promoActive)
             <div class="amt" style="margin-bottom:0;">
-              <small style="text-decoration:line-through;color:#8b93b0;">USD 250 / KES 32,500</small>
+              <small style="text-decoration:line-through;color:#5c5443;">USD 250 / KES 32,500</small>
             </div>
-            <div class="amt" style="margin-top:0;"><small>USD</small> 115 <small style="color:#8b93b0">/ KES 15,000</small></div>
+            <div class="amt" style="margin-top:0;"><small>USD</small> 115 <small style="color:#5c5443">/ KES 15,000</small></div>
             @else
-            <div class="amt"><small>USD</small> 250 <small style="color:#8b93b0">/ KES 32,500</small></div>
+            <div class="amt"><small>USD</small> 250 <small style="color:#5c5443">/ KES 32,500</small></div>
             @endif
             <div class="sub">Global Summit 09:00–15:00 + Global Awards Gala 18:00–21:00</div>
             <ul style="text-align:left">
@@ -58,7 +58,7 @@
           <!--
           <div class="price">
             <h3>Summit Pass</h3>
-            <div class="amt"><small>USD</small> 100 <small style="color:#8b93b0">/ KES 19,500</small></div>
+            <div class="amt"><small>USD</small> 100 <small style="color:#5c5443">/ KES 19,500</small></div>
             <div class="sub">Morning access only</div>
             <ul>
               <li>Summit sessions 09:00–15:00</li>
@@ -70,7 +70,7 @@
           </div>
           <div class="price">
             <h3>Gala Only Pass</h3>
-            <div class="amt"><small>USD</small> 150 <small style="color:#8b93b0">/ KES 28,600</small></div>
+            <div class="amt"><small>USD</small> 150 <small style="color:#5c5443">/ KES 28,600</small></div>
             <div class="sub">Evening access</div>
             <ul>
               <li>Cocktail reception</li>
@@ -84,7 +84,7 @@
 
           <div class="price" style="text-align:center">
             <h3>Student Promo</h3>
-            <div class="amt"><small>USD</small> 77 <small style="color:#8b93b0">/ KES 10,000</small></div>
+            <div class="amt"><small>USD</small> 77 <small style="color:#5c5443">/ KES 10,000</small></div>
             <div class="sub">Global Summit 09:00–15:00 + Global Awards Gala 18:00–21:00 — valid ID required</div>
             <ul style="text-align:left">
               <li>Full Summit programme</li>
@@ -100,7 +100,7 @@
         <div class="price-grid" style="grid-template-columns:repeat(2, 1fr);max-width:720px;margin:0 auto">
           <div class="price" style="text-align:center">
             <h3>Guest Discount Plan A</h3>
-            <div class="amt"><small>USD</small> 23 <small style="color:#8b93b0">/ KES 3,000</small></div>
+            <div class="amt"><small>USD</small> 23 <small style="color:#5c5443">/ KES 3,000</small></div>
             <div class="sub">Global Summit 09:00–15:00 + Global Awards Gala 18:00–21:00 — guest discount rate</div>
             <ul style="text-align:left">
               <li>Full Summit programme</li>
@@ -112,7 +112,7 @@
 
           <div class="price" style="text-align:center">
             <h3>Guest Discount Plan B</h3>
-            <div class="amt"><small>USD</small> 38 <small style="color:#8b93b0">/ KES 5,000</small></div>
+            <div class="amt"><small>USD</small> 38 <small style="color:#5c5443">/ KES 5,000</small></div>
             <div class="sub">Global Summit 09:00–15:00 + Global Awards Gala 18:00–21:00 — guest discount rate</div>
             <ul style="text-align:left">
               <li>Full Summit programme</li>

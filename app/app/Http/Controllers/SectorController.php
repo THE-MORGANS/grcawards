@@ -95,9 +95,13 @@ class SectorController extends Controller
 
     public function deleteSector(Request $request, $award_program, $sector)
     {
-        $sector_id = Hashids::connection('sector')->decode($sector)[0];
+        $sector_id = Hashids::connection('sector')->decode($sector)[0] ?? null;
 
         if ($temp_sect = Sector::where('id', $sector_id)->first()) {
+            if ($temp_sect->awards()->exists()) {
+                return redirect()->route('admin.show_sectors', $award_program)
+                    ->with('danger', 'This sector still has awards. Move or delete them first.');
+            }
             $temp_sect->delete();
             $request->session()->flash('success', 'Sector deleted successfully');
             return redirect()->route('admin.show_sectors', $award_program);

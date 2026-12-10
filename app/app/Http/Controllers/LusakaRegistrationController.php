@@ -103,7 +103,7 @@ class LusakaRegistrationController extends Controller
     {
         $reg = LusakaSummitRegistration::findOrFail($request->reg_id);
         $index = $request->delegate_index;
-        $status = $request->status;
+        $status = $request->boolean('status');
 
         $delegates = $reg->delegates_data;
         if (isset($delegates[$index])) {

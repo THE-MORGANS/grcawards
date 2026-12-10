@@ -1,19 +1,14 @@
-<meta charset="utf-8" />
-    <title>GRCFinCrimeAwards | @yield('title','Admin index')</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta content="." name="description" />
-    <meta content="GRC Awards" name="author" />
-    <!-- App favicon -->
-    <link rel="shortcut icon" href="{{asset('public/assets/images/favicon.ico')}}">
+<meta charset="utf-8">
+<title>@yield('title', 'Award programmes') | GRC &amp; Financial Crime Prevention Awards Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="shortcut icon" href="{{ asset('assets/images/favicon.ico') }}">
 
-    <!-- third party css -->
-    <link href="{{asset('public/assets/css/vendor/jquery-jvectormap-1.2.2.css')}}" rel="stylesheet" type="text/css" />
-    <!-- third party css end -->
+<link href="{{ asset('assets/css/icons.min.css') }}" rel="stylesheet">
+<link href="{{ asset('assets/css/app.min.css') }}" rel="stylesheet" id="light-style">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet">
 
-    <!-- App css -->
-    <link href="{{asset('/assets/css/icons.min.css')}}" rel="stylesheet" type="text/css" />
-    <link href="{{asset('/assets/css/app.min.css')}}" rel="stylesheet" type="text/css" id="light-style" />
-    <link href="{{asset('/assets/css/app-dark.min.css')}}" rel="stylesheet" type="text/css" id="dark-style" />
-    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+@yield('style')
 
-    @yield('style')
+{{-- Last, so it can restyle the template and the page styles above. --}}
+<link href="{{ asset('assets/css/admin_theme.css') }}?v=1" rel="stylesheet">

@@ -7,7 +7,7 @@ function exportWinnersPodium(captureId, filename, btn) {
     btn.innerHTML = '<i class="mdi mdi-loading mdi-spin me-1"></i> Preparing...';
 
     var target = document.getElementById(captureId);
-    html2canvas(target, { scale: 2, backgroundColor: '#f7f8fc', useCORS: true }).then(function (canvas) {
+    html2canvas(target, { scale: 2, backgroundColor: '#faf7f0', useCORS: true }).then(function (canvas) {
         var imgData = canvas.toDataURL('image/png');
         var jsPDF = window.jspdf.jsPDF;
         var pdf = new jsPDF({

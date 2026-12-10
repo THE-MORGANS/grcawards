@@ -14,6 +14,9 @@ class Admin extends Authenticatable
 
     protected $table = 'admins';
 
+    // Accounts live in the shared database, whichever region an admin has selected.
+    protected $connection = 'mysql';
+
     protected $guard = 'admin';
 
     /**
@@ -41,9 +44,7 @@ class Admin extends Authenticatable
         $fname = $this->firstname;
         $lname = $this->lastname;
 
-        $initials = $fname[0];
-        $initials .= $lname[0];
-        return strtoupper($initials);
+        return strtoupper(mb_substr((string) $fname, 0, 1) . mb_substr((string) $lname, 0, 1));
     }
 
     public function getFullnameAttribute()

@@ -114,7 +114,7 @@
         style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
         <div>
           <h3 style="color:#fff">The winners are revealed at the Gala.</h3>
-          <p style="color:#c2cae0;font-size:14px">Judges' scores stay confidential until the night — join us in
+          <p style="color:#d9d2c4;font-size:14px">Judges' scores stay confidential until the night — join us in
             Nairobi to see who takes it.</p>
         </div>
         <a class="btn btn-gold" href="{{ route('show_tickets') }}">Get Your Ticket →</a>

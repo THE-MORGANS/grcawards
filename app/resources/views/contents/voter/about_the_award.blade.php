@@ -170,7 +170,7 @@
         style="margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
         <div>
           <h3 style="color:#fff">Call for partnerships &amp; collaboration</h3>
-          <p style="color:#c2cae0;font-size:14px">We welcome firms, regulatory bodies, academic institutions,
+          <p style="color:#d9d2c4;font-size:14px">We welcome firms, regulatory bodies, academic institutions,
             RegTech companies and consultants.</p>
         </div>
         <a class="btn btn-gold" href="{{ route('show_contact') }}">Partner With Us →</a>

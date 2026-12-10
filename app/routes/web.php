@@ -4,7 +4,6 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\VoteController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AwardController;
-use App\Http\Controllers\VoterController;
 use App\Http\Controllers\SectorController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\VoteCountController;
@@ -66,8 +65,7 @@ Route::prefix('admin')->group(function () {
         Route::post('create', [AwardProgramsController::class, 'AddAwardProgram'])->name('award.program.create');
         Route::prefix('{award_program}')->group(function () {
             Route::get('dashboard', [AwardProgramsController::class, 'getAwardProgramDashboard'])->name('award.program')->withoutMiddleware('super_admin');
-            Route::get('edit', [AwardProgramsController::class, 'editAwardProgram'])->name('award.program.edit');
-            Route::get('delete', [AwardProgramsController::class, 'deleteAwardProgram'])->name('award.program.delete');
+            Route::delete('delete', [AwardProgramsController::class, 'deleteAwardProgram'])->name('award.program.delete');
             Route::put('update', [AwardProgramsController::class, 'updateAwardProgram'])->name('award.program.update');
             Route::get('dates', [AwardProgramDatesController::class, 'edit'])->name('award.program.dates');
             Route::put('dates', [AwardProgramDatesController::class, 'update'])->name('award.program.dates.update');
@@ -103,13 +101,6 @@ Route::prefix('admin')->group(function () {
                 Route::get('categories/{category}/export', [VoteCountController::class, 'exportSectorsAwards'])->name('admin.export_sectors_awards');
             });
 
-            Route::prefix('voters')->group(function () {
-                Route::get('', [VoterController::class, 'getVoters'])->name('admin.get_voters');
-            });
-
-            Route::prefix('admins')->group(function () {
-                Route::get('', [AdminController::class, 'getAdmins'])->name('admin.get_admins');
-            });
 
 
             Route::prefix('summit')->group(function () {

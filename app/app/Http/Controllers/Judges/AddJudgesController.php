@@ -18,15 +18,14 @@ class AddJudgesController extends Controller
     {
         $validated = Validator::make($request->all(),[
             'fullname' => 'required',
-            'email' => 'required|unique:admins,email',
+            'email' => 'required|email|unique:mysql.admins,email',
             'password' => 'required|min:5',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048'
         ]); 
         if($validated->fails()){
-            $request->session()->flash('error', 'Some Fields are missing');
-            return back()->withInput($request->all())->withErrors($validated);
+            return back()->withInput($request->except('password', 'image'))->withErrors($validated);
         }
-        $names = explode(' ', $request->fullname);
+        $names = explode(' ', trim($request->fullname), 2);
         
         // dd($request->fullname);
     
@@ -61,10 +60,8 @@ class AddJudgesController extends Controller
                 $admin->password = bcrypt($request->password);
                 $admin->save();
 
-                sleep(2);
-                $admins = Admin::latest()->first();
                 $judge = new Judge;
-                $judge->admin_id = $admins->id;
+                $judge->admin_id = $admin->id;
                 $judge->name = $request->fullname;
                 $judge->award_program_id  = $award_program_id[0];
                 $judge->position = $request->position; 

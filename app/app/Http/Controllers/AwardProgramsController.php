@@ -33,12 +33,14 @@ class AwardProgramsController extends Controller
         $awp_id = Hashids::connection('awardProgram')->decode($award_program);
         $program = AwardProgram::whereKey($awp_id)->firstOrFail();
         $data['currentYear'] = $program;
-        $data['votes'] = Vote::where('award_program_id', $program->id)->get();
-        $data['voters'] = Voter::get();
-        $data['category'] = Category::where('award_program_id', $program->id)->get();
-        $data['sector'] = Sector::where('award_program_id', $program->id)->get();
-        $data['awards'] = Award::where('award_program_id', $program->id)->get();
-        $data['nominees'] = Nominee::where('award_program_id', $program->id)->get();
+        $data['stats'] = [
+            ['Voters', 'account-group-outline', Voter::count()],
+            ['Public votes', 'thumb-up-outline', Vote::where('award_program_id', $program->id)->count()],
+            ['Categories', 'shape-outline', Category::where('award_program_id', $program->id)->count()],
+            ['Sectors', 'layers-outline', Sector::where('award_program_id', $program->id)->count()],
+            ['Awards', 'trophy-outline', Award::where('award_program_id', $program->id)->count()],
+            ['Nominees', 'account-outline', Nominee::where('award_program_id', $program->id)->count()],
+        ];
         $data['voters_pg'] = Voter::latest()->simplePaginate(10);
         return view('contents.admin.dashboard', $data);
     }
@@ -47,7 +49,7 @@ class AwardProgramsController extends Controller
     {
         $request->validate([
             'award_name' => ['required', 'string'],
-            'award_year' => ['required', 'string'],
+            'award_year' => ['required', 'integer', 'between:2020,2100'],
             'award_location' => ['required', 'string'],
         ]);
 
@@ -64,6 +66,12 @@ class AwardProgramsController extends Controller
 
     public function updateAwardProgram(Request $request, $award_program)
     {
+        $request->validate([
+            'award_name' => ['required', 'string'],
+            'award_year' => ['required', 'integer', 'between:2020,2100'],
+            'award_location' => ['required', 'string'],
+        ]);
+
         $awp_id = Hashids::connection('awardProgram')->decode($award_program);
         if ($awp = AwardProgram::where('id', $awp_id)->first()) 
         {
@@ -85,6 +93,9 @@ class AwardProgramsController extends Controller
         $awp_id = Hashids::connection('awardProgram')->decode($award_program);
 
         if ($awp = AwardProgram::where('id', $awp_id)->first()) {
+            if (Category::where('award_program_id', $awp->id)->exists()) {
+                return redirect()->route('award.programs')->with('danger', "{$awp->name} has categories and awards, so it cannot be deleted. Deactivate it instead.");
+            }
             $awp->delete();
             $request->session()->flash('success', 'Award Program Deleted Successfully');
             return redirect()->route('award.programs');

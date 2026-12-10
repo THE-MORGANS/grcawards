@@ -4,8 +4,6 @@
 
 @section('style')
 <link href="{{asset('assets/css/judges_list_redesign.css')}}" rel="stylesheet" type="text/css" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/line-icons/4.0/line-icons.css" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@6.5.95/css/materialdesignicons.min.css">
 @endsection
 
 @section('content')
@@ -38,7 +36,7 @@
         <!-- Add Judge Sidebar -->
         <div class="glass-card">
             <h4 class="card-title-modern">
-                <i class="lni lni-user-plus"></i> Add New Judge
+                <i class="mdi mdi-account-plus-outline"></i> Add New Judge
             </h4>
             <form class="needs-validation modern-form" method="POST" action="{{route('admin.create_judges', $award_program)}}" enctype="multipart/form-data" name="add-judge-form" id="add-judge-form">
                 @csrf
@@ -81,7 +79,7 @@
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
                     <div class="text-center">
-                        <img id="imagePreview" src="#" alt="Preview" style="display: none; max-width: 120px; height: 120px; object-fit: cover; margin: 15px auto; border-radius: 12px;" />
+                        <img id="imagePreview" alt="Preview" style="display: none; max-width: 120px; height: 120px; object-fit: cover; margin: 15px auto; border-radius: 0;" />
                     </div>
                 </div>
 
@@ -94,7 +92,7 @@
                 </div>
 
                 <button type="submit" class="btn btn-register-judge">
-                    <i class="lni lni-save me-2"></i> Register Judge
+                    <i class="mdi mdi-content-save-outline me-2"></i> Register Judge
                 </button>
             </form>
         </div>
@@ -103,7 +101,7 @@
         <div class="glass-card" style="overflow: hidden;">
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h4 class="card-title-modern mb-0">
-                    <i class="lni lni-users"></i> Registered Judges
+                    <i class="mdi mdi-account-group-outline"></i> Registered Judges
                 </h4>
             </div>
 
@@ -129,7 +127,7 @@
                                         @if($judge->path_to_image)
                                             <img src="{{ asset($judge->path_to_image) }}" class="judge-profile-img">
                                         @else
-                                            <div class="bg-soft-primary d-flex align-items-center justify-content-center h-100 text-primary fw-bold" style="background: #eef2ff;">
+                                            <div class="bg-soft-primary d-flex align-items-center justify-content-center h-100 text-primary fw-bold" style="background: #faf7f0;">
                                                 {{ substr($judge->name, 0, 1) }}
                                             </div>
                                         @endif
@@ -141,13 +139,13 @@
                                 </div>
                             </td>
                             <td>
-                                <span class="badge bg-soft-info text-info rounded-pill px-3 py-1" style="background: #ecfeff;">
+                                <span class="badge bg-soft-info text-info px-3 py-1" style="background: #faf7f0;">
                                     {{ $judge->awardProgram->year ?? 'N/A' }}
                                 </span>
                             </td>
                             <td>
                                 <div class="votes-badge-pill">
-                                    <i class="lni lni-check-box"></i>
+                                    <i class="mdi mdi-check-circle-outline"></i>
                                     {{ count($judge->judges_votes($judge->admin_id)) }} Awards
                                 </div>
                             </td>
@@ -171,7 +169,7 @@
                             <div class="modal-dialog modal-dialog-centered">
                                 <div class="modal-content modal-content-glass">
                                     <div class="modal-header modal-header-modern">
-                                        <h5 class="modal-title fw-bold"><i class="lni lni-pencil-alt me-2"></i>Edit Judge: {{ $judge->name }}</h5>
+                                        <h5 class="modal-title fw-bold"><i class="mdi mdi-pencil-outline me-2"></i>Edit Judge: {{ $judge->name }}</h5>
                                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                     </div>
                                     <form method="POST" action="{{route('admin.update_judges', $award_program)}}" enctype="multipart/form-data">
@@ -212,15 +210,15 @@
                                             </div>
 
                                             @if($judge->path_to_image)
-                                            <div class="mt-2 text-center p-2 bg-light rounded-3">
+                                            <div class="mt-2 text-center p-2 bg-light">
                                                 <p class="small text-muted mb-2">Current Image</p>
-                                                <img src="{{ asset($judge->path_to_image) }}" class="rounded-circle shadow-sm" width="80" height="80" style="object-fit: cover;">
+                                                <img src="{{ asset($judge->path_to_image) }}" class="rounded-circle" width="80" height="80" style="object-fit: cover;">
                                             </div>
                                             @endif
                                         </div>
                                         <div class="modal-footer border-0 p-4">
-                                            <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
-                                            <button type="submit" class="btn btn-primary rounded-pill px-4" style="background: var(--primary-gradient); border: none;">Save Changes</button>
+                                            <button type="button" class="btn btn-light px-4" data-bs-dismiss="modal">Cancel</button>
+                                            <button type="submit" class="btn btn-primary px-4" style="background: var(--primary-gradient); border: none;">Save Changes</button>
                                         </div>
                                     </form>
                                 </div>
@@ -247,17 +245,7 @@
     });
 </script>
 
-@if(Session::has('success'))
-<script>
-    toastr.options = { "closeButton": true, "progressBar": true, "preventDuplicates": true };
-    toastr.success("{{ session('success') }}");
-</script>
-@endif
 
-@if(Session::has('danger'))
-<script>
-    toastr.options = { "closeButton": true, "progressBar": true, "preventDuplicates": true };
-    toastr.error("{{ session('danger') }}");
-</script>
-@endif
-@endsection
+
+
+@endsection

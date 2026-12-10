@@ -15,7 +15,7 @@
 .spk-card {
     background: #fff;
     border: 1px solid var(--line-soft);
-    border-radius: 12px;
+    border-radius: 0;
     overflow: hidden;
     cursor: pointer;
     transition: transform .2s, box-shadow .2s;
@@ -23,7 +23,6 @@
     border: 1px solid var(--line-soft);
 }
 .spk-card:hover, .spk-card:focus-visible {
-    transform: translateY(-3px);
     box-shadow: var(--sh);
 }
 .spk-card img {
@@ -47,14 +46,14 @@
     height: auto;
     aspect-ratio: 548 / 640;
     object-fit: cover;
-    border-radius: 10px;
+    border-radius: 0;
     border: 1px solid var(--line-soft);
 }
 
 /* Lightbox */
 .spk-lightbox {
     position: fixed; inset: 0; z-index: 2000;
-    background: rgba(14, 24, 56, 0.94);
+    background: rgba(0, 0, 0, 0.94);
     display: none;
     align-items: center; justify-content: center;
     padding: 20px;
@@ -63,12 +62,12 @@
 .spk-lightbox img {
     max-width: min(90vw, 700px);
     max-height: 88vh;
-    border-radius: 8px;
-    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+    border-radius: 0;
+    box-shadow: none;
 }
 .spk-lightbox-close {
     position: absolute; top: 18px; right: 22px;
-    width: 42px; height: 42px; border-radius: 50%;
+    width: 42px; height: 42px; border-radius: 0;
     background: rgba(255,255,255,.12); color: #fff; border: none;
     font-size: 22px; line-height: 1; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
@@ -76,7 +75,7 @@
 .spk-lightbox-close:hover { background: rgba(255,255,255,.22); }
 .spk-lightbox-nav {
     position: absolute; top: 50%; transform: translateY(-50%);
-    width: 46px; height: 46px; border-radius: 50%;
+    width: 46px; height: 46px; border-radius: 0;
     background: rgba(255,255,255,.12); color: #fff; border: none;
     font-size: 22px; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
@@ -86,8 +85,7 @@
 .spk-lightbox-next { right: 16px; }
 .spk-lightbox-counter {
     position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
-    color: rgba(255,255,255,.75); font-family: var(--sans); font-size: 12.5px;
-    letter-spacing: .04em;
+    color: rgba(255,255,255,.75); font-family: var(--sans); font-size: 13px;
 }
 
 @media (max-width: 600px) {

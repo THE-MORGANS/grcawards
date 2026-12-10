@@ -1,8 +1,8 @@
 :root {
-    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    --secondary-gradient: linear-gradient(135deg, #00c6fb 0%, #005bea 100%);
-    --accent-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-    --success-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    --primary-gradient: #000000;
+    --secondary-gradient: #000000;
+    --accent-gradient: #000000;
+    --success-gradient: #000000;
     
     --glass-bg: rgba(255, 255, 255, 0.7);
     --glass-border: rgba(255, 255, 255, 0.4);
@@ -14,7 +14,7 @@
 
 .dashboard-wrapper {
     padding: 2rem 1.5rem;
-    animation: fadeIn 0.6s ease-out;
+    
 }
 
 @keyframes fadeIn {
@@ -25,13 +25,13 @@
 /* Header Section */
 .hero-section {
     background: var(--primary-gradient);
-    border-radius: var(--card-radius);
+    border-radius: 0;
     padding: 3rem 2.5rem;
     margin-bottom: 2.5rem;
     color: white;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 10px 25px rgba(118, 75, 162, 0.3);
+    box-shadow: none;
 }
 
 .hero-section::before {
@@ -42,7 +42,7 @@
     width: 300px;
     height: 300px;
     background: rgba(255, 255, 255, 0.1);
-    border-radius: 50%;
+    border-radius: 0;
     z-index: 0;
 }
 
@@ -55,7 +55,7 @@
     font-size: 2.5rem;
     font-weight: 800;
     margin-bottom: 0.5rem;
-    letter-spacing: -0.5px;
+    
 }
 
 .hero-subtitle {
@@ -74,12 +74,12 @@
 
 .modern-card {
     background: var(--glass-bg);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    
+    
     border: 1px solid var(--glass-border);
-    border-radius: var(--card-radius);
+    border-radius: 0;
     padding: 1.75rem;
-    box-shadow: var(--glass-shadow);
+    box-shadow: none;
     transition: transform var(--transition-speed), box-shadow var(--transition-speed);
     display: flex;
     flex-direction: column;
@@ -89,14 +89,14 @@
 }
 
 .modern-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.25);
+    
+    box-shadow: none;
 }
 
 .card-icon-container {
     width: 56px;
     height: 56px;
-    border-radius: 16px;
+    border-radius: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -109,20 +109,20 @@
 .icon-votes { background: var(--secondary-gradient); }
 .icon-categories { background: var(--accent-gradient); }
 .icon-sectors { background: var(--success-gradient); }
-.icon-awards { background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); }
-.icon-nominees { background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); }
+.icon-awards { background: #e0b55b; }
+.icon-nominees { background: #000000; }
 
 .card-label {
-    color: #4b5563;
+    color: #5c5443;
     font-size: 0.875rem;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    
+    
     margin-bottom: 0.5rem;
 }
 
 .card-value {
-    color: #111827;
+    color: #1a1a1a;
     font-size: 2.25rem;
     font-weight: 800;
     margin: 0;
@@ -131,10 +131,10 @@
 /* Table Section */
 .table-container {
     background: white;
-    border-radius: var(--card-radius);
+    border-radius: 0;
     padding: 2rem;
-    box-shadow: var(--glass-shadow);
-    border: 1px solid #f3f4f6;
+    box-shadow: none;
+    border: 1px solid #e4ddcd;
 }
 
 .table-header {
@@ -147,7 +147,7 @@
 .table-title {
     font-size: 1.5rem;
     font-weight: 700;
-    color: #111827;
+    color: #1a1a1a;
 }
 
 .modern-table {
@@ -157,22 +157,22 @@
 }
 
 .modern-table th {
-    background: #f9fafb;
+    background: #faf7f0;
     padding: 1rem 1.5rem;
     text-align: left;
     font-size: 0.75rem;
     font-weight: 700;
-    color: #6b7280;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    border-bottom: 2px solid #f3f4f6;
+    color: #5c5443;
+    
+    
+    border-bottom: 2px solid #e4ddcd;
 }
 
 .modern-table td {
     padding: 1.25rem 1.5rem;
     font-size: 0.95rem;
-    color: #374151;
-    border-bottom: 1px solid #f3f4f6;
+    color: #1a1a1a;
+    border-bottom: 1px solid #e4ddcd;
     vertical-align: middle;
 }
 
@@ -181,14 +181,14 @@
 }
 
 .modern-table tr:hover td {
-    background: #fdfdfd;
+    background: #faf7f0;
 }
 
 .email-pill {
-    background: #eff6ff;
-    color: #2563eb;
+    background: #faf7f0;
+    color: #8a5c05;
     padding: 0.375rem 1rem;
-    border-radius: 9999px;
+    border-radius: 0;
     font-weight: 500;
     display: inline-block;
 }
@@ -203,9 +203,9 @@
 
 .pagination .page-item .page-link {
     border: none;
-    border-radius: 10px;
+    border-radius: 0;
     padding: 0.5rem 1rem;
-    color: #4b5563;
+    color: #5c5443;
     font-weight: 600;
     transition: all 0.2s;
 }
@@ -213,7 +213,7 @@
 .pagination .page-item.active .page-link {
     background: var(--primary-gradient);
     color: white;
-    box-shadow: 0 4px 10px rgba(118, 75, 162, 0.2);
+    box-shadow: none;
 }
 
 /* Dark Mode Overrides (if needed) */
@@ -223,8 +223,8 @@
 }
 
 [data-layout-mode="dark"] .card-label { color: #9ca3af; }
-[data-layout-mode="dark"] .card-value { color: #f9fafb; }
-[data-layout-mode="dark"] .table-container { background: #1f2937; border-color: #374151; }
-[data-layout-mode="dark"] .table-title { color: #f3f4f6; }
-[data-layout-mode="dark"] .modern-table th { background: #111827; border-color: #374151; }
-[data-layout-mode="dark"] .modern-table td { color: #d1d5db; border-color: #374151; }
+[data-layout-mode="dark"] .card-value { color: #faf7f0; }
+[data-layout-mode="dark"] .table-container { background: #1f2937; border-color: #1a1a1a; }
+[data-layout-mode="dark"] .table-title { color: #e4ddcd; }
+[data-layout-mode="dark"] .modern-table th { background: #1a1a1a; border-color: #1a1a1a; }
+[data-layout-mode="dark"] .modern-table td { color: #a89f8b; border-color: #1a1a1a; }

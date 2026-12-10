@@ -30,7 +30,7 @@ class JudgeController extends Controller
 
     public function ShowRegisteredUsers($award_program){
         $award_program_id = Hashids::connection('awardProgram')->decode($award_program);
-        $registered = SummitRegistration::where('created_at', '>=', '2024-010-1 21:47:52')->latest()->get();
+        $registered = SummitRegistration::where('created_at', '>=', '2024-10-01 21:47:52')->latest()->paginate(25);
     
         return view('contents.admin.registered')->with(['registered' => $registered, 'award_program'=> $award_program_id]);
     }

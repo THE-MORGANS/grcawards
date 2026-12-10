@@ -109,7 +109,7 @@
           <a href="{{ route('show_tc') }}" target="_blank" rel="noopener">terms and conditions</a>.</p>
       </fieldset>
 
-      <button type="submit" class="btn btn-gold">Submit nomination →</button>
+      <button type="submit" class="btn btn-gold" data-loading="Submitting…">Submit nomination →</button>
     </form>
   @endif
 @endsection

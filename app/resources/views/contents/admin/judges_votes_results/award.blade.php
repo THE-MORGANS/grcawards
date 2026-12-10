@@ -1,13 +1,13 @@
 @extends('layouts.admin.master')
 
-@section('title', 'Judges Votes Results')
+@section('title', 'Judges’ scores')
 
 @section('style')
 <style>
     .ar-header-card {
         border: none;
-        border-radius: 14px;
-        background: linear-gradient(135deg, #313a46 0%, #3a4453 100%);
+        border-radius: 0;
+        background: #000000;
         color: #fff;
         overflow: hidden;
         position: relative;
@@ -19,50 +19,50 @@
         right: -60px;
         width: 220px;
         height: 220px;
-        border-radius: 50%;
-        background: rgba(114, 124, 245, .18);
+        border-radius: 0;
+        background: rgba(224,181,91,0.32);
     }
     .ar-back-link { font-size: 12.5px; color: rgba(255,255,255,.65); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 12px; }
     .ar-back-link:hover { color: #fff; }
     .ar-breadcrumb { font-size: 11.5px; color: rgba(255,255,255,.5); margin-bottom: 6px; position: relative; z-index: 2; }
     .ar-title { font-size: 22px; font-weight: 700; margin-bottom: 0; position: relative; z-index: 2; }
     .ar-stats { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 2; }
-    .ar-stat { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 12px 18px; min-width: 110px; text-align: center; }
+    .ar-stat { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 0; padding: 12px 18px; min-width: 110px; text-align: center; }
     .ar-stat .val { font-size: 22px; font-weight: 700; line-height: 1; color: #fff; }
-    .ar-stat .lbl { font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: rgba(255,255,255,.55); margin-top: 4px; }
-    .ar-stat.is-accent .val { color: #0acf97; }
+    .ar-stat .lbl { font-size: 10.5px;   color: rgba(255,255,255,.55); margin-top: 4px; }
+    .ar-stat.is-accent .val { color: #1f7a4d; }
 
-    .ar-nominee-card { border: 1px solid #eef2f7; border-radius: 12px; margin-bottom: 14px; overflow: hidden; background: #fff; }
+    .ar-nominee-card { border: 1px solid #e4ddcd; border-radius: 0; margin-bottom: 14px; overflow: hidden; background: #fff; }
     .ar-nominee-head {
         display: flex; align-items: center; gap: 14px; padding: 16px 20px; cursor: pointer;
         transition: background .15s ease;
     }
-    .ar-nominee-head:hover { background: #fafbfe; }
-    .ar-nominee-head[aria-expanded="true"] { background: #f7f8fc; border-bottom: 1px solid #eef2f7; }
-    .ar-rank { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #98a6ad; background: #eef2f7; }
-    .ar-rank.rank-1 { background: #ffbc00; color: #fff; }
-    .ar-rank.rank-2 { background: #98a6ad; color: #fff; }
-    .ar-rank.rank-3 { background: #fd7e14; color: #fff; }
+    .ar-nominee-head:hover { background: #faf7f0; }
+    .ar-nominee-head[aria-expanded="true"] { background: #faf7f0; border-bottom: 1px solid #e4ddcd; }
+    .ar-rank { flex-shrink: 0; width: 34px; height: 34px; border-radius: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #5c5443; background: #e4ddcd; }
+    .ar-rank.rank-1 { background: #e0b55b; color: #000; }
+    .ar-rank.rank-2 { background: #5c5443; color: #fff; }
+    .ar-rank.rank-3 { background: #e0b55b; color: #000; }
     .ar-nominee-info { flex: 1 1 auto; min-width: 0; }
-    .ar-nominee-name { font-size: 14.5px; font-weight: 700; color: #313a46; }
-    .ar-nominee-sub { font-size: 12px; color: #98a6ad; margin-top: 2px; }
+    .ar-nominee-name { font-size: 14.5px; font-weight: 700; color: #1a1a1a; }
+    .ar-nominee-sub { font-size: 12px; color: #5c5443; margin-top: 2px; }
     .ar-nominee-sub i { margin-right: 3px; }
     .ar-avg-score { flex-shrink: 0; text-align: center; }
-    .ar-avg-score .num { font-size: 20px; font-weight: 700; color: #727cf5; line-height: 1; }
-    .ar-avg-score .lbl { font-size: 10px; color: #98a6ad; text-transform: uppercase; letter-spacing: .04em; }
-    .ar-chevron { flex-shrink: 0; color: #98a6ad; transition: transform .2s ease; }
+    .ar-avg-score .num { font-size: 20px; font-weight: 700; color: #8a5c05; line-height: 1; }
+    .ar-avg-score .lbl { font-size: 10px; color: #5c5443;   }
+    .ar-chevron { flex-shrink: 0; color: #5c5443; transition: transform .2s ease; }
     .ar-nominee-head[aria-expanded="true"] .ar-chevron { transform: rotate(180deg); }
 
     .ar-judge-table { width: 100%; }
-    .ar-judge-table th { background: #f7f8fc; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: #98a6ad; padding: 10px 20px; text-align: left; border-bottom: 1px solid #eef2f7; }
-    .ar-judge-table td { padding: 12px 20px; border-bottom: 1px solid #f4f5f9; font-size: 13px; vertical-align: top; }
+    .ar-judge-table th { background: #faf7f0; font-size: 10.5px; font-weight: 700;   color: #5c5443; padding: 10px 20px; text-align: left; border-bottom: 1px solid #e4ddcd; }
+    .ar-judge-table td { padding: 12px 20px; border-bottom: 1px solid #faf7f0; font-size: 13px; vertical-align: top; }
     .ar-judge-table tr:last-child td { border-bottom: none; }
-    .ar-judge-name { font-weight: 600; color: #313a46; }
-    .ar-judge-email { font-size: 11.5px; color: #98a6ad; }
-    .ar-score-badge { display: inline-block; font-size: 12.5px; font-weight: 700; color: #fff; background: #727cf5; padding: 2px 11px; border-radius: 30px; }
-    .ar-score-badge.none { background: #eef2f7; color: #98a6ad; }
+    .ar-judge-name { font-weight: 600; color: #1a1a1a; }
+    .ar-judge-email { font-size: 11.5px; color: #5c5443; }
+    .ar-score-badge { display: inline-block; font-size: 12.5px; font-weight: 700; color: #fff; background: #8a5c05; padding: 2px 11px; border-radius: 0; }
+    .ar-score-badge.none { background: #e4ddcd; color: #5c5443; }
     .ar-comment { color: #495057; line-height: 1.5; }
-    .ar-comment.empty { color: #c3cbd4; font-style: italic; }
+    .ar-comment.empty { color: #a89f8b; font-style: italic; }
 </style>
 @endsection
 

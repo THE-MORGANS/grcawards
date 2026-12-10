@@ -6,67 +6,67 @@
 <style>
     .ts-wrapper { max-width: 1300px; }
     .ts-header { margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-    .ts-header h1 { font-size: 22px; font-weight: 700; color: #313a46; margin-bottom: 4px; }
-    .ts-header p { color: #6c757d; font-size: 13.5px; margin: 0; }
+    .ts-header h1 { font-size: 22px; font-weight: 700; color: #1a1a1a; margin-bottom: 4px; }
+    .ts-header p { color: #5c5443; font-size: 13.5px; margin: 0; }
     .ts-export-btn {
-        background: #0acf97; color: #fff; font-weight: 700; font-size: .82rem; padding: .6rem 1.2rem;
-        border-radius: 8px; border: none; display: inline-flex; align-items: center; gap: .4rem; text-decoration: none;
+        background: #1f7a4d; color: #fff; font-weight: 700; font-size: .82rem; padding: .6rem 1.2rem;
+        border-radius: 0; border: none; display: inline-flex; align-items: center; gap: .4rem; text-decoration: none;
     }
     .ts-export-btn:hover { color: #fff; opacity: .9; }
 
     .ts-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 1.5rem; }
-    .ts-kpi { background: #fff; border: 1px solid #eef2f7; border-radius: 12px; padding: 16px 18px; }
-    .ts-kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #98a6ad; margin-bottom: 4px; }
-    .ts-kpi-value { font-size: 22px; font-weight: 800; color: #313a46; line-height: 1; }
-    .ts-kpi.paid .ts-kpi-value { color: #0acf97; }
-    .ts-kpi.pending .ts-kpi-value { color: #f7b84b; }
-    .ts-kpi.failed .ts-kpi-value { color: #fa5c7c; }
-    .ts-kpi-sub { font-size: 11px; color: #98a6ad; margin-top: 3px; }
+    .ts-kpi { background: #fff; border: 1px solid #e4ddcd; border-radius: 0; padding: 16px 18px; }
+    .ts-kpi-label { font-size: 11px; font-weight: 700;   color: #5c5443; margin-bottom: 4px; }
+    .ts-kpi-value { font-size: 22px; font-weight: 800; color: #1a1a1a; line-height: 1; }
+    .ts-kpi.paid .ts-kpi-value { color: #1f7a4d; }
+    .ts-kpi.pending .ts-kpi-value { color: #e0b55b; }
+    .ts-kpi.failed .ts-kpi-value { color: #b3261e; }
+    .ts-kpi-sub { font-size: 11px; color: #5c5443; margin-top: 3px; }
 
-    .ts-card { background: #fff; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.06); border: 1px solid #eef2f7; }
-    .ts-filter-bar { padding: 16px 20px; border-bottom: 1px solid #eef2f7; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .ts-card { background: #fff; border-radius: 0; box-shadow: none; border: 1px solid #e4ddcd; }
+    .ts-filter-bar { padding: 16px 20px; border-bottom: 1px solid #e4ddcd; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .ts-filter-bar select, .ts-filter-bar input[type="text"] { max-width: 220px; }
 
     .ts-table { width: 100%; border-collapse: collapse; }
     .ts-table thead th {
-        background: #f7f8fc; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em;
-        color: #6c757d; padding: 12px 18px; text-align: left; border-bottom: 1px solid #eef2f7; white-space: nowrap;
+        background: #faf7f0; font-size: 11px; font-weight: 700;  
+        color: #5c5443; padding: 12px 18px; text-align: left; border-bottom: 1px solid #e4ddcd; white-space: nowrap;
     }
-    .ts-table tbody td { padding: 13px 18px; border-bottom: 1px solid #f4f5f9; font-size: 13px; vertical-align: middle; }
+    .ts-table tbody td { padding: 13px 18px; border-bottom: 1px solid #faf7f0; font-size: 13px; vertical-align: middle; }
     .ts-table tbody tr:last-child td { border-bottom: none; }
-    .ts-table tbody tr:hover { background: #fbfbfe; }
+    .ts-table tbody tr:hover { background: #faf7f0; }
 
-    .ts-buyer-name { font-weight: 600; color: #313a46; }
-    .ts-buyer-email { font-size: 11.5px; color: #98a6ad; }
-    .ts-muted { color: #98a6ad; }
-    .ts-amount { font-weight: 700; color: #313a46; font-variant-numeric: tabular-nums; }
+    .ts-buyer-name { font-weight: 600; color: #1a1a1a; }
+    .ts-buyer-email { font-size: 11.5px; color: #5c5443; }
+    .ts-muted { color: #5c5443; }
+    .ts-amount { font-weight: 700; color: #1a1a1a; font-variant-numeric: tabular-nums; }
 
     .ts-status-badge {
         display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700;
-        text-transform: uppercase; letter-spacing: .03em; padding: 4px 11px; border-radius: 30px;
+          padding: 4px 11px; border-radius: 0;
     }
-    .ts-status-badge.paid { background: rgba(10,207,151,.1); color: #0acf97; }
-    .ts-status-badge.pending { background: rgba(247,184,75,.15); color: #c28b1e; }
-    .ts-status-badge.failed { background: rgba(250,92,124,.1); color: #fa5c7c; }
+    .ts-status-badge.paid { background: rgba(31,122,77,.1); color: #1f7a4d; }
+    .ts-status-badge.pending { background: rgba(224,181,91,.15); color: #c28b1e; }
+    .ts-status-badge.failed { background: rgba(179,38,30,.1); color: #b3261e; }
 
-    .ts-region-tag { font-size: 11px; font-weight: 600; color: #6c757d; background: #f1f3fa; padding: 3px 9px; border-radius: 20px; }
+    .ts-region-tag { font-size: 11px; font-weight: 600; color: #5c5443; background: #e4ddcd; padding: 3px 9px; border-radius: 0; }
 
-    .ts-empty { padding: 60px 20px; text-align: center; color: #98a6ad; }
+    .ts-empty { padding: 60px 20px; text-align: center; color: #5c5443; }
     .ts-empty i { font-size: 40px; display: block; margin-bottom: 10px; opacity: .5; }
 
     .ts-pagination { padding: 16px 20px; }
 
     .ts-delete-btn {
-        background: none; border: none; color: #c3cbd4; font-size: 16px; padding: 4px 6px;
-        border-radius: 6px; cursor: pointer; transition: all .15s;
+        background: none; border: none; color: #a89f8b; font-size: 16px; padding: 4px 6px;
+        border-radius: 0; cursor: pointer; transition: all .15s;
     }
-    .ts-delete-btn:hover { color: #fa5c7c; background: rgba(250,92,124,.1); }
+    .ts-delete-btn:hover { color: #b3261e; background: rgba(179,38,30,.1); }
 
     .ts-resend-btn {
-        background: none; border: none; color: #c3cbd4; font-size: 16px; padding: 4px 6px;
-        border-radius: 6px; cursor: pointer; transition: all .15s;
+        background: none; border: none; color: #a89f8b; font-size: 16px; padding: 4px 6px;
+        border-radius: 0; cursor: pointer; transition: all .15s;
     }
-    .ts-resend-btn:hover { color: #4a8df6; background: rgba(74,141,246,.1); }
+    .ts-resend-btn:hover { color: #8a5c05; background: rgba(138,92,5,.1); }
     .ts-resend-btn:disabled { opacity: .35; cursor: not-allowed; }
 </style>
 @endsection
@@ -245,39 +245,9 @@
 @endsection
 
 @section('scripts')
-@if(Session::has('success'))
-<script>
-    toastr.options = {
-        "closeButton": true,
-        "progressBar": true,
-        "preventDuplicates": true,
-        "preventOpenDuplicates": true
-    }
-    toastr.success("{{ session('success') }}");
-</script>
-@endif
 
-@if($errors->any())
-<script>
-    toastr.options = {
-        "closeButton": true,
-        "progressBar": true,
-        "preventDuplicates": true,
-        "preventOpenDuplicates": true
-    }
-    toastr.error("{{ $errors->first() }}");
-</script>
-@endif
 
-@if(Session::has('error'))
-<script>
-    toastr.options = {
-        "closeButton": true,
-        "progressBar": true,
-        "preventDuplicates": true,
-        "preventOpenDuplicates": true
-    }
-    toastr.error("{{ session('error') }}");
-</script>
-@endif
+
+
+
 @endsection

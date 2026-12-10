@@ -1,83 +1,113 @@
 @php
     $nominationsOpen = \App\Services\CycleWindows::anyOpen('nominations');
     $votingOpen = \App\Services\CycleWindows::anyOpen('voting');
+    // [label, landing page, url patterns that mark it active, links in its column]
     $nav = [
-        ['Home', route('landing.index'), ['/'], []],
-        ['About Us', route('about_the_award'), ['the-award/about-the-award', 'about/*', 'advisory/*'], array_filter([
-            ['About the Awards', route('about_the_award')],
-            ['Vision, Mission & Values', route('about_the_award') . '#mission'],
-            ['History & Journey', route('about.history')],
-            config('site.founder_page_published') ? ['Our Founder', route('about.founder')] : null,
-            ['Advisory Governing Council', route('board_members')],
-            ['Our Global Impact', route('about_the_award') . '#impact'],
-            ['THE MORGANS Consortium', 'https://morgansconsortium.com'],
-        ])],
-        ['Regional Editions', route('regions.index'), ['regional-editions*'], array_map(
-            fn ($r) => [$r['label'], route('regions.show', $r['key'])],
-            config('regions', [])
-        )],
-        ['The Awards', route('award.categories'), ['the-award/categories', 'the-award/nomination-guidelines', 'code-of-conduct'], [
-            ['Award Categories', route('award.categories')],
-            ['Nomination Guidelines', route('award.guidelines')],
-            ['Code of Conduct', route('CodeOfConduct')],
-        ]],
-        ['Judges & Assessment', route('judging_process'), ['judges/*'], [
-            ['Awards Process & Scoring', route('judging_process')],
-            ['Judging Panel', route('judging_process') . '#panel'],
-        ]],
-        ['Nominees & Voting', route('show_top_nominees'), ['the-award/top-nominees', 'nominate*', 'vote*', 'login'], array_filter([
+        ['Awards', route('award.categories'), ['the-award/categories', 'the-award/nomination-guidelines', 'the-award/sectors-and-categories', 'code-of-conduct', 'judges/*', 'nominate*', 'vote*', 'login'], array_filter([
             $nominationsOpen ? ['Nominate', route('nominate.region')] : null,
-            ['Top 3 Finalists', route('show_top_nominees')],
+            ['Award categories', route('award.categories')],
+            ['Nomination guidelines', route('award.guidelines')],
+            ['Judging and scoring', route('judging_process')],
+            ['Judging panel', route('judging_process') . '#panel'],
+            ['Code of conduct', route('CodeOfConduct')],
             ['Vote', route('vote.index')],
         ])],
-        ['Summits & Exhibitions', route('show_summit'), ['summit*', 'event*', 'tickets'], [
+        ['Editions', route('regions.index'), ['regional-editions*'], array_map(
+            fn ($r) => [$r['label'], route('regions.show', $r['key'])],
+            array_values(config('regions', []))
+        )],
+        ['Summit', route('show_summit'), ['summit*', 'event*', 'tickets', 'sponsors', 'awards-summit*', 'programme'], [
             ['The Summit', route('show_summit')],
-            ['Exhibition', route('summit.exhibition')],
             ['Nairobi 2026', route('edition.africa')],
+            ['Exhibition', route('summit.exhibition')],
+            ['Sponsors & partners', route('show_sponsors')],
         ]],
-        ['Sponsors & Partners', route('show_sponsors'), ['sponsors'], []],
-        ['Hall of Fame', route('show_all_winners'), ['the-award/all-winners', 'past-winners'], [
-            ['All Winners', route('show_all_winners')],
-            ['Past Recipients', route('show_past_winners')],
+        ['Winners', route('show_all_winners'), ['the-award/all-winners', 'the-award/top-nominees', 'past-winners', 'winners/*'], [
+            ['All winners', route('show_all_winners')],
+            ['Past recipients', route('show_past_winners')],
+            ['Top 3 finalists', route('show_top_nominees')],
+            ['Photo galleries', route('show_press') . '#galleries'],
         ]],
-        ['Media Centre', route('show_press'), ['media/*'], [
-            ['Press Coverage', route('show_press')],
-            ['Photo Galleries', route('show_press') . '#galleries'],
-        ]],
-        ['Contact Us', route('show_contact'), ['the-award/contact-us', 'others/*'], [
-            ['Contact Us', route('show_contact')],
+        ['About', route('about_the_award'), ['the-award/about-the-award', 'about/*', 'advisory/*', 'media/*', 'the-award/contact-us', 'others/*'], array_filter([
+            ['About the awards', route('about_the_award')],
+            ['Vision and values', route('about_the_award') . '#mission'],
+            ['History', route('about.history')],
+            config('site.founder_page_published') ? ['Our founder', route('about.founder')] : null,
+            ['Governing council', route('board_members')],
+            ['Global impact', route('about_the_award') . '#impact'],
+            ['THE MORGANS', 'https://morgansconsortium.com'],
+            ['Press', route('show_press')],
+            ['Contact us', route('show_contact')],
             ['FAQs', route('show_faqs')],
-        ]],
+        ])],
     ];
 @endphp
-<div class="nav">
-    <div class="nav-in">
-        <a class="nav-logo" href="{{ route('landing.index') }}"><img src="{{ asset('/assets/images/grclogo.png') }}"
-                alt="GRC &amp; Financial Crime Prevention Global Awards &amp; Summit"></a>
-        <input type="checkbox" id="nav-check"><label class="nav-toggle" for="nav-check"
-            aria-label="Menu"><span></span><span></span><span></span></label>
-        <ul class="nav-links">
-            @foreach($nav as [$label, $url, $patterns, $children])
-            <li class="{{ $children ? 'has-drop' : '' }}">
-                <a class="{{ request()->is(...$patterns) ? 'active' : '' }}" href="{{ $url }}">{{ $label }}</a>
-                @if($children)
-                <ul class="drop">
-                    @foreach($children as [$childLabel, $childUrl])
-                    <li><a class="{{ url()->current() === $childUrl ? 'active' : '' }}" href="{{ $childUrl }}">{{ $childLabel }}</a></li>
+<div class="sn" id="site-nav">
+    <div class="sn-in">
+        <a class="sn-logo" href="{{ route('landing.index') }}"><img src="{{ asset('/assets/images/grclogo.png') }}"
+                alt="GRC &amp; Financial Crime Prevention Global Awards &amp; Summit, home">
+            <span class="sn-name" aria-hidden="true">GRC &amp; Financial Crime Prevention<br>Global Awards &amp; Summit</span></a>
+        <nav class="sn-menu" id="site-menu" aria-label="Main">
+            <ul class="sn-top">
+                @foreach($nav as [$label, $url, $patterns])
+                <li><a class="{{ request()->is(...$patterns) ? 'active' : '' }}" href="{{ $url }}">{{ $label }}</a></li>
+                @endforeach
+            </ul>
+            <div class="sn-panel">
+                <div class="sn-cols">
+                    @foreach($nav as $group)
+                    <div>
+                        <strong>{{ $group[0] }}</strong>
+                        <ul>
+                            @foreach($group[3] as [$childLabel, $childUrl])
+                            <li><a class="{{ url()->current() === $childUrl ? 'active' : '' }}" href="{{ $childUrl }}">{{ $childLabel }}</a></li>
+                            @endforeach
+                        </ul>
+                    </div>
                     @endforeach
-                </ul>
-                @endif
-            </li>
-            @endforeach
-        </ul>
-        <div class="nav-cta">
-            @if($nominationsOpen)
-            <a class="btn btn-crimson btn-sm" href="{{ route('nominate.region') }}">Nominate Now</a>
-            @elseif($votingOpen)
-            <a class="btn btn-crimson btn-sm" href="{{ route('vote.index') }}">Vote Now</a>
-            @else
-            <a class="btn btn-crimson btn-sm" href="{{ route('vote.index') }}">Voting Closed</a>
-            @endif
-        </div>
+                </div>
+            </div>
+        </nav>
+        @if($nominationsOpen)
+        <a class="btn btn-navy btn-sm" href="{{ route('nominate.region') }}">Nominate now</a>
+        @elseif($votingOpen)
+        <a class="btn btn-navy btn-sm" href="{{ route('vote.index') }}">Vote now</a>
+        @else
+        <a class="btn btn-navy btn-sm" href="{{ route('award.categories') }}">Award categories</a>
+        @endif
+        <button type="button" class="sn-toggle" aria-expanded="false" aria-controls="site-menu">Menu</button>
     </div>
 </div>
+<script>
+    (function () {
+        var nav = document.getElementById('site-nav');
+        var toggle = nav.querySelector('.sn-toggle');
+        function setOpen(open) {
+            nav.classList.toggle('open', open);
+            toggle.setAttribute('aria-expanded', open);
+            toggle.textContent = open ? 'Close' : 'Menu';
+        }
+        toggle.addEventListener('click', function () {
+            nav.classList.remove('closed');
+            setOpen(!nav.classList.contains('open'));
+        });
+        // Anchor links stay on the page, so the menu has to close itself.
+        nav.querySelector('.sn-panel').addEventListener('click', function (e) {
+            if (e.target.closest('a')) { setOpen(false); nav.classList.add('closed'); }
+        });
+        nav.addEventListener('mouseleave', function () { nav.classList.remove('closed'); });
+        nav.addEventListener('focusin', function (e) { if (e.target.closest('.sn-top')) nav.classList.remove('closed'); });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') { setOpen(false); nav.classList.add('closed'); }
+        });
+        // Touch screens have no hover: the first tap on a heading opens the menu, the second follows it.
+        var armed = null;
+        nav.querySelectorAll('.sn-top a').forEach(function (a) {
+            var touch = false;
+            a.addEventListener('pointerdown', function (e) { touch = e.pointerType === 'touch'; });
+            a.addEventListener('click', function (e) {
+                if (touch && armed !== a) { e.preventDefault(); nav.classList.remove('closed'); armed = a; a.focus(); }
+            });
+        });
+    })();
+</script>

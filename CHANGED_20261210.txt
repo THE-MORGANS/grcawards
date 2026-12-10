@@ -113,3 +113,480 @@ app/resources/views/contents/voter/vote.blade.php
 app/resources/views/contents/voter/vote/index.blade.php
 app/resources/views/contents/voter/vote/region.blade.php
 app/resources/views/emails/voting_link.blade.php
+app/public/assets/css/board_new_theme.css
+app/public/assets/css/categories_new_theme.css
+app/public/assets/css/legal_new_theme.css
+app/public/assets/css/login_new_theme.css
+app/public/assets/css/payment_new_theme.css
+app/public/assets/css/speakers_nairobi_2026.css
+app/resources/views/contents/voter/speakers_nairobi_2026.blade.php
+app/resources/views/contents/voter/sponsors.blade.php
+app/resources/views/contents/voter/tickets.blade.php
+app/app/Http/Controllers/AdminRegionController.php
+app/app/Http/Controllers/Auth/AdminLoginController.php
+app/app/Http/Controllers/Auth/LusakaAdminController.php
+app/app/Http/Controllers/JudgeController.php
+app/app/Http/Controllers/Judges/AddJudgesController.php
+app/app/Http/Controllers/Judges/JudgeResultsController.php
+app/app/Http/Controllers/Judges/UpdateAdminController.php
+app/app/Http/Controllers/LusakaRegistrationController.php
+app/app/Http/Controllers/ReminderController.php
+app/app/Http/Controllers/VoteCountController.php
+app/app/Mail/RemiderMail.php
+app/app/Models/Admin.php
+app/public/assets/css/admin_index_redesign.css
+app/public/assets/css/criteria_redesign.css
+app/public/assets/css/dashboard_redesign.css
+app/public/assets/css/judges_list_redesign.css
+app/public/assets/css/judges_redesign.css
+app/public/assets/css/nominees_redesign.css
+app/resources/views/auth/lusaka_admin_login.blade.php
+app/resources/views/contents/admin/audit_logs.blade.php
+app/resources/views/contents/admin/award_winners/categories.blade.php
+app/resources/views/contents/admin/award_winners/partials/_podium_scripts.blade.php
+app/resources/views/contents/admin/cat_sec.blade.php
+app/resources/views/contents/admin/categories.blade.php
+app/resources/views/contents/admin/emails.blade.php
+app/resources/views/contents/admin/imageUpload.blade.php
+app/resources/views/contents/admin/judge/ComBankRiskComplainces.blade.php
+app/resources/views/contents/admin/judge/com_bank_chief_risk_officers.blade.php
+app/resources/views/contents/admin/judge/com_bank_fraud_awarenesses.blade.php
+app/resources/views/contents/admin/judge/crime_prevention_advisory_service.blade.php
+app/resources/views/contents/admin/judge/feedback_survey.blade.php
+app/resources/views/contents/admin/judge/governors_vote.blade.php
+app/resources/views/contents/admin/judge/grc_anti_fin_crim_reporters.blade.php
+app/resources/views/contents/admin/judge/grc_employers.blade.php
+app/resources/views/contents/admin/judge/grc_solution_providers.blade.php
+app/resources/views/contents/admin/judge/grc_training_providers.blade.php
+app/resources/views/contents/admin/judge/judgeCategories.blade.php
+app/resources/views/contents/admin/judge/judgeCategoriesSectors.blade.php
+app/resources/views/contents/admin/judge/medias.blade.php
+app/resources/views/contents/admin/judge/women_in_grcs.blade.php
+app/resources/views/contents/admin/judge_feedback_admin_detail.blade.php
+app/resources/views/contents/admin/judge_feedback_admin_list.blade.php
+app/resources/views/contents/admin/judges.blade.php
+app/resources/views/contents/admin/judges_votes_results/award.blade.php
+app/resources/views/contents/admin/judges_votes_results/categories.blade.php
+app/resources/views/contents/admin/judges_votes_results/sectors_awards.blade.php
+app/resources/views/contents/admin/judgingCategories.blade.php
+app/resources/views/contents/admin/judgingCategoriesSectors.blade.php
+app/resources/views/contents/admin/login.blade.php
+app/resources/views/contents/admin/registered.blade.php
+app/resources/views/contents/admin/sectors_awards.blade.php
+app/resources/views/contents/admin/table/ComBankRiskComplainces.blade.php
+app/resources/views/contents/admin/table/com_bank_chief_risk_officers.blade.php
+app/resources/views/contents/admin/table/com_bank_fraud_awarenesses.blade.php
+app/resources/views/contents/admin/table/crime_prevention_advisory_service.blade.php
+app/resources/views/contents/admin/table/governors_votes.blade.php
+app/resources/views/contents/admin/table/grc_anti_fin_crim_reporters.blade.php
+app/resources/views/contents/admin/table/grc_employers.blade.php
+app/resources/views/contents/admin/table/grc_solution_providers.blade.php
+app/resources/views/contents/admin/table/grc_training_providers.blade.php
+app/resources/views/contents/admin/table/media_votes.blade.php
+app/resources/views/contents/admin/table/women_in_grc.blade.php
+app/resources/views/contents/admin/ticket_sales.blade.php
+app/resources/views/contents/admin/voteResults/ComBankRiskComplainces.blade.php
+app/resources/views/contents/admin/voteResults/com_bank_chief_risk_officers.blade.php
+app/resources/views/contents/admin/voteResults/com_bank_fraud_awarenesses.blade.php
+app/resources/views/contents/admin/voteResults/crime_prevention_advisory_service.blade.php
+app/resources/views/contents/admin/voteResults/governors_votes.blade.php
+app/resources/views/contents/admin/voteResults/grc_anti_fin_crim_reporters.blade.php
+app/resources/views/contents/admin/voteResults/grc_employers.blade.php
+app/resources/views/contents/admin/voteResults/grc_solution_providers.blade.php
+app/resources/views/contents/admin/voteResults/grc_training_providers.blade.php
+app/resources/views/contents/admin/voteResults/judgeCategories.blade.php
+app/resources/views/contents/admin/voteResults/judgeCategoriesSectors.blade.php
+app/resources/views/contents/admin/voteResults/media_votes.blade.php
+app/resources/views/contents/admin/voteResults/women_in_grc.blade.php
+app/resources/views/contents/admin/vote_summary.blade.php
+app/resources/views/contents/voter/awards_summit/payment.blade.php
+app/resources/views/layouts/admin/master.blade.php
+app/resources/views/lusaka_admin/attendance.blade.php
+app/resources/views/lusaka_admin/dashboard.blade.php
+app/resources/views/lusaka_admin/partials/attendance_table.blade.php
+app/resources/views/lusaka_admin/partials/registrations_table.blade.php
+app/resources/views/partials/admin/footer.blade.php
+app/resources/views/partials/admin/head.blade.php
+app/resources/views/partials/admin/scripts.blade.php
+app/resources/views/partials/admin/topbar.blade.php
+app/public/assets/css/admin_login.css
+app/public/assets/css/admin_lusaka.css
+app/public/assets/css/admin_theme.css
+app/public/assets/images/awards_sponsors/award_sponsor_1.png
+app/public/assets/images/awards_sponsors/award_sponsor_10.png
+app/public/assets/images/awards_sponsors/award_sponsor_11.png
+app/public/assets/images/awards_sponsors/award_sponsor_2.png
+app/public/assets/images/awards_sponsors/award_sponsor_3.png
+app/public/assets/images/awards_sponsors/award_sponsor_4.png
+app/public/assets/images/awards_sponsors/award_sponsor_5.png
+app/public/assets/images/awards_sponsors/award_sponsor_6.png
+app/public/assets/images/awards_sponsors/award_sponsor_7.png
+app/public/assets/images/awards_sponsors/award_sponsor_8.png
+app/public/assets/images/awards_sponsors/award_sponsor_9.png
+app/public/assets/images/past_events/event1.jpeg
+app/public/assets/images/past_events/event10.jpeg
+app/public/assets/images/past_events/event11.jpeg
+app/public/assets/images/past_events/event12.jpeg
+app/public/assets/images/past_events/event13.jpeg
+app/public/assets/images/past_events/event14.jpeg
+app/public/assets/images/past_events/event15.jpeg
+app/public/assets/images/past_events/event16.jpeg
+app/public/assets/images/past_events/event17.jpeg
+app/public/assets/images/past_events/event2.jpeg
+app/public/assets/images/past_events/event3.jpeg
+app/public/assets/images/past_events/event4.jpeg
+app/public/assets/images/past_events/event5.jpeg
+app/public/assets/images/past_events/event6.jpeg
+app/public/assets/images/past_events/event7.jpeg
+app/public/assets/images/past_events/event8.jpeg
+app/public/assets/images/past_events/event9.jpeg
+app/public/assets/images/past_winners/africa_absa.png
+app/public/assets/images/past_winners/africa_aiico.png
+app/public/assets/images/past_winners/africa_axa.png
+app/public/assets/images/past_winners/africa_fina.png
+app/public/assets/images/past_winners/africa_gtb.png
+app/public/assets/images/past_winners/africa_kuda.png
+app/public/assets/images/past_winners/africa_leadway.png
+app/public/assets/images/past_winners/africa_opay.png
+app/public/assets/js/admin.js
+app/public/assets/js/bootstrap.bundle.min.js
+app/public/assets/js/loading.js
+design_options/font_1.png
+design_options/font_2.png
+design_options/font_3.png
+design_options/font_4.png
+DELETED app/app/Http/Controllers/Auth/AdminRegisterController.php
+DELETED app/app/Http/Controllers/DashboardController.php
+DELETED app/app/Http/Controllers/OtherVotesController.php
+DELETED app/app/Models/JudgesCriteria.php
+DELETED app/app/Models/MediaVote.php
+DELETED app/app/Models/OtherVote.php
+DELETED app/app/Models/PreventionExcellenceAward.php
+DELETED app/app/Models/best_esg_initiative.php
+DELETED app/app/Traits/JudgeOtherVotes.php
+DELETED app/app/Traits/OtherVotes.php
+DELETED app/app/Traits/OtherVotesResults.php
+DELETED app/public/assets/css/categories_redesign.css
+DELETED app/public/assets/css/custom-radio.css
+DELETED app/public/assets/css/jquery.fancybox.css
+DELETED app/public/assets/css/nice-select.css
+DELETED app/public/assets/css/vendor/britecharts.min.css
+DELETED app/public/assets/css/vendor/buttons.bootstrap5.css
+DELETED app/public/assets/css/vendor/dataTables.bootstrap5.css
+DELETED app/public/assets/css/vendor/frappe-gantt.css
+DELETED app/public/assets/css/vendor/fullcalendar.min.css
+DELETED app/public/assets/css/vendor/jstree.min.css
+DELETED app/public/assets/css/vendor/quill.bubble.css
+DELETED app/public/assets/css/vendor/quill.core.css
+DELETED app/public/assets/css/vendor/quill.snow.css
+DELETED app/public/assets/css/vendor/responsive.bootstrap5.css
+DELETED app/public/assets/css/vendor/select.bootstrap5.css
+DELETED app/public/assets/css/vendor/simplemde.min.css
+DELETED app/public/assets/images/account-multiple-plus-outline.svg
+DELETED app/public/assets/images/account-multiple-plus.png
+DELETED app/public/assets/images/ballot-outline.png
+DELETED app/public/assets/images/barcode.png
+DELETED app/public/assets/images/bg-register.svg
+DELETED app/public/assets/images/client-1.svg
+DELETED app/public/assets/images/client-2.svg
+DELETED app/public/assets/images/client-4.svg
+DELETED app/public/assets/images/client-5.svg
+DELETED app/public/assets/images/client-6.svg
+DELETED app/public/assets/images/counter-icon-1.svg
+DELETED app/public/assets/images/counter-icon-2.svg
+DELETED app/public/assets/images/editor-1.3s-46px.gif
+DELETED app/public/assets/images/effect-slider-left.svg
+DELETED app/public/assets/images/effect-tringle-slider.svg
+DELETED app/public/assets/images/email-campaign.svg
+DELETED app/public/assets/images/email-sent.svg
+DELETED app/public/assets/images/event-icon-1.svg
+DELETED app/public/assets/images/features-1.svg
+DELETED app/public/assets/images/features-2.svg
+DELETED app/public/assets/images/file-searching.svg
+DELETED app/public/assets/images/help-icon.svg
+DELETED app/public/assets/images/linkedin.png
+DELETED app/public/assets/images/logo-light.png
+DELETED app/public/assets/images/logo-white.svg
+DELETED app/public/assets/images/logo.svg
+DELETED app/public/assets/images/mail_sent.svg
+DELETED app/public/assets/images/main-bg.svg
+DELETED app/public/assets/images/maintenance.svg
+DELETED app/public/assets/images/preload.gif
+DELETED app/public/assets/images/report.svg
+DELETED app/public/assets/images/slider-1.jpg
+DELETED app/public/assets/images/slider-2.jpg
+DELETED app/public/assets/images/slider-3.jpg
+DELETED app/public/assets/images/slider-4.jpg
+DELETED app/public/assets/images/startman.svg
+DELETED app/public/assets/images/startup.svg
+DELETED app/public/assets/images/tringle-blue.svg
+DELETED app/public/assets/images/tringle-price-blue.svg
+DELETED app/public/assets/images/tringle-price-yellow.svg
+DELETED app/public/assets/images/tringle-price-yellow2.svg
+DELETED app/public/assets/images/tringle-white.svg
+DELETED app/public/assets/images/tringle-yellow-little.svg
+DELETED app/public/assets/images/trophy-award.png
+DELETED app/public/assets/images/vote-outline.png
+DELETED app/public/assets/js/isotope.pkgd.js
+DELETED app/public/assets/js/jquery.fancybox.js
+DELETED app/public/assets/js/pages/demo.apex-area.js
+DELETED app/public/assets/js/pages/demo.apex-bar.js
+DELETED app/public/assets/js/pages/demo.apex-bubble.js
+DELETED app/public/assets/js/pages/demo.apex-candlestick.js
+DELETED app/public/assets/js/pages/demo.apex-column.js
+DELETED app/public/assets/js/pages/demo.apex-heatmap.js
+DELETED app/public/assets/js/pages/demo.apex-line.js
+DELETED app/public/assets/js/pages/demo.apex-mixed.js
+DELETED app/public/assets/js/pages/demo.apex-pie.js
+DELETED app/public/assets/js/pages/demo.apex-radar.js
+DELETED app/public/assets/js/pages/demo.apex-radialbar.js
+DELETED app/public/assets/js/pages/demo.apex-scatter.js
+DELETED app/public/assets/js/pages/demo.apex-sparklines.js
+DELETED app/public/assets/js/pages/demo.britechart.js
+DELETED app/public/assets/js/pages/demo.calendar.js
+DELETED app/public/assets/js/pages/demo.chartjs.js
+DELETED app/public/assets/js/pages/demo.customers.js
+DELETED app/public/assets/js/pages/demo.dashboard-crm.js
+DELETED app/public/assets/js/pages/demo.dashboard-projects.js
+DELETED app/public/assets/js/pages/demo.dashboard.js
+DELETED app/public/assets/js/pages/demo.datatable-init.js
+DELETED app/public/assets/js/pages/demo.form-wizard.js
+DELETED app/public/assets/js/pages/demo.google-maps.js
+DELETED app/public/assets/js/pages/demo.inbox.js
+DELETED app/public/assets/js/pages/demo.jstree.js
+DELETED app/public/assets/js/pages/demo.materialdesignicons.js
+DELETED app/public/assets/js/pages/demo.products.js
+DELETED app/public/assets/js/pages/demo.profile.js
+DELETED app/public/assets/js/pages/demo.project-detail.js
+DELETED app/public/assets/js/pages/demo.project-gantt.js
+DELETED app/public/assets/js/pages/demo.quilljs.js
+DELETED app/public/assets/js/pages/demo.sellers.js
+DELETED app/public/assets/js/pages/demo.simplemde.js
+DELETED app/public/assets/js/pages/demo.sparkline.js
+DELETED app/public/assets/js/pages/demo.tasks.js
+DELETED app/public/assets/js/pages/demo.timepicker.js
+DELETED app/public/assets/js/pages/demo.toastr.js
+DELETED app/public/assets/js/pages/demo.typehead.js
+DELETED app/public/assets/js/pages/demo.vector-maps.js
+DELETED app/public/assets/js/pages/demo.widgets.js
+DELETED app/public/assets/js/scripter.js
+DELETED app/public/assets/js/ui/component.chat.js
+DELETED app/public/assets/js/ui/component.dragula.js
+DELETED app/public/assets/js/ui/component.fileupload.js
+DELETED app/public/assets/js/ui/component.range-slider.js
+DELETED app/public/assets/js/ui/component.rating.js
+DELETED app/public/assets/js/ui/component.todo.js
+DELETED app/public/assets/js/vendor/Chart.bundle.min.js
+DELETED app/public/assets/js/vendor/britecharts.min.js
+DELETED app/public/assets/js/vendor/buttons.bootstrap5.min.js
+DELETED app/public/assets/js/vendor/buttons.flash.min.js
+DELETED app/public/assets/js/vendor/buttons.html5.min.js
+DELETED app/public/assets/js/vendor/buttons.print.min.js
+DELETED app/public/assets/js/vendor/d3.min.js
+DELETED app/public/assets/js/vendor/dataTables.bootstrap5.js
+DELETED app/public/assets/js/vendor/dataTables.buttons.min.js
+DELETED app/public/assets/js/vendor/dataTables.checkboxes.min.js
+DELETED app/public/assets/js/vendor/dataTables.keyTable.min.js
+DELETED app/public/assets/js/vendor/dataTables.responsive.min.js
+DELETED app/public/assets/js/vendor/dataTables.select.min.js
+DELETED app/public/assets/js/vendor/dragula.min.js
+DELETED app/public/assets/js/vendor/dropzone.min.js
+DELETED app/public/assets/js/vendor/frappe-gantt.min.js
+DELETED app/public/assets/js/vendor/fullcalendar.min.js
+DELETED app/public/assets/js/vendor/gmaps.min.js
+DELETED app/public/assets/js/vendor/handlebars.min.js
+DELETED app/public/assets/js/vendor/ion.rangeSlider.min.js
+DELETED app/public/assets/js/vendor/jquery-jvectormap-1.2.2.min.js
+DELETED app/public/assets/js/vendor/jquery-jvectormap-au-mill-en.js
+DELETED app/public/assets/js/vendor/jquery-jvectormap-ca-lcc-en.js
+DELETED app/public/assets/js/vendor/jquery-jvectormap-es-merc.js
+DELETED app/public/assets/js/vendor/jquery-jvectormap-es-mill.js
+DELETED app/public/assets/js/vendor/jquery-jvectormap-europe-mill-en.js
+DELETED app/public/assets/js/vendor/jquery-jvectormap-fr-merc-en.js
+DELETED app/public/assets/js/vendor/jquery-jvectormap-in-mill-en.js
+DELETED app/public/assets/js/vendor/jquery-jvectormap-uk-mill-en.js
+DELETED app/public/assets/js/vendor/jquery-jvectormap-us-il-chicago-mill-en.js
+DELETED app/public/assets/js/vendor/jquery-jvectormap-us-merc-en.js
+DELETED app/public/assets/js/vendor/jquery-jvectormap-world-mill-en.js
+DELETED app/public/assets/js/vendor/jquery.dataTables.min.js
+DELETED app/public/assets/js/vendor/jquery.rateit.min.js
+DELETED app/public/assets/js/vendor/jquery.sparkline.min.js
+DELETED app/public/assets/js/vendor/jstree.min.js
+DELETED app/public/assets/js/vendor/quill.min.js
+DELETED app/public/assets/js/vendor/responsive.bootstrap5.min.js
+DELETED app/public/assets/js/vendor/simplemde.min.js
+DELETED app/public/assets/js/vendor/typeahead.bundle.min.js
+DELETED app/public/assets/js/wow.js
+DELETED app/resources/views/contents/admin/grc_employers.blade.php
+DELETED app/resources/views/contents/admin/judge/nonfi_votes.blade.php
+DELETED app/resources/views/contents/admin/judgingCategories.blade copy.php
+DELETED app/resources/views/contents/admin/new_categories.blade.php
+DELETED app/resources/views/contents/admin/table/nonfi_votes.blade.php
+DELETED app/resources/views/contents/admin/voteResults/judgeCategories.blade copy.php
+DELETED app/resources/views/contents/admin/voteResults/nonfi_votes.blade.php
+DELETED app/resources/views/contents/voter/index.blade_copy.php
+DELETED app/resources/views/contents/voter/login.blade copy.php
+DELETED app/resources/views/contents/voter/mid_summit2024.blade.php
+DELETED app/resources/views/contents/voter/summit2.blade.php
+DELETED app/resources/views/contents/voter/summit_old.blade.php
+DELETED app/resources/views/contents/voter/vision.blade.php
+DELETED app/resources/views/imageUpload.blade.php
+DELETED app/resources/views/welcome.blade.php
+DELETED app/status
+DELETED assets/css/custom-radio.css
+DELETED assets/css/jquery.fancybox.css
+DELETED assets/css/nice-select.css
+DELETED assets/css/vendor/britecharts.min.css
+DELETED assets/css/vendor/buttons.bootstrap5.css
+DELETED assets/css/vendor/dataTables.bootstrap5.css
+DELETED assets/css/vendor/frappe-gantt.css
+DELETED assets/css/vendor/fullcalendar.min.css
+DELETED assets/css/vendor/jstree.min.css
+DELETED assets/css/vendor/quill.bubble.css
+DELETED assets/css/vendor/quill.core.css
+DELETED assets/css/vendor/quill.snow.css
+DELETED assets/css/vendor/responsive.bootstrap5.css
+DELETED assets/css/vendor/select.bootstrap5.css
+DELETED assets/css/vendor/simplemde.min.css
+DELETED assets/css/vendor/slick/config.rb
+DELETED assets/css/vendor/slick/slick-theme.less
+DELETED assets/css/vendor/slick/slick-theme.scss
+DELETED assets/css/vendor/slick/slick.js
+DELETED assets/css/vendor/slick/slick.less
+DELETED assets/css/vendor/slick/slick.scss
+DELETED assets/images/account-multiple-plus-outline.svg
+DELETED assets/images/account-multiple-plus.png
+DELETED assets/images/ballot-outline.png
+DELETED assets/images/barcode.png
+DELETED assets/images/bg-register.svg
+DELETED assets/images/client-1.svg
+DELETED assets/images/client-2.svg
+DELETED assets/images/client-4.svg
+DELETED assets/images/client-5.svg
+DELETED assets/images/client-6.svg
+DELETED assets/images/counter-icon-1.svg
+DELETED assets/images/counter-icon-2.svg
+DELETED assets/images/editor-1.3s-46px.gif
+DELETED assets/images/effect-slider-left.svg
+DELETED assets/images/effect-tringle-slider.svg
+DELETED assets/images/email-campaign.svg
+DELETED assets/images/email-sent.svg
+DELETED assets/images/event-icon-1.svg
+DELETED assets/images/features-1.svg
+DELETED assets/images/features-2.svg
+DELETED assets/images/file-searching.svg
+DELETED assets/images/help-icon.svg
+DELETED assets/images/linkedin.png
+DELETED assets/images/logo-light.png
+DELETED assets/images/logo-white.svg
+DELETED assets/images/logo.svg
+DELETED assets/images/mail_sent.svg
+DELETED assets/images/main-bg.svg
+DELETED assets/images/maintenance.svg
+DELETED assets/images/preload.gif
+DELETED assets/images/report.svg
+DELETED assets/images/slider-1.jpg
+DELETED assets/images/slider-2.jpg
+DELETED assets/images/slider-3.jpg
+DELETED assets/images/slider-4.jpg
+DELETED assets/images/startman.svg
+DELETED assets/images/startup.svg
+DELETED assets/images/tringle-blue.svg
+DELETED assets/images/tringle-price-blue.svg
+DELETED assets/images/tringle-price-yellow.svg
+DELETED assets/images/tringle-price-yellow2.svg
+DELETED assets/images/tringle-white.svg
+DELETED assets/images/tringle-yellow-little.svg
+DELETED assets/images/trophy-award.png
+DELETED assets/images/vote-outline.png
+DELETED assets/js/isotope.pkgd.js
+DELETED assets/js/jquery.fancybox.js
+DELETED assets/js/pages/demo.apex-area.js
+DELETED assets/js/pages/demo.apex-bar.js
+DELETED assets/js/pages/demo.apex-bubble.js
+DELETED assets/js/pages/demo.apex-candlestick.js
+DELETED assets/js/pages/demo.apex-column.js
+DELETED assets/js/pages/demo.apex-heatmap.js
+DELETED assets/js/pages/demo.apex-line.js
+DELETED assets/js/pages/demo.apex-mixed.js
+DELETED assets/js/pages/demo.apex-pie.js
+DELETED assets/js/pages/demo.apex-radar.js
+DELETED assets/js/pages/demo.apex-radialbar.js
+DELETED assets/js/pages/demo.apex-scatter.js
+DELETED assets/js/pages/demo.apex-sparklines.js
+DELETED assets/js/pages/demo.britechart.js
+DELETED assets/js/pages/demo.calendar.js
+DELETED assets/js/pages/demo.chartjs.js
+DELETED assets/js/pages/demo.customers.js
+DELETED assets/js/pages/demo.dashboard-crm.js
+DELETED assets/js/pages/demo.dashboard-projects.js
+DELETED assets/js/pages/demo.dashboard.js
+DELETED assets/js/pages/demo.datatable-init.js
+DELETED assets/js/pages/demo.form-wizard.js
+DELETED assets/js/pages/demo.google-maps.js
+DELETED assets/js/pages/demo.inbox.js
+DELETED assets/js/pages/demo.jstree.js
+DELETED assets/js/pages/demo.materialdesignicons.js
+DELETED assets/js/pages/demo.products.js
+DELETED assets/js/pages/demo.profile.js
+DELETED assets/js/pages/demo.project-detail.js
+DELETED assets/js/pages/demo.project-gantt.js
+DELETED assets/js/pages/demo.quilljs.js
+DELETED assets/js/pages/demo.sellers.js
+DELETED assets/js/pages/demo.simplemde.js
+DELETED assets/js/pages/demo.sparkline.js
+DELETED assets/js/pages/demo.tasks.js
+DELETED assets/js/pages/demo.timepicker.js
+DELETED assets/js/pages/demo.toastr.js
+DELETED assets/js/pages/demo.typehead.js
+DELETED assets/js/pages/demo.vector-maps.js
+DELETED assets/js/pages/demo.widgets.js
+DELETED assets/js/scripter.js
+DELETED assets/js/ui/component.chat.js
+DELETED assets/js/ui/component.dragula.js
+DELETED assets/js/ui/component.fileupload.js
+DELETED assets/js/ui/component.range-slider.js
+DELETED assets/js/ui/component.rating.js
+DELETED assets/js/ui/component.todo.js
+DELETED assets/js/vendor/Chart.bundle.min.js
+DELETED assets/js/vendor/britecharts.min.js
+DELETED assets/js/vendor/buttons.bootstrap5.min.js
+DELETED assets/js/vendor/buttons.flash.min.js
+DELETED assets/js/vendor/buttons.html5.min.js
+DELETED assets/js/vendor/buttons.print.min.js
+DELETED assets/js/vendor/d3.min.js
+DELETED assets/js/vendor/dataTables.bootstrap5.js
+DELETED assets/js/vendor/dataTables.buttons.min.js
+DELETED assets/js/vendor/dataTables.checkboxes.min.js
+DELETED assets/js/vendor/dataTables.keyTable.min.js
+DELETED assets/js/vendor/dataTables.responsive.min.js
+DELETED assets/js/vendor/dataTables.select.min.js
+DELETED assets/js/vendor/dragula.min.js
+DELETED assets/js/vendor/dropzone.min.js
+DELETED assets/js/vendor/frappe-gantt.min.js
+DELETED assets/js/vendor/fullcalendar.min.js
+DELETED assets/js/vendor/gmaps.min.js
+DELETED assets/js/vendor/handlebars.min.js
+DELETED assets/js/vendor/ion.rangeSlider.min.js
+DELETED assets/js/vendor/jquery-jvectormap-1.2.2.min.js
+DELETED assets/js/vendor/jquery-jvectormap-au-mill-en.js
+DELETED assets/js/vendor/jquery-jvectormap-ca-lcc-en.js
+DELETED assets/js/vendor/jquery-jvectormap-es-merc.js
+DELETED assets/js/vendor/jquery-jvectormap-es-mill.js
+DELETED assets/js/vendor/jquery-jvectormap-europe-mill-en.js
+DELETED assets/js/vendor/jquery-jvectormap-fr-merc-en.js
+DELETED assets/js/vendor/jquery-jvectormap-in-mill-en.js
+DELETED assets/js/vendor/jquery-jvectormap-uk-mill-en.js
+DELETED assets/js/vendor/jquery-jvectormap-us-il-chicago-mill-en.js
+DELETED assets/js/vendor/jquery-jvectormap-us-merc-en.js
+DELETED assets/js/vendor/jquery-jvectormap-world-mill-en.js
+DELETED assets/js/vendor/jquery.dataTables.min.js
+DELETED assets/js/vendor/jquery.rateit.min.js
+DELETED assets/js/vendor/jquery.sparkline.min.js
+DELETED assets/js/vendor/jstree.min.js
+DELETED assets/js/vendor/quill.min.js
+DELETED assets/js/vendor/responsive.bootstrap5.min.js
+DELETED assets/js/vendor/simplemde.min.js
+DELETED assets/js/vendor/typeahead.bundle.min.js
+DELETED assets/js/wow.js
+DELETED gitignore

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Session;
 
 class LusakaAdminController extends Controller
@@ -29,15 +30,24 @@ class LusakaAdminController extends Controller
             'password' => 'required|string',
         ]);
 
+        $key = 'lusaka-login|' . $request->ip();
+        if (RateLimiter::tooManyAttempts($key, 6)) {
+            return back()->withErrors(['credentials' => 'Too many attempts. Please try again in ' . RateLimiter::availableIn($key) . ' seconds.'])->withInput($request->only('username'));
+        }
+
         $username = $request->input('username');
         $password = $request->input('password');
 
         if ($username === self::ADMIN_USERNAME && $password === self::ADMIN_PASSWORD) {
+            RateLimiter::clear($key);
+            $request->session()->regenerate();
             Session::put('lusaka_admin_authenticated', true);
             Session::put('lusaka_admin_username', $username);
             
             return redirect()->route('lusaka.admin.dashboard')->with('success', 'Welcome back!');
         }
+
+        RateLimiter::hit($key, 60);
 
         return back()->withErrors([
             'credentials' => 'Invalid username or password.',

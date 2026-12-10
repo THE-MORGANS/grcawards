@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 // use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 
 class AdminLoginController extends Controller
@@ -17,6 +18,10 @@ class AdminLoginController extends Controller
      */
     public function showAdminLoginForm()
     {
+        if (Auth::guard('admin')->check()) {
+            return redirect()->route('award.programs');
+        }
+
         return view('contents.admin.login');
     }
 
@@ -25,9 +30,20 @@ class AdminLoginController extends Controller
     {
         $this->validateLogin($request);
 
+        $key = 'admin-login|' . strtolower($request->input('email')) . '|' . $request->ip();
+
+        if (RateLimiter::tooManyAttempts($key, 6)) {
+            throw ValidationException::withMessages([
+                'email' => ['Too many attempts. Please try again in ' . RateLimiter::availableIn($key) . ' seconds.'],
+            ]);
+        }
+
         if ($this->attemptLogin($request)) {
+            RateLimiter::clear($key);
             return $this->sendLoginResponse($request);
         }
+
+        RateLimiter::hit($key, 60);
 
         return $this->sendFailedLoginResponse($request);
     }
@@ -69,7 +85,7 @@ class AdminLoginController extends Controller
     protected function sendFailedLoginResponse(Request $request)
     {
         throw ValidationException::withMessages([
-            'email' => ['Unauthorized. Invalid email or password']
+            'email' => ['The email address or password is not correct.']
         ]);
     }
 

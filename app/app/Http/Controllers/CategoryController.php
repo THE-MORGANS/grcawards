@@ -39,7 +39,7 @@ class CategoryController extends Controller
             echo '<option value="">Please Select...</option>';
             foreach ($specific_sectors as $specific_sector) {
                 $specific_sector->hashid = Hashids::connection('sector')->encode($specific_sector->id);
-                echo '<option value="'.$specific_sector->hashid.'">'.$specific_sector->name.'</option>';
+                echo '<option value="'.$specific_sector->hashid.'">'.e($specific_sector->name).'</option>';
             }
         }
     }
@@ -82,7 +82,7 @@ class CategoryController extends Controller
         $award_program_id = Hashids::connection('awardProgram')->decode($award_program);
         $category_id = Hashids::connection('category')->decode($category);
 
-        if ($new_category = Category::where('id', $category_id[0])->first()){
+        if ($new_category = Category::where('id', $category_id[0] ?? null)->first()){
             $new_category->name = $request->category_name;
             $new_category->description = $request->category_description;
             $new_category->award_program_id = $award_program_id[0];
@@ -97,7 +97,7 @@ class CategoryController extends Controller
         }
 
         $request->session()->flash('danger', 'Could not find the data requested');
-        return redirect()->route('admin.show_categories');
+        return redirect()->route('admin.show_categories', $award_program);
     }
 
     public function deleteCategory(Request $request, $award_program, $category)
@@ -106,6 +106,10 @@ class CategoryController extends Controller
         $category_id = Hashids::connection('category')->decode($category)[0];
 
         if ($temp_category = Category::where('id', $category_id)->first()) {
+            if ($temp_category->sectors()->exists()) {
+                return redirect()->route('admin.show_categories', $award_program)
+                    ->with('danger', 'This category still has sectors. Move or delete them first.');
+            }
             $temp_category->delete();
             $request->session()->flash('success', 'Category Deleted Successfully');
             return redirect()->route('admin.show_categories',$award_program);

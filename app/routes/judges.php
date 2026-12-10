@@ -20,7 +20,6 @@ Route::prefix('judges')->group(function(){
     Route::middleware('judge_voting_closed')->get('judge/{category_id}/{sector_id}', [LoadJudgesController::class, 'loadJudgeAwards'])->name('admin.load_judge_awards');
     Route::get('judgeresults/{category_id}/{sector_id}', [LoadJudgesController::class, 'loadJudgeAwardsResults'])->name('admin.load_judge_awards_results');
     Route::middleware('judge_voting_closed')->get('criteria/{category_id}', [CreateNominessController::class, 'CreateNominessVotes'])->name('admin.create_nominess_awards');
-    Route::get('index/{id}', [JudgesController::class, 'Index'])->name('judgeVotes.index');
     Route::post('nominess/details', [NominessDetailsController::class, 'getNominessDetails'])->name('admin.getNominessDetails');
     Route::middleware('judge_voting_closed')->get('nominees/{category_id}', [NominessVotesController::class, 'ViewNominessVotes'])->name('admin.view_nominess_awards');
     Route::get('nomineesresults/{award_id}', [NomineeVotesResultController::class, 'ViewNominessVotesResults'])->name('admin.view_nominess_awards_results');
