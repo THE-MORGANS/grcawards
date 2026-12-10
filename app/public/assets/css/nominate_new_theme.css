@@ -38,3 +38,4 @@
 .nm-trap { position: absolute; left: -9999px; }
 .nm-answer { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 .nm-answer .btn:not(.btn-gold) { background: #fff !important; border: 1px solid var(--navy) !important; color: var(--navy) !important; box-shadow: none !important; }
+.nm-answer .btn:not(.btn-gold)::before, .nm-answer .btn:not(.btn-gold)::after { display: none !important; }
