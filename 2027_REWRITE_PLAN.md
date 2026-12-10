@@ -188,6 +188,10 @@ Region architecture itself is now decided (Option A) — no longer a blocker.
 > - **Phase 4 issue (2) fixed:** the 3-award cap is now checked at approval, across every sector in the region. It matches on exact name, so admins can correct the spelling when approving. The old check in `AddNewNominee()` was removed: it only affected 2026.
 > - **Bypass closed:** `AddNewNominee()` refuses awards from 2027 onwards, so nothing skips moderation.
 > - **Security gaps fixed (2026-12-10):** admin routes are super-admin only by default; judges keep the dashboard, scoring and survey through `withoutMiddleware('super_admin')`. Any new page judges need must opt out the same way. Image upload now needs a super admin and only accepts images; voter emails are hidden from judges.
+>
+> **Progress 5d (2026-12-10):** Done, which completes Phase 5. Nominating someone else emails the nominee a private link to accept or decline (`NominationConsentFlow`, `/nominate/{region}/consent/{token}`). Accepting moves the submission to `pending`; declining rejects it. Opening the link records nothing, only the first answer counts, and only the token's hash is stored. Admins can correct the address and resend, which cancels the old link. If sending fails the nomination is kept. Verified: 25 tests (includes the 5c suite), all 4 regions.
+> - The consent page leaves out `partials.voter.scripts`, because its Facebook pixel would send the private link to Facebook.
+> - **Before opening nominations:** confirm email works on the live server (local uses `MAIL_MAILER=log`, so nothing real has been sent), then set `NOMINATIONS_OPEN=true`.
 
 ---
 

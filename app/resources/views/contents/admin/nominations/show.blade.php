@@ -23,9 +23,9 @@
 
     @include('contents.admin.nominations._alerts')
 
-    @if($submission->reviewed_at)
+    @if($submission->reviewed_at || $submission->review_note)
     <div class="nmq-card nmq-pad nmq-text">
-        Last updated by {{ optional($reviewer)->fullname ?? 'an admin' }} on {{ $submission->reviewed_at->format('d M Y, H:i') }}.
+        @if($submission->reviewed_at)Last updated by {{ optional($reviewer)->fullname ?? 'an admin' }} on {{ $submission->reviewed_at->format('d M Y, H:i') }}.@endif
         @if($submission->review_note)<br><b>Rejection reason:</b> {!! nl2br(e($submission->review_note)) !!}@endif
     </div>
     @endif
@@ -90,6 +90,12 @@
 
         @if($submission->status === 'pending_consent')
         <p class="nmq-text">This can't be approved until the nominee gives their consent.</p>
+        <form method="POST" action="{{ $actionUrl('resend') }}" class="mb-4" style="max-width:480px;">
+            @csrf <input type="hidden" name="region" value="{{ $region['key'] }}">
+            <label class="form-label" for="email">Nominee's email</label>
+            <input class="form-control mb-2" type="email" id="email" name="email" maxlength="191" required value="{{ old('email', $submission->nominee_email) }}">
+            <button class="btn btn-primary">Send consent email again</button>
+        </form>
         @elseif($submission->status === 'approved')
         <p class="nmq-text mb-0">Approved. The nominee is now listed for this award.</p>
         @endif

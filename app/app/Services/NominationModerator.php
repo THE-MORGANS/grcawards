@@ -17,6 +17,7 @@ class NominationModerator
         'approve' => ['pending', 'under_review'],
         'reject' => ['pending_consent', 'pending', 'under_review'],
         'reopen' => ['rejected'],
+        'resend' => ['pending_consent'],
     ];
 
     public static function allows(string $action, NominationSubmission $submission): bool
@@ -39,7 +40,10 @@ class NominationModerator
         $awaitingConsent = $submission->is_third_party
             && !optional($submission->consent)->third_party_consent_confirmed_at;
 
-        static::transition('reopen', $submission, $adminId, ['status' => $awaitingConsent ? 'pending_consent' : 'under_review']);
+        static::transition('reopen', $submission, $adminId, [
+            'status' => $awaitingConsent ? 'pending_consent' : 'under_review',
+            'review_note' => null,
+        ]);
     }
 
     /**

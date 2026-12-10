@@ -2,6 +2,10 @@
 <html lang="en">
 
 <head>
+  @isset($private)
+    <meta name="referrer" content="no-referrer">
+    <meta name="robots" content="noindex">
+  @endisset
   @include('partials.voter.head')
 
   <link rel="stylesheet" href="{{ asset('assets/css/new_theme_design.css') }}">
@@ -32,6 +36,7 @@
 
   <section class="band white">
     <div class="wrap">
+      @isset($step)
       <ol class="nm-steps">
         @foreach(['Region', 'Category', 'Award', 'Nomination'] as $label)
           <li class="{{ $loop->iteration === $step ? 'active' : ($loop->iteration < $step ? 'done' : '') }}"
@@ -40,6 +45,7 @@
           </li>
         @endforeach
       </ol>
+      @endisset
 
       @yield('content')
     </div>
@@ -47,7 +53,10 @@
 
   @include('partials.voter.footer_new_theme')
 
-  @include('partials.voter.scripts')
+  {{-- Includes the Facebook pixel, which would send Facebook the private link. --}}
+  @empty($private)
+    @include('partials.voter.scripts')
+  @endempty
 
 </body>
 

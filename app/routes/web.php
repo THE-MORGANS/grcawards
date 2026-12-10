@@ -28,6 +28,7 @@ use App\Http\Controllers\AwardWinnerController;
 use App\Http\Controllers\VoteSummaryController;
 use App\Http\Controllers\GuestRegistrationController;
 use App\Http\Controllers\NominationController;
+use App\Http\Controllers\NominationConsentController;
 use App\Http\Controllers\NominationModerationController;
 
 /*
@@ -148,7 +149,7 @@ Route::prefix('admin')->group(function () {
                 Route::get('', [NominationModerationController::class, 'index'])->name('admin.nominations.index');
                 Route::get('documents/{document}', [NominationModerationController::class, 'document'])->whereNumber('document')->name('admin.nominations.document');
                 Route::get('{submission}', [NominationModerationController::class, 'show'])->whereNumber('submission')->name('admin.nominations.show');
-                Route::post('{submission}/{action}', [NominationModerationController::class, 'update'])->whereNumber('submission')->where('action', 'review|approve|reject|reopen')->name('admin.nominations.update');
+                Route::post('{submission}/{action}', [NominationModerationController::class, 'update'])->whereNumber('submission')->where('action', 'review|approve|reject|reopen|resend')->name('admin.nominations.update');
             });
 
             require __DIR__ . '/judges.php';
@@ -271,5 +272,7 @@ Route::prefix('nominate')->name('nominate.')->group(function () {
         Route::get('category/{category}', [NominationController::class, 'chooseAward'])->name('award');
         Route::get('category/{category}/award/{award}', [NominationController::class, 'startSubmission'])->name('submission');
         Route::post('category/{category}/award/{award}', [NominationController::class, 'storeSubmission'])->middleware('throttle:20,60')->name('store');
+        Route::get('consent/{token}', [NominationConsentController::class, 'show'])->middleware('throttle:30,1')->name('consent');
+        Route::post('consent/{token}', [NominationConsentController::class, 'respond'])->middleware('throttle:30,1')->name('consent.respond');
     });
 });

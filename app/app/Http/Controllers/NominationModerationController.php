@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Admin;
 use App\Models\NominationDocument;
 use App\Models\NominationSubmission;
+use App\Services\NominationConsentFlow;
 use App\Services\NominationModerator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -53,6 +54,7 @@ class NominationModerationController extends Controller
         $data = $request->validate([
             'name' => [$action === 'approve' ? 'required' : 'nullable', 'string', 'max:191'],
             'reason' => [$action === 'reject' ? 'required' : 'nullable', 'string', 'max:2000'],
+            'email' => [$action === 'resend' ? 'required' : 'nullable', 'email', 'max:191'],
         ]);
 
         $submission = NominationSubmission::findOrFail($submission);
@@ -72,12 +74,30 @@ class NominationModerationController extends Controller
                 case 'reopen':
                     NominationModerator::reopen($submission, $adminId);
                     break;
+                case 'resend':
+                    return $this->resendConsent($award_program, $submission, $data['email'], $region);
             }
         } catch (\DomainException $e) {
             return back()->with('danger', $e->getMessage());
         }
 
         return redirect()->route('admin.nominations.show', [$award_program, $submission->id])->with('success', 'Nomination updated.');
+    }
+
+    private function resendConsent($award_program, NominationSubmission $submission, string $email, array $region)
+    {
+        if (!NominationModerator::allows('resend', $submission)) {
+            throw new \DomainException('This nomination is not waiting for consent.');
+        }
+        if (strcasecmp($email, $submission->nominator_email) === 0) {
+            throw new \DomainException('The nominee\'s email must be different from the nominator\'s.');
+        }
+
+        $submission->update(['nominee_email' => $email]);
+        $sent = NominationConsentFlow::send($submission, $region);
+
+        return redirect()->route('admin.nominations.show', [$award_program, $submission->id])
+            ->with($sent ? 'success' : 'danger', $sent ? "Consent email sent to {$email}." : 'The email could not be sent. Please try again later.');
     }
 
     public function document($award_program, int $document)

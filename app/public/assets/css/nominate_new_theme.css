@@ -36,3 +36,5 @@
 .nm-check { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.5; margin-bottom: 10px; cursor: pointer; }
 .nm-check input { margin-top: 4px; flex: none; }
 .nm-trap { position: absolute; left: -9999px; }
+.nm-answer { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.nm-answer .btn:not(.btn-gold) { background: #fff !important; border: 1px solid var(--navy) !important; color: var(--navy) !important; box-shadow: none !important; }

@@ -8,8 +8,8 @@
   @if(session('nomination_submitted'))
     <div class="alert-box alert-success" role="status">
       <b>Thank you. Your nomination has been received.</b>
-      <p>We will review it against the eligibility requirements. If you nominated someone else, we need their consent
-        before it can be assessed.</p>
+      <p>We will review it against the eligibility requirements. If you nominated someone else, we have
+        asked for their consent by email. It can't be assessed until they accept.</p>
     </div>
     <a href="{{ route('nominate.category', $region['key']) }}">Make another nomination →</a>
   @elseif(!config('nominations.open'))

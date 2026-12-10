@@ -7,6 +7,7 @@ use App\Models\Award;
 use App\Models\AwardProgram;
 use App\Models\Category;
 use App\Models\NominationSubmission;
+use App\Services\NominationConsentFlow;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
@@ -104,7 +105,7 @@ class NominationController extends Controller
                 ];
             }
 
-            DB::transaction(function () use ($data, $award, $stored) {
+            $submission = DB::transaction(function () use ($data, $award, $stored) {
                 $thirdParty = (bool) $data['is_third_party'];
 
                 $submission = NominationSubmission::create(array_merge(
@@ -137,10 +138,16 @@ class NominationController extends Controller
                     'due_diligence_consent' => true,
                     'declared_at' => now(),
                 ]);
+
+                return $submission;
             });
         } catch (\Throwable $e) {
             $disk->delete(array_column($stored, 'path'));
             throw $e;
+        }
+
+        if ($submission->is_third_party) {
+            NominationConsentFlow::send($submission, $request->attributes->get('resolved_region'));
         }
 
         return redirect()

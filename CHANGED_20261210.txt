@@ -51,3 +51,8 @@ app/app/Http/Middleware/JudgeVotingClosed.php
 app/resources/views/contents/admin/dashboard.blade.php
 app/resources/views/contents/admin/index.blade.php
 app/routes/judges.php
+app/app/Http/Controllers/NominationConsentController.php
+app/app/Mail/NominationConsentRequest.php
+app/app/Services/NominationConsentFlow.php
+app/resources/views/contents/voter/nominate/consent.blade.php
+app/resources/views/emails/nomination_consent.blade.php

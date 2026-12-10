@@ -29,11 +29,11 @@ class StoreNominationRequest extends FormRequest
         return [
             'is_third_party' => ['required', 'boolean'],
 
-            'nominator_name' => ['required', 'string', 'max:191'],
+            'nominator_name' => ['required', 'string', 'max:191', 'not_regex:#(https?:|www\.)#i'],
             'nominator_email' => ['required', 'string', 'email', 'max:191'],
             'nominator_phone' => ['nullable', 'string', 'max:50'],
 
-            'nominee_name' => ['required', 'string', 'max:191'],
+            'nominee_name' => ['required', 'string', 'max:191', 'not_regex:#(https?:|www\.)#i'],
             'nominee_type' => ['required', Rule::in(NominationSubmission::TYPES)],
             'nominee_designation' => ['nullable', 'required_if:nominee_type,individual', 'string', 'max:191'],
             'nominee_organisation' => ['nullable', 'required_unless:nominee_type,organisation', 'string', 'max:191'],
