@@ -28,6 +28,7 @@ use App\Http\Controllers\AwardWinnerController;
 use App\Http\Controllers\VoteSummaryController;
 use App\Http\Controllers\GuestRegistrationController;
 use App\Http\Controllers\NominationController;
+use App\Http\Controllers\NominationModerationController;
 
 /*
 |--------------------------------------------------------------------------
@@ -139,6 +140,13 @@ Route::prefix('admin')->group(function () {
                 Route::get('export', [AwardsSummitPaymentController::class, 'adminExport'])->name('admin.ticket_sales.export');
                 Route::delete('{registration}', [AwardsSummitPaymentController::class, 'adminDestroy'])->name('admin.ticket_sales.destroy');
                 Route::post('{registration}/resend-confirmation', [AwardsSummitPaymentController::class, 'adminResendConfirmation'])->name('admin.ticket_sales.resend');
+            });
+
+            Route::middleware('super_admin')->prefix('nominations')->group(function () {
+                Route::get('', [NominationModerationController::class, 'index'])->name('admin.nominations.index');
+                Route::get('documents/{document}', [NominationModerationController::class, 'document'])->whereNumber('document')->name('admin.nominations.document');
+                Route::get('{submission}', [NominationModerationController::class, 'show'])->whereNumber('submission')->name('admin.nominations.show');
+                Route::post('{submission}/{action}', [NominationModerationController::class, 'update'])->whereNumber('submission')->where('action', 'review|approve|reject|reopen')->name('admin.nominations.update');
             });
 
             require __DIR__ . '/judges.php';

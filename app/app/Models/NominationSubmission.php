@@ -17,11 +17,26 @@ class NominationSubmission extends Model
         'nominee_organisation', 'nominee_country',
         'nominator_name', 'nominator_email', 'nominator_phone', 'is_third_party',
         'profile_text', 'statement_text', 'conduct_disclosure', 'submitted_at',
+        'nominee_id', 'reviewed_by', 'reviewed_at', 'review_note',
     ];
 
     public const TYPES = ['individual', 'team', 'organisation'];
 
+    public const STATUS_LABELS = [
+        'pending' => 'New',
+        'under_review' => 'Under review',
+        'pending_consent' => 'Awaiting consent',
+        'approved' => 'Approved',
+        'rejected' => 'Rejected',
+    ];
+
     public const STATUSES = ['pending_consent', 'pending', 'under_review', 'approved', 'rejected'];
+
+    protected $casts = [
+        'is_third_party' => 'boolean',
+        'submitted_at' => 'datetime',
+        'reviewed_at' => 'datetime',
+    ];
 
     public function awardProgram()
     {

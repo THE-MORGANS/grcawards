@@ -36,3 +36,12 @@ app/app/Rules/WordCount.php
 app/config/nominations.php
 app/database/migrations/2026_12_10_100000_add_consent_fields_to_nomination_tables.php
 app/resources/views/contents/voter/nominate/_field.blade.php
+app/app/Http/Controllers/NominationModerationController.php
+app/app/Http/Middleware/EnsureSuperAdmin.php
+app/app/Services/NominationModerator.php
+app/database/migrations/2026_12_10_110000_add_review_fields_to_nomination_submissions.php
+app/resources/views/contents/admin/nominations/_alerts.blade.php
+app/resources/views/contents/admin/nominations/_style.blade.php
+app/resources/views/contents/admin/nominations/index.blade.php
+app/resources/views/contents/admin/nominations/show.blade.php
+app/resources/views/partials/admin/sidebar.blade.php

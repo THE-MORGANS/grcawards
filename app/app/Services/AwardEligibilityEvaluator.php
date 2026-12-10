@@ -27,11 +27,8 @@ class AwardEligibilityEvaluator
      * bar — "meeting the threshold does not guarantee recognition. An
      * award may be withheld."
      *
-     * "Qualified nominees" here means every nominee this award has, since
-     * there's no eligibility-screening/moderation flag on a nominee yet
-     * (that's Phase 5's nomination moderation queue) — once that exists,
-     * $qualifiedNomineesCount should only count nominees that passed
-     * screening, not every submission.
+     * "Qualified nominees" means every nominee this award has: from 2027,
+     * nominees only exist once an admin approves their nomination.
      *
      * Ranking itself (including the tie-break and flagged_for_moderation)
      * is entirely AwardResultsCalculator's concern and is untouched here —

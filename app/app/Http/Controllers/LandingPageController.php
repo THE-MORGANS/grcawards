@@ -112,6 +112,12 @@ class LandingPageController extends Controller
 
         if($award)
         {
+            // From 2027, nominees go through the moderated nomination form.
+            if (optional($award->awardProgram)->year >= 2027) {
+                Session::flash('error', 'Please use the nomination form for this award.');
+                return back();
+            }
+
             $sector = $award->sector;
             
             // Check for duplicates in the SECTOR (case-insensitive)
@@ -126,16 +132,7 @@ class LandingPageController extends Controller
                     Session::flash('error', 'This nominee is already listed for this award.');
                     return back();
                 }
-
-                // Phase 4 rule: a nominee may appear on at most 3 awards within
-                // one award program/region cycle (Nominee::award_ids is a single
-                // JSON array per nominee row, already scoped to one
-                // award_program_id, so its length IS the per-region count).
-                if (count($award_ids) >= 3) {
-                    Session::flash('error', 'This nominee is already nominated for the maximum of 3 awards.');
-                    return back();
-                }
-
+
                 // Append new award_id to existing nominee
                 $award_ids[] = $award_id;
                 $existing_nominee->award_ids = json_encode($award_ids);

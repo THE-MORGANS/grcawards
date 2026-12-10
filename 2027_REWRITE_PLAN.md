@@ -183,6 +183,11 @@ Region architecture itself is now decided (Option A) — no longer a blocker.
 > - **Closed by default:** set `NOMINATIONS_OPEN=true` to accept submissions. Don't open before 5c and 5d: third-party submissions stay in `pending_consent` until the consent email exists.
 > - **Changed from plan:** documents go to the private `local` disk (`storage/app/nominations/{region}`), not Cloudinary, because Cloudinary URLs are public and submissions are confidential. 5c needs an admin-only download route.
 > - **Phase 4 issue (1) fixed:** withholding rules now apply only to programs from 2027 (`AwardEligibilityEvaluator::RULES_FROM_YEAR`). Issue (2) is still open, for 5c.
+>
+> **Progress 5c (2026-12-10):** Done — moderation queue at Admin → Nominations, per region, super admins only (`super_admin` middleware, since judges share the `auth:admin` guard). `NominationModerator` handles review / approve / reject / reopen; approval publishes the `Nominee` row. `pending_consent` submissions can't be approved. Documents download through an admin-only route. Migration `2026_12_10_110000` adds review fields in all 4 regions. Verified: 14 tests covering access, all 4 regions, transitions, consent and downloads.
+> - **Phase 4 issue (2) fixed:** the 3-award cap is now checked at approval, across every sector in the region. It matches on exact name, so admins can correct the spelling when approving. The old check in `AddNewNominee()` was removed: it only affected 2026.
+> - **Bypass closed:** `AddNewNominee()` refuses awards from 2027 onwards, so nothing skips moderation.
+> - **Security gaps found, not fixed (pre-existing):** most other admin routes only check `auth:admin`, so judges can open them by URL, including demoting winners; `admin/images/uploads` and the `admin` program list have no login check.
 
 ---
 
