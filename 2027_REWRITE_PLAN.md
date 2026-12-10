@@ -178,6 +178,11 @@ Region architecture itself is now decided (Option A) — no longer a blocker.
 > - **Decisions:** nominee types are individual / team / organisation (inferred; the source doc doesn't list them). SME = fewer than 250 employees globally including controlled entities (doc's proposed definition).
 > - **Landmine:** `php artisan regions:migrate` fails on Africa, and Europe has the same kind of unrecorded old migrations (e.g. `create_judges_table`, whose table already exists). The 5a migrations were applied with `migrate --database=<connection> --path=<file>` instead.
 > - **Open Phase 4 issues:** (1) the withholding rules also apply to the live 2026 program — 38/38 Europe awards (unjudged) and 5 Africa awards publicly show "Award Withheld This Cycle"; (2) the 3-award cap counts one sector's nominee row, so a nominee entered in several sectors can exceed 3 per region.
+>
+> **Progress 5b (2026-12-10):** Done — step 4 form, validation and storage. `StoreNominationRequest` + `WordCount` rule; submissions save as `pending`, or `pending_consent` when nominating someone else. Added `nominee_email`, `conduct_disclosure` and `due_diligence_consent` (migration `2026_12_10_100000`, all 4 regions). Includes CSRF, rate limit, spam trap and duplicate check. Verified: 32 tests in rolled-back transactions (word-count boundaries 149/150/151 and 499/500/800/801, all 4 regions, file limits, consent rules) plus one real HTTP submission, cleaned up.
+> - **Closed by default:** set `NOMINATIONS_OPEN=true` to accept submissions. Don't open before 5c and 5d: third-party submissions stay in `pending_consent` until the consent email exists.
+> - **Changed from plan:** documents go to the private `local` disk (`storage/app/nominations/{region}`), not Cloudinary, because Cloudinary URLs are public and submissions are confidential. 5c needs an admin-only download route.
+> - **Phase 4 issue (1) fixed:** withholding rules now apply only to programs from 2027 (`AwardEligibilityEvaluator::RULES_FROM_YEAR`). Issue (2) is still open, for 5c.
 
 ---
 

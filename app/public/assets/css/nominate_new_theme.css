@@ -21,3 +21,18 @@
 .nm-pending { margin-bottom: 16px; }
 
 @media (max-width: 760px) { .nm-grid { grid-template-columns: 1fr; } }
+
+.nm-form { max-width: 760px; }
+.nm-form fieldset { border: 1px solid var(--line-soft); border-radius: 14px; padding: 24px 26px; margin: 0 0 22px; min-width: 0; }
+.nm-form legend { float: left; width: 100%; padding: 0; margin: 0 0 16px; font-family: var(--sans); font-weight: 800; font-size: 18px; color: var(--navy); }
+.nm-form legend + * { clear: both; }
+.nm-field { margin-bottom: 18px; }
+.nm-field > label:not(.nm-check), .nm-label { display: block; font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: var(--navy); margin-bottom: 5px; }
+.nm-hint { font-size: 12.5px; line-height: 1.5; color: var(--muted); margin: 0 0 6px; }
+.nm-error { font-size: 12.5px; color: var(--crimson); margin: 5px 0 0; }
+.nm-field input:not([type=radio]):not([type=file]), .nm-field select, .nm-field textarea { width: 100%; padding: 11px 13px; border: 1px solid var(--line-soft); border-radius: 8px; background: #fff; font-family: var(--sans); font-size: 14px; color: var(--ink); margin-bottom: 4px; }
+.nm-field textarea { height: auto; min-height: 0; line-height: 1.6; resize: vertical; }
+.nm-field :is(input, select, textarea):focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.nm-check { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.5; margin-bottom: 10px; cursor: pointer; }
+.nm-check input { margin-top: 4px; flex: none; }
+.nm-trap { position: absolute; left: -9999px; }

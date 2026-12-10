@@ -260,5 +260,6 @@ Route::prefix('nominate')->name('nominate.')->group(function () {
         Route::get('', [NominationController::class, 'chooseCategory'])->name('category');
         Route::get('category/{category}', [NominationController::class, 'chooseAward'])->name('award');
         Route::get('category/{category}/award/{award}', [NominationController::class, 'startSubmission'])->name('submission');
+        Route::post('category/{category}/award/{award}', [NominationController::class, 'storeSubmission'])->middleware('throttle:20,60')->name('store');
     });
 });

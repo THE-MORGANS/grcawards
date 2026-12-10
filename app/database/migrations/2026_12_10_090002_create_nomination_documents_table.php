@@ -8,10 +8,9 @@ class CreateNominationDocumentsTable extends Migration
 {
     /**
      * "Up to three relevant supporting documents or references" per
-     * submission. `path` stores the Cloudinary secure URL — the only
-     * upload convention this codebase has (AdminController::UploadFiles(),
-     * cloudinary()->upload(...)->getSecurePath()), matching the existing
-     * Gallery model's path/type shape rather than inventing a new one.
+     * submission. `path` is relative to the private
+     * disk in config("nominations.documents_disk") - evidence is
+     * confidential, so it must not get a public Cloudinary URL.
      *
      * @return void
      */

@@ -13,10 +13,10 @@ class NominationSubmission extends Model
 
     protected $fillable = [
         'award_program_id', 'category_id', 'sector_id', 'award_id',
-        'status', 'nominee_name', 'nominee_type', 'nominee_designation',
+        'status', 'nominee_name', 'nominee_email', 'nominee_type', 'nominee_designation',
         'nominee_organisation', 'nominee_country',
         'nominator_name', 'nominator_email', 'nominator_phone', 'is_third_party',
-        'profile_text', 'statement_text', 'submitted_at',
+        'profile_text', 'statement_text', 'conduct_disclosure', 'submitted_at',
     ];
 
     public const TYPES = ['individual', 'team', 'organisation'];

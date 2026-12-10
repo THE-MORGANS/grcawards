@@ -2,10 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreNominationRequest;
 use App\Models\Award;
 use App\Models\AwardProgram;
 use App\Models\Category;
+use App\Models\NominationSubmission;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Vinkla\Hashids\Facades\Hashids;
 
 class NominationController extends Controller
@@ -54,8 +59,10 @@ class NominationController extends Controller
 
     public function startSubmission(Request $request, string $region, string $category, string $award)
     {
+        $hashid = $award;
         $category = $this->findCategory($category);
-        $award = $this->awardsIn($category)->findOrFail($this->decode('award', $award));
+        $award = $this->awardsIn($category)->findOrFail($this->decode('award', $hashid));
+        $award->hashid = $hashid;
 
         return view('contents.voter.nominate.start_submission', [
             'step' => 4,
@@ -63,6 +70,82 @@ class NominationController extends Controller
             'category' => $category,
             'award' => $award,
         ]);
+    }
+
+    public function storeSubmission(StoreNominationRequest $request, string $region, string $category, string $award)
+    {
+        $award = $this->awardsIn($this->findCategory($category))->findOrFail($this->decode('award', $award));
+        $data = $request->validated();
+
+        // Hidden field: only bots fill it in. Pretend success so they don't adapt.
+        if ($request->filled('website')) {
+            return back()->with('nomination_submitted', true);
+        }
+
+        $duplicate = NominationSubmission::where('award_id', $award->id)
+            ->where('nominee_name', $data['nominee_name'])
+            ->where('nominator_email', $data['nominator_email'])
+            ->where('status', '!=', 'rejected')
+            ->exists();
+
+        if ($duplicate) {
+            return back()->withInput()->withErrors(['nominee_name' => 'You have already nominated this nominee for this award.']);
+        }
+
+        $disk = Storage::disk(config('nominations.documents_disk'));
+        $stored = [];
+
+        try {
+            foreach ($request->file('documents', []) as $file) {
+                $stored[] = [
+                    'path' => $disk->putFile("nominations/{$region}", $file),
+                    'original_filename' => mb_substr($file->getClientOriginalName(), 0, 191),
+                    'sort_order' => count($stored),
+                ];
+            }
+
+            DB::transaction(function () use ($data, $award, $stored) {
+                $thirdParty = (bool) $data['is_third_party'];
+
+                $submission = NominationSubmission::create(array_merge(
+                    Arr::only($data, [
+                        'nominator_name', 'nominator_email', 'nominator_phone',
+                        'nominee_name', 'nominee_type', 'nominee_designation', 'nominee_organisation', 'nominee_country',
+                        'profile_text', 'statement_text', 'conduct_disclosure',
+                    ]),
+                    [
+                        'award_program_id' => $award->award_program_id,
+                        'category_id' => $award->sector->category_id,
+                        'sector_id' => $award->sector_id,
+                        'award_id' => $award->id,
+                        'is_third_party' => $thirdParty,
+                        'nominee_email' => $thirdParty ? $data['nominee_email'] : null,
+                        'status' => $thirdParty ? 'pending_consent' : 'pending',
+                        'submitted_at' => now(),
+                    ]
+                ));
+
+                foreach ($data['achievements'] as $i => $description) {
+                    $submission->achievements()->create(['description' => $description, 'sort_order' => $i]);
+                }
+
+                $submission->documents()->createMany($stored);
+
+                $submission->consent()->create([
+                    'accuracy_declaration' => true,
+                    'privacy_declaration' => true,
+                    'due_diligence_consent' => true,
+                    'declared_at' => now(),
+                ]);
+            });
+        } catch (\Throwable $e) {
+            $disk->delete(array_column($stored, 'path'));
+            throw $e;
+        }
+
+        return redirect()
+            ->route('nominate.submission', [$region, $category, Hashids::connection('award')->encode($award->id)])
+            ->with('nomination_submitted', true);
     }
 
     private function program(): AwardProgram

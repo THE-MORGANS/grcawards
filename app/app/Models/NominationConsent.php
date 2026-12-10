@@ -12,7 +12,7 @@ class NominationConsent extends Model
     protected $table = "nomination_consents";
 
     protected $fillable = [
-        'nomination_submission_id', 'accuracy_declaration', 'privacy_declaration',
+        'nomination_submission_id', 'accuracy_declaration', 'privacy_declaration', 'due_diligence_consent',
         'declared_at', 'third_party_consent_token', 'third_party_consent_confirmed_at',
     ];
 

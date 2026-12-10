@@ -30,3 +30,9 @@ app/resources/views/contents/voter/nominate/layout.blade.php
 app/resources/views/contents/voter/nominate/start_submission.blade.php
 app/public/assets/css/nominate_new_theme.css
 app/routes/web.php
+app/.env.example
+app/app/Http/Requests/StoreNominationRequest.php
+app/app/Rules/WordCount.php
+app/config/nominations.php
+app/database/migrations/2026_12_10_100000_add_consent_fields_to_nomination_tables.php
+app/resources/views/contents/voter/nominate/_field.blade.php
