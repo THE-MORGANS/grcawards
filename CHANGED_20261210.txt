@@ -56,3 +56,15 @@ app/app/Mail/NominationConsentRequest.php
 app/app/Services/NominationConsentFlow.php
 app/resources/views/contents/voter/nominate/consent.blade.php
 app/resources/views/emails/nomination_consent.blade.php
+app/app/Http/Controllers/AwardController.php
+app/app/Http/Controllers/AwardProgramsController.php
+app/app/Http/Controllers/CategoryController.php
+app/app/Http/Controllers/SectorController.php
+app/app/Models/AwardActivationHistory.php
+app/database/migrations/2026_12_10_120000_create_award_activation_history_table.php
+app/public/assets/js/pages/award.js
+app/public/assets/js/pages/category.js
+app/public/assets/js/pages/index-page.js
+app/resources/views/contents/admin/activation_history.blade.php
+app/resources/views/contents/admin/awards.blade.php
+app/resources/views/contents/admin/sectors.blade.php

@@ -7,6 +7,7 @@ use Vinkla\Hashids\Facades\Hashids;
 use App\Models\AwardProgram;
 use App\Models\Sector;
 use App\Models\Category;
+use App\Models\NominationSubmission;
 
 class SectorController extends Controller
 {
@@ -27,7 +28,7 @@ class SectorController extends Controller
                 }
             }
             
-            return view('contents.admin.sectors')->with(['categories' => $categories, 'award_program' => $award_program]);
+            return view('contents.admin.sectors')->with(['categories' => $categories, 'award_program' => $award_program, 'currentYear' => AwardProgram::find($award_program_id[0])]);
         }
         $request->session()->flash('danger', 'Could not find the data requested');
         return redirect()->back();
@@ -68,49 +69,29 @@ class SectorController extends Controller
         }
     }
 
-    // public function getCategory(Request $request, $award_program, $category)
-    // {
-    //     $award_program_id = Hashids::connection('awardProgram')->decode($award_program);
-    //     $category_id = Hashids::connection('category')->decode($category);
+    public function updateSector(Request $request, $award_program, $sector)
+    {
+        $data = $request->validateWithBag('editSector', [
+            'edit_sector_name' => ['required', 'string', 'max:191'],
+            'edit_category' => ['required', 'string'],
+        ]);
 
-    //     // dd($award_program_id[0]);
-    //     if (isset($award_program_id[0])){
-    //         $category_row = Category::where('id', $category_id[0])->get();
-    //         $category_row->sector;
-    //         $category_row->sector->hashid = Hashids::connection('sector')->encode($category_row->sector->id);
-    //         $category_row->hashid = $category;
+        $program_id = Hashids::connection('awardProgram')->decode($award_program);
+        $sector = Sector::where('award_program_id', $program_id)->whereKey(Hashids::connection('sector')->decode($sector))->firstOrFail();
+        $category = Category::where('award_program_id', $program_id)->whereKey(Hashids::connection('category')->decode($data['edit_category']))->firstOrFail();
 
-    //         return response()->json(['data'=>[$category_row, $award_program]]);
-    //     }
-    //         $request->session()->flash('danger', 'Could not find the data requested');
-    //         return redirect()->back();
-    // }
+        // Nominations store the category they were made under.
+        if ($category->id != $sector->category_id && NominationSubmission::where('sector_id', $sector->id)->exists()) {
+            return redirect()->route('admin.show_sectors', $award_program)
+                ->with('danger', 'This sector already has nominations, so it cannot be moved to another category.');
+        }
 
+        $sector->name = $data['edit_sector_name'];
+        $sector->category_id = $category->id;
+        $sector->save();
 
-    // public function updateCategory(Request $request, $award_program,)
-    // {
-    //     $request->validate([
-    //         'sector_name' => ['required', 'string'],
-    //     ]);
-    //     $award_program_id = Hashids::connection('awardProgram')->decode($award_program);
-    //     $sector_id = Hashids::connection('sector')->decode($sector);
-
-    //     if ($new_sector= Sector::where('id', $sector_id[0])->first()){
-    //         $new_sector->name = $request->sector_name;
-    //         $new_sector->award_program_id = $award_program_id[0];
-    //         $new_sector->save();
-
-    //         if ($request->ajax()){
-    //             return response()->json(['data'=>[$new_sector, $award_program]]);
-    //         }else{
-    //             $request->session()->flash('success', 'Sector Updated Successfully');
-    //             return redirect()->route('award.program.sectors', $award_program);
-    //         }
-    //     }
-
-    //     $request->session()->flash('danger', 'Could not find the data requested');
-    //     return redirect()->route('admin.show_categories', $award_program);
-    // }
+        return redirect()->route('admin.show_sectors', $award_program)->with('success', 'Sector updated successfully');
+    }
 
     public function deleteSector(Request $request, $award_program, $sector)
     {

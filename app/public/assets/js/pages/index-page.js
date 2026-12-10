@@ -22,16 +22,26 @@ $(document).ready(function($){
 
         let hrefo = $('a[data-action=create]').attr('href');
         $('#form-award').attr('action', hrefo);
+        $("#form-award input[name=_method]").remove();
         $('#modal-title').html('Create Awards Program');
         $('#btn-save').html('Create');
         
     });
 
 
+    $("a[data-action=status]").on('click', function () {
+        let verb = $(this).attr('data-verb');
+        $('#form-status').attr('action', $(this).attr('data-url'));
+        $('#status-title').text(verb + ' ' + $(this).attr('data-name'));
+        $('#status-submit').text(verb);
+        $('#status-reason').val('');
+    });
+
     $("a[data-action=edit]").on('click',function(e){
         let hrefo = $(this).attr('href');
         let year = $(this).attr('data-year');
         $('#form-award').attr('action', hrefo);
+        $("#form-award input[name=_method]").remove();
         $('#form-award').prepend('<input type="hidden" name="_method" value="PUT">');
         $('#modal-title').html('Edit Awards Program');
         $('#award_name').val($(this).attr('data-name'));

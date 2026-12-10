@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Admin;
 use App\Models\Award;
+use App\Models\AwardActivationHistory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Vinkla\Hashids\Facades\Hashids;
@@ -29,19 +31,16 @@ class AwardProgramsController extends Controller
     public function  getAwardProgramDashboard($award_program)
     {
         $awp_id = Hashids::connection('awardProgram')->decode($award_program);
-        $data['votes'] = Vote::get();
+        $program = AwardProgram::whereKey($awp_id)->firstOrFail();
+        $data['currentYear'] = $program;
+        $data['votes'] = Vote::where('award_program_id', $program->id)->get();
         $data['voters'] = Voter::get();
-        $data['category'] = Category::where('award_program_id', 6)->get();
-        $data['sector'] = Sector::where('award_program_id', 6)->get();
-        $data['awards'] = Award::where('award_program_id', 6)->get();
-        $data['nominees'] = Nominee::where('award_program_id', 6)->get();
+        $data['category'] = Category::where('award_program_id', $program->id)->get();
+        $data['sector'] = Sector::where('award_program_id', $program->id)->get();
+        $data['awards'] = Award::where('award_program_id', $program->id)->get();
+        $data['nominees'] = Nominee::where('award_program_id', $program->id)->get();
         $data['voters_pg'] = Voter::latest()->simplePaginate(10);
-        $data['recent_votes'] = Vote::latest()->simplePaginate(10);
-        if (AwardProgram::where('id', $awp_id)->exists()) {
-            session('award_program_id', $award_program);
-            return view('contents.admin.dashboard', $data);
-        }
-       
+        return view('contents.admin.dashboard', $data);
     }
 
     public function addAwardProgram(Request $request)
@@ -57,6 +56,7 @@ class AwardProgramsController extends Controller
         $awp->year = $request->award_year;
         $awp->location = $request->award_location;
         $awp->admin_id = Auth::guard('admin')->id();
+        $awp->status = 0;
         $awp->save();
 
         return redirect()->route('award.programs');
@@ -96,33 +96,54 @@ class AwardProgramsController extends Controller
 
     public function activateAwardProgram(Request $request, $award_program)
     {
-        $awp_id = Hashids::connection('awardProgram')->decode($award_program);
-
-        if ($awp = AwardProgram::where('id', $awp_id)->first())
-        {
-            $awp->status = 1;
-            $awp->save();
-            $request->session()->flash('success', 'Award Program Activated Successfully');
-            return redirect()->route('award.programs');
-        }
-        
-        $request->session()->flash('danger', 'Could not find award program on our Database');
-        return redirect()->route('award.programs');
+        return $this->setProgramStatus($request, $award_program, true);
     }
 
     public function deactivateAwardProgram(Request $request, $award_program)
     {
-        $awp_id = Hashids::connection('awardProgram')->decode($award_program);
+        return $this->setProgramStatus($request, $award_program, false);
+    }
 
-        if ($awp = AwardProgram::where('id', $awp_id)->first())
-        {
-            $awp->status = 0;
-            $awp->save();
-            $request->session()->flash('success', 'Award Program Deactivated Successfully');
-            return redirect()->route('award.programs');
+    public function activationHistory(Request $request, $award_program)
+    {
+        $program = AwardProgram::whereKey(Hashids::connection('awardProgram')->decode($award_program))->firstOrFail();
+        $history = AwardActivationHistory::where('award_program_id', $program->id)->latest('id')->get();
+
+        return view('contents.admin.activation_history', [
+            'award_program' => $award_program,
+            'program' => $program,
+            'history' => $history,
+            // Accounts live in the shared database, whichever region is selected.
+            'admins' => Admin::on('mysql')->whereIn('id', $history->pluck('admin_id'))->get()->keyBy('id'),
+            'region' => $request->attributes->get('resolved_region'),
+        ]);
+    }
+
+    /**
+     * The history row goes first: award_programs is MyISAM in Africa and
+     * Europe, so a status change there couldn't be rolled back if logging failed.
+     */
+    private function setProgramStatus(Request $request, $award_program, bool $active)
+    {
+        $request->validate(['reason' => ['required', 'string', 'max:1000']]);
+
+        $awp = AwardProgram::whereKey(Hashids::connection('awardProgram')->decode($award_program))->firstOrFail();
+        $action = $active ? 'activated' : 'deactivated';
+
+        if ((bool) $awp->status === $active) {
+            return redirect()->route('award.programs')->with('danger', "{$awp->name} is already {$action}.");
         }
-        
-        $request->session()->flash('danger', 'Could not find award program on our Database');
-        return redirect()->route('award.programs');
+
+        AwardActivationHistory::create([
+            'award_program_id' => $awp->id,
+            'action' => $action,
+            'admin_id' => Auth::guard('admin')->id(),
+            'reason' => $request->reason,
+        ]);
+
+        $awp->status = (int) $active;
+        $awp->save();
+
+        return redirect()->route('award.programs')->with('success', "{$awp->name} has been {$action}.");
     }
 }

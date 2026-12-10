@@ -211,6 +211,9 @@
                                         </div>
                                         <div class="col-auto" id="tooltip-container9">
                                             <!-- Button -->
+                                            <a href="#" class="btn btn-link btn-lg" data-action="edit" data-url="{{route('admin.update_sector', [$award_program, $sector->hashid])}}" data-name="{{$sector->name}}" data-category="{{$category->hashid}}" data-bs-toggle="modal" data-bs-target="#edit-sector-modal" title="Edit">
+                                                <i class="mdi mdi-square-edit-outline"></i>
+                                            </a>
                                             <a href="{{route('admin.show_sectors', $award_program)}}" class="btn btn-link btn-lg" data-action="delete" data-id="{{$sector->hashid}}" data-bs-toggle="modal" data-bs-target="#delete-alert-modal" data-bs-container="#tooltip-container9" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Delete">
                                                 <i class="mdi mdi-delete"></i>
                                             </a>
@@ -228,6 +231,39 @@
             </div> <!-- end card-body-->
         </div> <!-- end card-->
     </div> <!-- end col -->
+</div>
+
+<div class="modal fade" id="edit-sector-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="POST" action="" id="edit-sector-form">
+                @csrf
+                @method('PUT')
+                <div class="modal-header py-3 px-4 border-bottom-0">
+                    <h5 class="modal-title">Edit Sector</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body px-4 pb-4 pt-0">
+                    <div class="mb-3">
+                        <label class="form-label" for="edit_sector_name">Sector Name</label>
+                        <input class="form-control" type="text" name="edit_sector_name" id="edit_sector_name" maxlength="191" required autocomplete="off" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="edit_category">Category</label>
+                        <select class="form-select" name="edit_category" id="edit_category" required>
+                            @foreach($categories as $category)
+                            <option value="{{$category->hashid}}">{{$category->name}}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="text-end">
+                        <button type="button" class="btn btn-light me-1" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-success">Update</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
 </div>
 
 <div id="delete-alert-modal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog" aria-hidden="true">
@@ -255,7 +291,13 @@
 @endsection
 
 @section('scripts')
-<script src="{{asset('assets/js/pages/category.js')}}"></script>
+<script src="{{asset('assets/js/pages/category.js')}}?v=2"></script>
+
+@if($errors->editSector->any())
+<script>
+    toastr.error(@json($errors->editSector->first()));
+</script>
+@endif
 
 @if(Session::has('success'))
 <script>

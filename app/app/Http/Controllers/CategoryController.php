@@ -23,7 +23,7 @@ class CategoryController extends Controller
         foreach ($categories as $category) {
             $category->hashid = Hashids::connection('category')->encode($category->id);
         }
-            return view('contents.admin.categories')->with(['categories' => $categories, 'award_program'=>$award_program]);
+            return view('contents.admin.categories')->with(['categories' => $categories, 'award_program'=>$award_program, 'currentYear' => AwardProgram::find($award_program_id[0])]);
         }
             $request->session()->flash('danger', 'Could not the data you requested!');
             

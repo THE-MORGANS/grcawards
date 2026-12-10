@@ -11,9 +11,8 @@
                 <div class="page-title">
                     <div style="width: 55px;float: left;height: 55px;background: turquoise;margin-right: 15px;">
                     </div>
-                    <h4 style="display: block;">Award Year {{$currentYear}}</h4>
-                    <h4 style="display: block;" class=" text-muted fw-normal mt-0 mb-0">sdfondsfjvnfv
-                    </h4>
+                    <h4 style="display: block;">Award Year {{$currentYear?->year}}</h4>
+
                 </div>
             </div>
         </div>
@@ -69,6 +68,17 @@
 
                             <div class="col-12">
                                 <div class="mb-3">
+                                    <label class="control-label form-label" for="award_code">Award Code (optional)</label>
+                                    <input class="form-control @error('award_code') is-invalid @enderror" placeholder="e.g. OE01" type="text" name="award_code" id="award_code" maxlength="20" autocomplete="off" />
+                                    @error('award_code')
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="mb-3">
                                     <label class="control-label form-label">Award Name</label>
                                     <input class="form-control @error('award_name') is-invalid @enderror" placeholder="Select a Sector first..." type="text" name="award_name" id="award_name" value required autocomplete="off" disabled />
                                     @error('award_name')
@@ -100,6 +110,10 @@
                                     @enderror
                                 </div>
                             </div>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" name="is_judges_only" id="is_judges_only" value="1">
+                            <label class="form-check-label" for="is_judges_only">Judges only (no public vote)</label>
                         </div>
                         <div class="row">
                             <div class="col-6"></div>
@@ -166,11 +180,17 @@
                                                             <div class="col-auto"></div>
                                                             <div class="col ps-0">
                                                                 <a href="javascript:void(0);" class="text-muted fw-bold">
-                                                                    {{$award->name}}
+                                                                    {{$award->code}} {{$award->name}}
                                                                 </a>
+                                                                @if($award->is_judges_only)
+                                                                <span class="badge bg-info ms-1">Judges only</span>
+                                                                @endif
                                                             </div>
                                                             <div class="col-auto" id="tooltip-container9">
                                                                 <!-- Button -->
+                                                                <a href="#" class="btn btn-link btn-lg" data-action="edit" data-url="{{route('admin.update_award', [$award_program, $award->hashid])}}" data-sector="{{$sector->hashid}}" data-code="{{$award->code}}" data-name="{{$award->name}}" data-description="{{$award->description}}" data-criteria="{{$award->criteria}}" data-judges-only="{{$award->is_judges_only ? 1 : 0}}" data-bs-toggle="modal" data-bs-target="#edit-award-modal" title="Edit">
+                                                                    <i class="mdi mdi-square-edit-outline"></i>
+                                                                </a>
                                                                 <a href="{{route('admin.show_awards', $award_program)}}" class="btn btn-link btn-lg" data-action="delete" data-id="{{$award->hashid}}" data-bs-toggle="modal" data-bs-target="#delete-alert-modal" data-bs-container="#tooltip-container9" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Delete">
                                                                     <i class="mdi mdi-delete"></i>
                                                                 </a>
@@ -193,7 +213,61 @@
                 </div> <!-- end card-->
             </div> <!-- end col -->
 
-            <!-- Update Sector MODAL -->
+            <div class="modal fade" id="edit-award-modal" tabindex="-1" role="dialog" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <form method="POST" action="" id="edit-award-form">
+                            @csrf
+                            @method('PUT')
+                            <div class="modal-header py-3 px-4 border-bottom-0">
+                                <h5 class="modal-title">Edit Award</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body px-4 pb-4 pt-0">
+                                <div class="row">
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label" for="edit_code">Code</label>
+                                        <input class="form-control" type="text" name="edit_code" id="edit_code" maxlength="20" autocomplete="off" />
+                                    </div>
+                                    <div class="col-md-9 mb-3">
+                                        <label class="form-label" for="edit_name">Award Name</label>
+                                        <input class="form-control" type="text" name="edit_name" id="edit_name" maxlength="191" required autocomplete="off" />
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="edit_sector">Sector</label>
+                                    <select class="form-select" name="edit_sector" id="edit_sector" required>
+                                        @foreach($categories as $category)
+                                            @foreach($category->sectors as $sector)
+                                            <option value="{{$sector->hashid}}">{{$category->name}} &rsaquo; {{$sector->name}}</option>
+                                            @endforeach
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="edit_description">Description</label>
+                                    <textarea class="form-control" name="edit_description" id="edit_description" rows="4" required></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="edit_criteria">Criteria</label>
+                                    <textarea class="form-control" name="edit_criteria" id="edit_criteria" rows="4"></textarea>
+                                </div>
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="checkbox" name="edit_is_judges_only" id="edit_is_judges_only" value="1">
+                                    <label class="form-check-label" for="edit_is_judges_only">Judges only (no public vote)</label>
+                                    <div class="text-muted small">Changing this recalculates the award's results straight away, even if winners have been announced.</div>
+                                </div>
+                                <div class="text-end">
+                                    <button type="button" class="btn btn-light me-1" data-bs-dismiss="modal">Close</button>
+                                    <button type="submit" class="btn btn-success">Update</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delete Award MODAL -->
 
             <div id="delete-alert-modal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog" aria-hidden="true">
                 <div class="modal-dialog modal-sm modal-dialog-centered">
@@ -220,7 +294,13 @@
         @endsection
 
         @section('scripts')
-        <script src="{{asset('assets/js/pages/award.js')}}"></script>
+        <script src="{{asset('assets/js/pages/award.js')}}?v=2"></script>
+
+        @if($errors->editAward->any())
+        <script>
+            toastr.error(@json($errors->editAward->first()));
+        </script>
+        @endif
 
         @if(Session::has('success'))
         <script>

@@ -207,6 +207,12 @@ Region architecture itself is now decided (Option A) — no longer a blocker.
 
 **Verification:** `php -l`; tinker-call `updateSector`/`updateAward` directly and confirm persistence; hit activate/deactivate via simulated request and confirm both the status flip and a new history row land.
 
+> **Progress (2026-12-10):** Done. Sectors and awards can be edited from their admin pages (award edit includes `code` and `is_judges_only`; codes are unique per program). An award with nominees/nominations can't change sector, and a sector with nominations can't change category, because those records store the old ids. Dashboard counts now use the selected program (except Total Voters, which has no program column and stays region-wide). Activate/deactivate are now POST with a required reason, logged to `award_activation_history` (new migration `2026_12_10_120000`, run in all 4 regions locally) and shown on a history page; super admins can open inactive programs.
+>
+> Also fixed: adding an award failed in Africa/Europe (`has_nominees` has no default), creating a program failed everywhere (`status` has no default), and the program list loaded its script from a wrong path.
+>
+> **For Phase 8:** `VoteController` still saves every vote with `award_program_id = 6`; and activating 2027 while 2026 is active is ambiguous, because several pages take the first active program.
+
 ---
 
 ## Phase 7 — Content, Navigation, and SEO Rewrite

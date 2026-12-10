@@ -7,6 +7,11 @@ use Vinkla\Hashids\Facades\Hashids;
 use App\Models\AwardProgram;
 use App\Models\Category;
 use App\Models\Award;
+use App\Models\NominationSubmission;
+use App\Models\Nominee;
+use App\Models\Sector;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Validation\Rule;
 
 class AwardController extends Controller
 {
@@ -31,7 +36,7 @@ class AwardController extends Controller
             }
             }
 
-        return view('contents.admin.awards')->with(['categories' => $categories,'award_program'=>$award_program]);
+        return view('contents.admin.awards')->with(['categories' => $categories,'award_program'=>$award_program, 'currentYear' => AwardProgram::find($award_program_id)]);
         }
             $request->session()->flash('danger', 'Could not find the data requested');
             return redirect()->back();
@@ -45,8 +50,8 @@ class AwardController extends Controller
             'category_name' => ['required', 'string'],
             'award_description' => ['required', 'string'],
             'award_criteria' => ['required', 'string'],
-            "award_name"    => ['required', 'string'],
-            
+            "award_name"    => ['required', 'string', 'max:191'],
+            'award_code' => $this->codeRules(Hashids::connection('awardProgram')->decode($award_program)[0] ?? 0),
         ]);
 
         $award_program_id = Hashids::connection('awardProgram')->decode($award_program);
@@ -62,6 +67,12 @@ class AwardController extends Controller
                 $award->description = $request->award_description;
                 $award->criteria = $request->award_criteria;
                 $award->award_program_id = $award_program_id[0];
+                $award->code = $request->award_code;
+                $award->is_judges_only = $request->boolean('is_judges_only');
+                // Africa and Europe only: required there, with no default.
+                if (Schema::hasColumn('awards', 'has_nominees')) {
+                    $award->has_nominees = 0;
+                }
                 $award->save();
     
             if ($request->ajax()){
@@ -76,49 +87,53 @@ class AwardController extends Controller
         }
     }
      
-    // public function getCategory(Request $request, $award_program, $category)
-    // {
-    //     $award_program_id = Hashids::connection('awardProgram')->decode($award_program);
-    //     $category_id = Hashids::connection('category')->decode($category);
+    public function updateAward(Request $request, $award_program, $award)
+    {
+        $program_id = Hashids::connection('awardProgram')->decode($award_program);
+        $award = Award::where('award_program_id', $program_id)->whereKey(Hashids::connection('award')->decode($award))->firstOrFail();
 
-    //     // dd($award_program_id[0]);
-    //     if (isset($award_program_id[0])){
-    //         $category_row = Category::where('id', $category_id[0])->get();
-    //         $category_row->sector;
-    //         $category_row->sector->hashid = Hashids::connection('sector')->encode($category_row->sector->id);
-    //         $category_row->hashid = $category;
-       
-    //         return response()->json(['data'=>[$category_row, $award_program]]);
-    //     }
-    //         $request->session()->flash('danger', 'Could not find the data requested');
-    //         return redirect()->back();
-    // }
+        $data = $request->validateWithBag('editAward', [
+            'edit_sector' => ['required', 'string'],
+            'edit_code' => $this->codeRules($award->award_program_id, $award->id),
+            'edit_name' => ['required', 'string', 'max:191'],
+            'edit_description' => ['required', 'string'],
+            'edit_criteria' => ['nullable', 'string'],
+        ], [], [
+            'edit_code' => 'award code',
+            'edit_name' => 'award name',
+            'edit_description' => 'award description',
+        ]);
 
-    
-    // public function updateCategory(Request $request, $award_program,)
-    // {
-    //     $request->validate([
-    //         'sector_name' => ['required', 'string'],
-    //     ]);
-    //     $award_program_id = Hashids::connection('awardProgram')->decode($award_program);
-    //     $sector_id = Hashids::connection('sector')->decode($sector);
+        $sector = Sector::where('award_program_id', $program_id)->whereKey(Hashids::connection('sector')->decode($data['edit_sector']))->firstOrFail();
 
-    //     if ($new_sector= Sector::where('id', $sector_id[0])->first()){
-    //         $new_sector->name = $request->sector_name;
-    //         $new_sector->award_program_id = $award_program_id[0];
-    //         $new_sector->save();
-    
-    //         if ($request->ajax()){
-    //             return response()->json(['data'=>[$new_sector, $award_program]]);
-    //         }else{
-    //             $request->session()->flash('success', 'Sector Updated Successfully');
-    //             return redirect()->route('award.program.sectors', $award_program);
-    //         }
-    //     }
+        // Nominees and nominations are stored per sector, so moving the award would orphan them.
+        if ($sector->id != $award->sector_id && $this->isInUse($award)) {
+            return redirect()->route('admin.show_awards', $award_program)
+                ->with('danger', 'This award already has nominees, so it cannot be moved to another sector.');
+        }
 
-    //     $request->session()->flash('danger', 'Could not find the data requested');
-    //     return redirect()->route('admin.show_categories', $award_program);
-    // }
+        $award->sector_id = $sector->id;
+        $award->code = $data['edit_code'] ?? null;
+        $award->name = $data['edit_name'];
+        $award->description = $data['edit_description'];
+        $award->criteria = $data['edit_criteria'] ?? null;
+        $award->is_judges_only = $request->boolean('edit_is_judges_only');
+        $award->save();
+
+        return redirect()->route('admin.show_awards', $award_program)->with('success', 'Award updated successfully');
+    }
+
+    private function codeRules(int $programId, ?int $ignoreId = null): array
+    {
+        return ['nullable', 'string', 'max:20', Rule::unique('awards', 'code')->where('award_program_id', $programId)->ignore($ignoreId)];
+    }
+
+    private function isInUse(Award $award): bool
+    {
+        return NominationSubmission::where('award_id', $award->id)->exists()
+            || Nominee::where('award_program_id', $award->award_program_id)->pluck('award_ids')
+                ->contains(fn ($ids) => in_array($award->id, json_decode($ids, true) ?? []));
+    }
 
     public function deleteAward(Request $request, $award_program, $award)
     {

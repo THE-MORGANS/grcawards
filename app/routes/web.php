@@ -67,8 +67,9 @@ Route::prefix('admin')->group(function () {
             Route::get('edit', [AwardProgramsController::class, 'editAwardProgram'])->name('award.program.edit');
             Route::get('delete', [AwardProgramsController::class, 'deleteAwardProgram'])->name('award.program.delete');
             Route::put('update', [AwardProgramsController::class, 'updateAwardProgram'])->name('award.program.update');
-            Route::get('activate', [AwardProgramsController::class, 'activateAwardProgram'])->name('award.program.activate');
-            Route::get('deactivate', [AwardProgramsController::class, 'deactivateAwardProgram'])->name('award.program.deactivate');
+            Route::get('history', [AwardProgramsController::class, 'activationHistory'])->name('award.program.history');
+            Route::post('activate', [AwardProgramsController::class, 'activateAwardProgram'])->name('award.program.activate');
+            Route::post('deactivate', [AwardProgramsController::class, 'deactivateAwardProgram'])->name('award.program.deactivate');
 
             Route::prefix('categories')->group(function () {
                 Route::get('', [CategoryController::class, 'getCategories'])->name('admin.show_categories');

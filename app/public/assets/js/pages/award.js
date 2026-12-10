@@ -47,13 +47,14 @@ $(document).ready(function ($) {
 
     // });
 
-    // $("a[data-action=edit]").on('click',function(e){
-    //  let hrefo = $(this).attr('href')+"/"+ $(this).attr('data-id')+"/update";
-    //  $('#edit-sector-form').attr('action', hrefo);
-    //  $('#edit-sector-form').prepend('<input type="hidden" name="_method" value="PUT">');
-    //  $('#sector-name').val($(this).attr('data-name'));
-
-
+    $("a[data-action=edit]").on('click', function () {
+        let link = $(this);
+        $('#edit-award-form').attr('action', link.attr('data-url'));
+        $.each(['sector', 'code', 'name', 'description', 'criteria'], function (i, field) {
+            $('#edit_' + field).val(link.attr('data-' + field));
+        });
+        $('#edit_is_judges_only').prop('checked', link.attr('data-judges-only') === '1');
+    });
 
      $("a[data-action=delete]").on('click', function(e){
           let hrefo = $(this).attr('href')+"/"+ $(this).attr('data-id')+"/delete";

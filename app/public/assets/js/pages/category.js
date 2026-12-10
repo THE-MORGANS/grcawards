@@ -1,10 +1,8 @@
 $(document).ready(function($){
-       $("a[data-action=edit]").on('click',function(e){
-        let hrefo = $(this).attr('href')+"/"+ $(this).attr('data-id')+"/update";
-        $('#edit-sector-form').attr('action', hrefo);
-        $('#edit-sector-form').prepend('<input type="hidden" name="_method" value="PUT">');
-        $('#sector-name').val($(this).attr('data-name'));
-        
+    $("a[data-action=edit]").on('click', function () {
+        $('#edit-sector-form').attr('action', $(this).attr('data-url'));
+        $('#edit_sector_name').val($(this).attr('data-name'));
+        $('#edit_category').val($(this).attr('data-category'));
     });
 
     $("a[data-action=delete]").on('click', function(e){

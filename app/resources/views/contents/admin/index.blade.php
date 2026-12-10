@@ -90,12 +90,12 @@
                                     @foreach($awps as $awp)
                                     <tr>
                                         <td>
-                                            @if($awp->status == 1)
+                                            @if($awp->status == 1 || (int) auth('admin')->user()->role_id === 1)
                                             <a href="{{route('award.program', $awp->hashid)}}" class="program-name">
                                                 {{$awp->name}}
                                             </a>
                                             @else
-                                            <span class="program-name text-muted" style="cursor: not-allowed;" title="Activate this program to open it">
+                                            <span class="program-name text-muted" style="cursor: not-allowed;" title="This program is not active">
                                                 {{$awp->name}}
                                             </span>
                                             @endif
@@ -124,9 +124,12 @@
                                                     <i class="mdi mdi-dots-vertical"></i>
                                                 </button>
                                                 <div class="dropdown-menu dropdown-menu-end dropdown-menu-animated shadow-lg border-0 rounded-3">
-                                                    <a class="dropdown-item py-2" href="{{$awp->status == 1 ? route('award.program.deactivate', $awp->hashid) : route('award.program.activate', $awp->hashid) }}">
+                                                    <a class="dropdown-item py-2" href="#" data-action="status" data-verb="{{$awp->status == 1 ? 'Deactivate' : 'Activate' }}" data-name="{{$awp->name}}" data-url="{{$awp->status == 1 ? route('award.program.deactivate', $awp->hashid) : route('award.program.activate', $awp->hashid) }}" data-bs-toggle="modal" data-bs-target="#status-modal">
                                                         <i class="lni {{ $awp->status == 1 ? 'lni-cross-circle' : 'lni-checkmark-circle' }} me-2 text-primary"></i>
                                                         {{$awp->status == 1 ? 'Deactivate' : 'Activate' }}
+                                                    </a>
+                                                    <a class="dropdown-item py-2" href="{{route('award.program.history', $awp->hashid)}}">
+                                                        <i class="lni lni-timer me-2 text-primary"></i> Activation history
                                                     </a>
                                                     <a class="dropdown-item py-2" data-action="edit" data-id="{{$awp->hashid}}" data-year="{{$awp->year}}" data-name="{{$awp->name}}" data-loc="{{$awp->location}}" href="{{route('award.program.update',$awp->hashid)}}" data-bs-toggle="modal" data-bs-target="#award-modal">
                                                         <i class="lni lni-pencil me-2 text-primary"></i> Edit
@@ -192,13 +195,37 @@
                     </div>
                 </div>
 
+                <!-- Activate / deactivate modal -->
+                <div class="modal fade" id="status-modal" tabindex="-1" role="dialog" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content modal-glass-content shadow-lg">
+                            <form method="POST" action="" id="form-status">
+                                @csrf
+                                <div class="modal-header modal-header-modern">
+                                    <h5 class="modal-title fw-bold" id="status-title"></h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body modal-body-modern">
+                                    <label class="form-label fw-semibold text-dark" for="status-reason">Reason</label>
+                                    <textarea class="form-control" style="border-radius: 12px; padding: 0.75rem;" name="reason" id="status-reason" rows="3" maxlength="1000" required></textarea>
+                                    <small class="text-muted">Saved in the activation history.</small>
+                                </div>
+                                <div class="modal-footer border-0 p-4 pt-0">
+                                    <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                                    <button type="submit" class="btn btn-primary rounded-pill px-4" id="status-submit" style="background: var(--primary-gradient); border: none;"></button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
                 @include('partials.admin.footer')
             </div>
         </div>
     </div>
 
     @include('partials.admin.scripts')
-    <script src="{{asset('public/assets/js/pages/index-page.js')}}"></script>
+    <script src="{{asset('assets/js/pages/index-page.js')}}?v=2"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
 
     @if(Session::has('success'))
