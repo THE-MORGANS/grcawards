@@ -123,6 +123,16 @@
         border-radius: 20px; padding: 3px 10px; margin: 4px 0 0; cursor: help;
     }
 
+    .wn-withheld-banner {
+        display: flex; align-items: flex-start; gap: 10px;
+        background: #fff8e6; border: 1px solid rgba(255,188,0,.3); color: #96751f;
+        border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; font-size: 13px;
+    }
+    .wn-withheld-banner.is-compact { padding: 8px 12px; margin-bottom: 10px; font-size: 12px; }
+    .wn-withheld-banner i { font-size: 18px; margin-top: 1px; flex-shrink: 0; }
+    .wn-withheld-banner strong { display: block; margin-bottom: 2px; }
+    .wn-withheld-banner span { color: #7a5c13; }
+
     .wn-demotion-history { margin-top: 26px; border-top: 1px solid #eef2f7; padding-top: 18px; }
     .wn-demotion-history h6 { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #98a6ad; margin-bottom: 12px; }
     .wn-demotion-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px dashed #eef2f7; }

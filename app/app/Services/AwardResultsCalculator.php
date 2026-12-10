@@ -92,7 +92,16 @@ class AwardResultsCalculator
                 'judges_only' => $judgesOnly,
                 'overall' => $overall,
             ];
-        })->sortByDesc('overall')->values();
+        })
+            // Phase 4 tie-break: "equal final scores are resolved by higher
+            // independent judging score, then documented independent
+            // moderation" — overall desc, then judges_pct desc as the
+            // secondary key. A plain sortByDesc('overall') would leave ties
+            // in arbitrary (insertion) order instead.
+            ->sort(fn ($a, $b) => [$b['overall'], $b['judges_pct']] <=> [$a['overall'], $a['judges_pct']])
+            ->values();
+
+        $results = static::flagUnresolvedTies($results);
 
         [$results, $demotions] = static::applyDemotions($results, $award, $connection);
 
@@ -102,6 +111,34 @@ class AwardResultsCalculator
             'total_judges' => $judgesVotes->flatten()->pluck('judge_id')->unique()->count(),
             'demotions' => $demotions,
         ];
+    }
+
+    /**
+     * A tie that survives the secondary (judges_pct) sort key is, per the
+     * source doc, resolved by "documented independent moderation" — i.e.
+     * manually, by an admin. This can't be auto-resolved, so it's just
+     * flagged on every member of the tied cluster for admin attention
+     * (surfaced in the podium UI) rather than silently picking one.
+     */
+    private static function flagUnresolvedTies($results)
+    {
+        $rows = $results->values()->all();
+
+        for ($i = 0; $i < count($rows) - 1; $i++) {
+            $rows[$i]['flagged_for_moderation'] = $rows[$i]['flagged_for_moderation'] ?? false;
+            $rows[$i + 1]['flagged_for_moderation'] = $rows[$i + 1]['flagged_for_moderation'] ?? false;
+
+            if ($rows[$i]['overall'] === $rows[$i + 1]['overall'] && $rows[$i]['judges_pct'] === $rows[$i + 1]['judges_pct']) {
+                $rows[$i]['flagged_for_moderation'] = true;
+                $rows[$i + 1]['flagged_for_moderation'] = true;
+            }
+        }
+
+        if (count($rows) === 1) {
+            $rows[0]['flagged_for_moderation'] = false;
+        }
+
+        return collect($rows);
     }
 
     /**

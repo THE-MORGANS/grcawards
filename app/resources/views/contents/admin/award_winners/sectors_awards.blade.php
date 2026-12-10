@@ -115,7 +115,7 @@
                             <div class="row">
                                 @foreach($sector->awards as $award)
                                 @php
-                                    $awardData = $awardResults[$award->id] ?? ['winners' => collect(), 'total_public_votes' => 0, 'total_judges' => 0];
+                                    $awardData = $awardResults[$award->id] ?? ['winners' => collect(), 'total_public_votes' => 0, 'total_judges' => 0, 'qualified_nominees_count' => 0, 'withheld' => false, 'withheld_reason' => null];
                                 @endphp
                                 <div class="col-lg-12 mb-4">
                                     <div class="award-card">
@@ -137,6 +137,9 @@
                                                 'totalJudges' => $awardData['total_judges'],
                                                 'demotions' => $awardData['demotions'],
                                                 'compact' => true,
+                                                'withheld' => $awardData['withheld'],
+                                                'withheldReason' => $awardData['withheld_reason'],
+                                                'qualifiedNomineesCount' => $awardData['qualified_nominees_count'],
                                             ])
                                         </div>
 

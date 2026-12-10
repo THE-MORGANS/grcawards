@@ -1,9 +1,21 @@
 @php
 $compact = $compact ?? false;
 $demotions = $demotions ?? collect();
+$withheld = $withheld ?? false;
+$withheldReason = $withheldReason ?? null;
+$qualifiedNomineesCount = $qualifiedNomineesCount ?? $winners->count();
 $ordinals = [1 => '1st', 2 => '2nd', 3 => '3rd'];
 $demoteModalId = 'demote-modal-' . $award->id;
 @endphp
+@if($withheld && $winners->isNotEmpty())
+<div class="wn-withheld-banner {{ $compact ? 'is-compact' : '' }}">
+    <i class="mdi mdi-alert-outline"></i>
+    <div>
+        <strong>Award Withheld This Cycle</strong>
+        <span>{{ \App\Services\AwardEligibilityEvaluator::withheldReasonLabel($withheldReason) }} ({{ $qualifiedNomineesCount }} {{ Str::plural('nominee', $qualifiedNomineesCount) }}). Ranking below is shown for reference — no winner should be presented unless this is overridden.</span>
+    </div>
+</div>
+@endif
 <div class="wn-podium-wrap {{ $compact ? 'is-compact' : '' }}">
     @if($winners->isEmpty())
     <div class="text-center text-muted py-{{ $compact ? '4' : '5' }}">
@@ -25,6 +37,12 @@ $demoteModalId = 'demote-modal-' . $award->id;
                 <div class="wn-demoted-badge"
                     title="Demoted from {{ $ordinals[$n['natural_rank']] ?? $n['natural_rank'] }} &middot; demoted by {{ $n['demotion']['admin_name'] ?? 'an admin' }} on {{ optional($n['demotion']['created_at'])->format('d M Y') }}: {{ $n['demotion']['reason'] }}">
                     <i class="mdi mdi-arrow-down-bold-circle-outline"></i> Demoted from {{ $ordinals[$n['natural_rank']] ?? $n['natural_rank'] }}
+                </div>
+                @endif
+                @if(!empty($n['flagged_for_moderation']))
+                <div class="wn-demoted-badge" style="background:rgba(255,188,0,.12); color:#96751f;"
+                    title="Tied with another nominee on both Overall Score and Judges' Score — the source rules call for documented independent moderation here, not an automatic pick.">
+                    <i class="mdi mdi-scale-balance"></i> Tied — needs moderation
                 </div>
                 @endif
                 <div class="wn-pod-actions">

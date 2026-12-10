@@ -77,7 +77,7 @@
                     </div>
                 </div>
 
-                @include('contents.admin.award_winners.partials._podium', ['award' => $award, 'winners' => $winners, 'totalPublicVotes' => $totalPublicVotes, 'totalJudges' => $totalJudges, 'demotions' => $demotions, 'compact' => false])
+                @include('contents.admin.award_winners.partials._podium', ['award' => $award, 'winners' => $winners, 'totalPublicVotes' => $totalPublicVotes, 'totalJudges' => $totalJudges, 'demotions' => $demotions, 'compact' => false, 'withheld' => $withheld, 'withheldReason' => $withheldReason, 'qualifiedNomineesCount' => $qualifiedNomineesCount])
             </div>
         </div>
     </div>

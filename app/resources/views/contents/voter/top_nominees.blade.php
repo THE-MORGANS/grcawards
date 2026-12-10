@@ -79,7 +79,9 @@
                                 <div class="award-item">
                                   <div class="award-name">🎖️ {{ $award->name }}</div>
 
-                                  @if($award->top_nominees->isEmpty())
+                                  @if($award->withheld ?? false)
+                                    <p class="top3-empty top3-withheld">Award Withheld This Cycle</p>
+                                  @elseif($award->top_nominees->isEmpty())
                                     <p class="top3-empty">Results not available yet</p>
                                   @else
                                     <div class="top3-list">

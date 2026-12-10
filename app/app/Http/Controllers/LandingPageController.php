@@ -18,7 +18,7 @@ use App\Models\CustomAwardNominee;
 use Illuminate\Support\Facades\DB;
 use App\Models\Gallery;
 use App\Models\SummitRegistration;
-use App\Services\AwardResultsCalculator;
+use App\Services\AwardEligibilityEvaluator;
 use Illuminate\Support\Facades\Auth;
 
 class LandingPageController extends Controller
@@ -124,6 +124,15 @@ class LandingPageController extends Controller
                 $award_ids = json_decode($existing_nominee->award_ids, true) ?? [];
                 if (in_array($award_id, $award_ids)) {
                     Session::flash('error', 'This nominee is already listed for this award.');
+                    return back();
+                }
+
+                // Phase 4 rule: a nominee may appear on at most 3 awards within
+                // one award program/region cycle (Nominee::award_ids is a single
+                // JSON array per nominee row, already scoped to one
+                // award_program_id, so its length IS the per-region count).
+                if (count($award_ids) >= 3) {
+                    Session::flash('error', 'This nominee is already nominated for the maximum of 3 awards.');
                     return back();
                 }
 
@@ -400,15 +409,16 @@ class LandingPageController extends Controller
 
     /**
      * Live winners for the current edition, for one region — the exact same
-     * AwardResultsCalculator::computeAwardResults() ranking (judges' avg x
-     * 75% + public vote share x 25%, with AwardDemotion overrides replayed)
-     * that the admin Award Winners page (AwardWinnerController) uses, so
-     * this can never disagree with what the admin sees for that nominee's
-     * own database. Region = database connection, not a column, exactly
-     * like buildRegionData()/showTopNominees() above. The full region list
+     * AwardEligibilityEvaluator::evaluate() ranking and business rules
+     * (judges' avg x 75% + public vote share x 25%, AwardDemotion overrides
+     * replayed, 70% judging threshold / 3-nominee minimum withholding) that
+     * the admin Award Winners page (AwardWinnerController) uses, so this
+     * can never disagree with what the admin sees for that nominee's own
+     * database. Region = database connection, not a column, exactly like
+     * buildRegionData()/showTopNominees() above. The full region list
      * (key/label/connection) lives in config('regions') — there is no
      * separate admin Award Winners UI for the non-default regions, but the
-     * underlying calculator is already region-aware (it always scores
+     * underlying evaluator is already region-aware (it always scores
      * against whichever connection the $award itself was fetched on), so
      * this is safe to surface here too. If a region's connection is
      * unreachable or has no active award program, that tab's categories
@@ -434,14 +444,20 @@ class LandingPageController extends Controller
                 $awardsOut = [];
 
                 foreach ($sector->awards as $award) {
-                    $results = AwardResultsCalculator::computeAwardResults($award)['results'];
+                    $evaluated = AwardEligibilityEvaluator::evaluate($award);
+                    $results = $evaluated['results'];
                     if ($results->isEmpty()) {
                         continue;
                     }
 
+                    // Withheld awards still appear (there WERE nominees, they just
+                    // didn't clear the bar) — explicitly flagged rather than quietly
+                    // showing whoever happened to score highest as "the winner".
                     $awardsOut[] = [
                         'award' => $award->name,
-                        'winners' => [['name' => $results->first()['nominee_name'], 'image' => '']],
+                        'winners' => $evaluated['withheld']
+                            ? [['name' => 'Award Withheld This Cycle', 'image' => '', 'withheld' => true]]
+                            : [['name' => $results->first()['nominee_name'], 'image' => '']],
                     ];
                 }
 
@@ -477,7 +493,7 @@ class LandingPageController extends Controller
     /**
      * Public "Top 3 Finalists" page, split by region. The top 3 per award are
      * the exact same top 3 the admin Award Winners page computes —
-     * AwardResultsCalculator's Overall Score = (Judges' Avg/10 x 75%) +
+     * AwardEligibilityEvaluator's Overall Score = (Judges' Avg/10 x 75%) +
      * (Public Vote Share x 25%) — not a separate public-votes-only
      * leaderboard. Both pages now share one calculation so they can never
      * disagree.
@@ -534,7 +550,9 @@ class LandingPageController extends Controller
                 foreach ($sector->awards as $award) {
                     $award->hashid = Hashids::connection('award')->encode($award->id);
 
-                    $award->top_nominees = $this->topThreeFinalists($award);
+                    $evaluated = AwardEligibilityEvaluator::evaluate($award);
+                    $award->withheld = $evaluated['withheld'];
+                    $award->top_nominees = $this->topThreeFinalists($evaluated['results']);
                 }
             }
         }
@@ -548,12 +566,15 @@ class LandingPageController extends Controller
     }
 
     /**
-     * The top 3 nominees for an award by AwardResultsCalculator's overall
-     * score (ties at the cutoff included), names only, alphabetical order.
+     * The top 3 nominees for an award by the evaluator's overall score
+     * (ties at the cutoff included), names only, alphabetical order.
+     * Takes the already-evaluated results Collection (from
+     * AwardEligibilityEvaluator::evaluate()) rather than the Award itself,
+     * so buildRegionData() only evaluates each award once.
      */
-    private function topThreeFinalists(Award $award)
+    private function topThreeFinalists($results)
     {
-        $results = AwardResultsCalculator::computeAwardResults($award)['results']
+        $results = $results
             ->filter(fn ($r) => $r['overall'] > 0)
             ->values();
 

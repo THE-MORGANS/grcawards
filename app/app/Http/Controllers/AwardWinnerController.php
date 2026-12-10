@@ -8,7 +8,7 @@ use App\Models\AwardProgram;
 use App\Models\Category;
 use App\Models\Nominee;
 use App\Models\Sector;
-use App\Services\AwardResultsCalculator;
+use App\Services\AwardEligibilityEvaluator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Vinkla\Hashids\Facades\Hashids;
@@ -46,12 +46,15 @@ class AwardWinnerController extends Controller
             $sector->hashid = Hashids::connection('sector')->encode($sector->id);
             foreach ($sector->awards as $award) {
                 $award->hashid = Hashids::connection('award')->encode($award->id);
-                $computed = AwardResultsCalculator::computeAwardResults($award);
+                $computed = AwardEligibilityEvaluator::evaluate($award);
                 $awardResults[$award->id] = [
                     'winners' => $computed['results']->take(3)->values(),
                     'total_public_votes' => $computed['total_public_votes'],
                     'total_judges' => $computed['total_judges'],
                     'demotions' => $computed['demotions'],
+                    'qualified_nominees_count' => $computed['qualified_nominees_count'],
+                    'withheld' => $computed['withheld'],
+                    'withheld_reason' => $computed['withheld_reason'],
                 ];
             }
         }
@@ -69,7 +72,7 @@ class AwardWinnerController extends Controller
     {
         $award = Award::with('sector.category')->findOrFail(Hashids::connection('award')->decode($award_id)[0]);
 
-        $computed = AwardResultsCalculator::computeAwardResults($award);
+        $computed = AwardEligibilityEvaluator::evaluate($award);
 
         return view('contents.admin.award_winners.show', [
             'award' => $award,
@@ -77,6 +80,9 @@ class AwardWinnerController extends Controller
             'totalPublicVotes' => $computed['total_public_votes'],
             'totalJudges' => $computed['total_judges'],
             'demotions' => $computed['demotions'],
+            'qualifiedNomineesCount' => $computed['qualified_nominees_count'],
+            'withheld' => $computed['withheld'],
+            'withheldReason' => $computed['withheld_reason'],
             'award_program' => $award_program_id,
             'currentYear' => AwardProgram::find($award->award_program_id),
         ]);

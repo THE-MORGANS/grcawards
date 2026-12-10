@@ -21,6 +21,10 @@
     font-family: var(--sans); font-size: 12px; font-weight: 700;
 }
 .winner-chip span.winner-name { font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.winner-chip.winner-chip-withheld {
+    background: #fdf1f1; border-color: #e3b3b3; padding: 5px 14px;
+}
+.winner-chip.winner-chip-withheld span.winner-name { color: #b02a2a; }
 
 .aw-pending {
     text-align: center; padding: 60px 20px; color: var(--muted);

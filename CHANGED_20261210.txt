@@ -1,0 +1,13 @@
+2027_REWRITE_PLAN.md
+app/app/Services/AwardResultsCalculator.php
+app/app/Services/AwardEligibilityEvaluator.php
+app/app/Http/Controllers/AwardWinnerController.php
+app/app/Http/Controllers/LandingPageController.php
+app/resources/views/contents/admin/award_winners/show.blade.php
+app/resources/views/contents/admin/award_winners/sectors_awards.blade.php
+app/resources/views/contents/admin/award_winners/partials/_podium.blade.php
+app/resources/views/contents/admin/award_winners/partials/_podium_style.blade.php
+app/resources/views/contents/voter/top_nominees.blade.php
+app/resources/views/contents/voter/partials/_winners_categories.blade.php
+app/public/assets/css/top_nominees_new_theme.css
+app/public/assets/css/all_winners_new_theme.css

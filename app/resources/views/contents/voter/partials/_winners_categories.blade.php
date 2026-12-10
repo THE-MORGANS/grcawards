@@ -25,17 +25,23 @@
 
                       <div class="winner-row">
                         @foreach($award['winners'] as $winner)
-                          <span class="winner-chip">
-                            @if($winner['image'])
-                              <img src="{{ \Illuminate\Support\Str::startsWith($winner['image'], ['http://', 'https://']) ? $winner['image'] : asset($winner['image']) }}"
-                                alt="" loading="lazy"
-                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                              <span class="avatar-fallback" style="display:none">{{ strtoupper(substr($winner['name'], 0, 1)) }}</span>
-                            @else
-                              <span class="avatar-fallback">{{ strtoupper(substr($winner['name'], 0, 1)) }}</span>
-                            @endif
-                            <span class="winner-name">{{ $winner['name'] }}</span>
-                          </span>
+                          @if($winner['withheld'] ?? false)
+                            <span class="winner-chip winner-chip-withheld">
+                              <span class="winner-name">{{ $winner['name'] }}</span>
+                            </span>
+                          @else
+                            <span class="winner-chip">
+                              @if($winner['image'])
+                                <img src="{{ \Illuminate\Support\Str::startsWith($winner['image'], ['http://', 'https://']) ? $winner['image'] : asset($winner['image']) }}"
+                                  alt="" loading="lazy"
+                                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <span class="avatar-fallback" style="display:none">{{ strtoupper(substr($winner['name'], 0, 1)) }}</span>
+                              @else
+                                <span class="avatar-fallback">{{ strtoupper(substr($winner['name'], 0, 1)) }}</span>
+                              @endif
+                              <span class="winner-name">{{ $winner['name'] }}</span>
+                            </span>
+                          @endif
                         @endforeach
                       </div>
                     </div>
