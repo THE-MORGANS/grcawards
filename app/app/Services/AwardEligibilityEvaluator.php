@@ -16,6 +16,9 @@ class AwardEligibilityEvaluator
      */
     public const MIN_QUALIFIED_NOMINEES = 3;
 
+    // The 2026 edition was run and published under the old rules.
+    public const RULES_FROM_YEAR = 2027;
+
     /**
      * Thin wrapper around AwardResultsCalculator::computeAwardResults() that
      * adds the business rules nothing checked before Phase 4: a nominee only
@@ -46,8 +49,12 @@ class AwardEligibilityEvaluator
         $qualifiedNomineesCount = $results->count();
         $anyMeetsThreshold = $results->contains(fn ($row) => $row['meets_threshold']);
 
+        $rulesApply = optional($award->awardProgram)->year >= self::RULES_FROM_YEAR;
+
         $withheldReason = null;
-        if ($qualifiedNomineesCount < self::MIN_QUALIFIED_NOMINEES) {
+        if (!$rulesApply) {
+            $withheldReason = null;
+        } elseif ($qualifiedNomineesCount < self::MIN_QUALIFIED_NOMINEES) {
             $withheldReason = 'insufficient_nominees';
         } elseif (!$anyMeetsThreshold) {
             $withheldReason = 'below_judging_threshold';
