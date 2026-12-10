@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-@section('title', 'All Winners — GRC & Financial Crime Prevention Awards')
+@section('title', 'Hall of Fame')
 
 <head>
   @include('partials.voter.head')
@@ -18,10 +18,12 @@
 
   <header class="page-hero">
     <div class="wrap">
-      <div class="crumb"><a href="{{ route('landing.index') }}">Home</a> · All Winners</div>
-      <h1>Celebrating every <span class="ac">award winner.</span></h1>
-      <p>A full, year-by-year record of who has won what — across every category, sector and award since the
-        GRC &amp; Financial Crime Prevention Awards began.</p>
+      <div class="crumb"><a href="{{ route('landing.index') }}">Home</a> · Hall of Fame</div>
+      <h1>Hall of Fame <span class="ac">&amp; historical archive.</span></h1>
+      <p>Celebrating the individuals, organisations, teams and institutions recognised throughout the history of the
+        awards. Award titles are shown as originally presented.</p>
+      <div class="cta-row" style="margin-top:20px"><a class="btn btn-gold" href="{{ route('show_past_winners') }}">Past Recipients</a><a
+          class="btn btn-ghost" href="{{ route('show_press') }}">Media &amp; Galleries</a></div>
     </div>
   </header>
 
@@ -96,10 +98,9 @@
         style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
         <div>
           <h3 style="color:#fff">Want to be on this list next?</h3>
-          <p style="color:#c2cae0;font-size:14px">Nominations open each year — book your seat at the 2026 Gala to
-            find out who takes it.</p>
+          <p style="color:#c2cae0;font-size:14px">See the award categories and how to enter.</p>
         </div>
-        <a class="btn btn-gold" href="{{ route('show_tickets') }}">Get Your Ticket →</a>
+        <a class="btn btn-gold" href="{{ route('award.categories') }}">Explore the Awards →</a>
       </div>
     </div>
   </section>

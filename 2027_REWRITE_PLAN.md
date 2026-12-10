@@ -228,6 +228,12 @@ Region architecture itself is now decided (Option A) — no longer a blocker.
 
 **Verification:** render each rewritten page via `app()->handle($request)` tinker simulation, confirm 200 + no blade errors; manually diff nav hrefs against the target IA.
 
+> **Progress (2026-12-10):** Done. The 11-item menu, About, History, regional editions (landing + 4 pages), 2027 award categories, nomination guidelines, judging process, exhibition, FAQs, Hall of Fame, Media Centre and homepage now follow the content master. SEO titles/descriptions live in `config/seo.php` (read by `partials/voter/head`), keyed by route name; region pages set theirs in `SiteContentController`. `/hall-of-fame` and the old vision page redirect.
+>
+> **Held back:** the founder biography and message are built but hidden (404, no menu link) until `FOUNDER_PAGE_PUBLISHED=true`, because the source doc requires the founder's approval. The public copy makes no founding-year or edition-number claim on the pages rewritten here. The 70% threshold and assessment dates are not published (still marked proposed). No Global Organising Committee page: the doc has no content for it.
+>
+> **Not rewritten:** Nairobi 2026, tickets, summit, sponsors and contact pages still carry 2026 copy; tickets is no longer in the menu. `the-award/sectors-and-categories` still shows the active (2026) program and is out of the menu.
+
 ---
 
 ## Phase 8 — Cycle Reopening & Cutover

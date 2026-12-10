@@ -17,7 +17,7 @@ use Vinkla\Hashids\Facades\Hashids;
 class NominationController extends Controller
 {
     // Looked up by name, not status: the 2027 program stays inactive until cutover.
-    private const PROGRAM_NAME = 'GRCFinCrimeAwards2027';
+    public const PROGRAM_NAME = 'GRCFinCrimeAwards2027';
 
     public function chooseRegion()
     {

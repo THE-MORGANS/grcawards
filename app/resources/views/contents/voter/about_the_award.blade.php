@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-@section('title', 'About the Award')
+@section('title', 'About the Awards')
 
 <head>
   @include('partials.voter.head')
@@ -15,11 +15,10 @@
 
   <header class="page-hero">
     <div class="wrap">
-      <div class="crumb"><a href="{{ route('landing.index') }}">Home</a> · About the Award</div>
-      <h1>About <span class="ac">the Award</span></h1>
-      <p>Celebrating global excellence in governance, risk, compliance, fraud &amp; cybercrime prevention — from six
-        founding editions in Lagos to a single annual global flagship, hosted for the first time outside Nigeria in
-        Nairobi, Kenya.</p>
+      <div class="crumb"><a href="{{ route('landing.index') }}">Home</a> · About the Awards</div>
+      <h1>About <span class="ac">the Awards</span></h1>
+      <p>Recognising those who go beyond minimum regulatory requirements to set meaningful standards of excellence and
+        deliver measurable results for their organisations, industries and society.</p>
     </div>
   </header>
 
@@ -34,35 +33,18 @@
             honouring individuals, institutions and corporate entities demonstrating exceptional leadership,
             innovation and commitment across governance, risk, compliance, fraud prevention, cybersecurity and
             financial-crime prevention.</p>
-          <p class="sec-intro">Founded by Dr. Foluso Amusa, PhD, the initiative held its first edition in Lagos in
-            2020, running six consecutive editions there and building the community, the award pillars and the
-            standards that define it. In 2025 a formal Advisory Council was appointed, alongside an independent,
-            international panel of judges.</p>
-          <p class="sec-intro">In 2026, the platform enters a new chapter. The 7th Annual GRC &amp; Financial Crime
-            Prevention Global Awards &amp; Summit is hosted in Nairobi, Kenya — the first host city outside Nigeria,
-            and the point at which the platform becomes a single annual global flagship. Africa is its permanent
-            home; the host city rotates each year.</p>
+          <p class="sec-intro">Powered by THE MORGANS Consortium, the platform brings together business leaders,
+            regulators, government institutions, financial institutions, technology innovators, law enforcement
+            agencies and academics from across the world, through four regional editions.</p>
+          <a class="btn btn-navy" style="margin-top:18px" href="{{ route('about.history') }}">Our History &amp; Journey</a>
         </div>
-        <div class="callout">
-          <h3>Milestones</h3>
-          <div class="sched" style="margin-top:6px">
-            <div class="sr">
-              <div class="t">2020</div>
-              <div class="d">Founded in Lagos, Nigeria</div>
-            </div>
-            <div class="sr">
-              <div class="t">2020–25</div>
-              <div class="d">Six editions established in Lagos</div>
-            </div>
-            <div class="sr">
-              <div class="t">2025</div>
-              <div class="d">Advisory Council appointed</div>
-            </div>
-            <div class="sr">
-              <div class="t">2026</div>
-              <div class="d">7th Edition — first hosted outside Nigeria, in Nairobi</div>
-            </div>
-          </div>
+        <div class="callout" id="impact">
+          <h3>Our global impact</h3>
+          <p>Beyond recognition, our purpose is to strengthen institutional governance, advance financial crime
+            prevention, connect global professional communities, encourage responsible innovation and support
+            diversity and professional development.</p>
+          <p style="margin-top:12px">Our long-term ambition is a culture in which integrity and accountability underpin sustainable
+            economic development.</p>
         </div>
       </div>
     </div>
@@ -70,95 +52,39 @@
 
   <section class="band cream" id="mission">
     <div class="wrap">
-      <div class="sec-eyebrow">Vision &amp; Mission</div>
-      <h2 class="sec-title">Building resilient institutions <span class="ac">and ethical leadership.</span></h2>
-      <div class="grid g2" style="margin-top:26px">
+      <div class="sec-eyebrow">Vision, Mission &amp; Values</div>
+      <h2 class="sec-title">What we <span class="ac">stand for.</span></h2>
+      <div class="grid g3" style="margin-top:26px">
         <div class="card">
           <h3>Vision</h3>
-          <p style="font-size:15px">To be the premier global platform celebrating excellence and fostering
-            innovation in governance, risk, compliance and financial crime prevention — building resilient
-            institutions and ethical leadership for a safer, transparent and future-ready world.</p>
+          <p>To become a globally recognised platform for celebrating excellence in governance, risk management,
+            compliance and financial crime prevention, inspiring a world where integrity, accountability and
+            responsible leadership underpin institutional and economic development.</p>
         </div>
         <div class="card">
           <h3>Mission</h3>
-          <p style="font-size:15px">To convene cross-sector leaders, innovators, regulators and changemakers to
-            recognise outstanding contributions, ignite critical dialogue and champion actionable solutions —
-            aligned with THE MORGANS' commitment to empower sustainable institutions, safeguard global systems and
-            influence transformational policy and practice.</p>
+          <p>To recognise exceptional achievements, promote international collaboration, advance professional
+            standards and encourage innovative approaches to existing and emerging governance, regulatory and
+            financial crime challenges.</p>
+        </div>
+        <div class="card">
+          <h3>Core values</h3>
+          <ul class="page-list">
+            <li>Integrity and ethical leadership</li>
+            <li>Independence and impartiality</li>
+            <li>Transparency and accountability</li>
+            <li>Professional excellence</li>
+            <li>Innovation and continuous improvement</li>
+            <li>Diversity, equity and inclusion</li>
+            <li>Global collaboration</li>
+            <li>Sustainable institutional development</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section style="display: none;" class="band white">
-    <div class="wrap">
-      <div class="sec-eyebrow">Panel of Judges</div>
-      <h2 class="sec-title">An independent, international <span class="ac">panel of judges.</span></h2>
-      <p class="sec-intro">Scoring every shortlisted nominee against published, sector-specific criteria — without
-        conflict, bias or visibility of other judges' scores.</p>
-      @php
-      $judges = [
-      ['name' => 'Esosa Balogun', 'image' => 'esosa-balogun.jpg', 'role' => 'Chair, Panel of Judges'],
-      ['name' => 'Jayden Yoon', 'image' => 'jayden-yoon.jpg'],
-      ['name' => 'Kenneth Ashiabuchi', 'image' => 'kenneth-ashiabuchi.jpg'],
-      ['name' => 'Ndidi Ahiauzu', 'image' => 'ndidi-ahiauzu.jpg'],
-      ['name' => 'Banke Ogunbodede', 'image' => 'banke-ogunbodede.jpg'],
-      ['name' => 'Said Katarzyna', 'image' => 'said-katarzyna.jpg'],
-      ['name' => 'Daniel Wynne', 'image' => 'daniel-wynne.jpg'],
-      ['name' => 'Priju Sham', 'image' => null],
-      ['name' => 'Tarun Sukhija', 'image' => 'tarun-sukhija.jpg'],
-      ['name' => 'Handan Tokdogan', 'image' => 'handan-tokdogan.jpg'],
-      ['name' => 'Helentung Chambers', 'image' => 'helentung-chambers.jpg'],
-      ['name' => 'Emer McPartland', 'image' => 'emer-mcpartland.jpg'],
-      ['name' => 'Sinead Halhed-Moran Walsh', 'image' => 'sinead-halhed-moran-walsh.jpg'],
-      ['name' => 'Claire Convallaria', 'image' => 'claire-convallaria.jpg'],
-      ['name' => 'Gbugbemi Atimomo', 'image' => 'gbugbemi-atimomo.jpg'],
-      ['name' => 'Dayo Adeyemi', 'image' => null],
-      ['name' => 'Ope Osiyemi', 'image' => 'ope-osiyemi.jpg'],
-      ['name' => 'Emmanuel Michael', 'image' => 'emmanuel-michael.jpg'],
-      ['name' => 'Temitope Yusuff', 'image' => 'temitope-yusuff.jpg'],
-      ['name' => 'Ebuwa Babajide', 'image' => 'ebuwa-babajide.jpg'],
-      ['name' => 'Sunny Ukeachu', 'image' => 'sunny-ukeachu.jpg'],
-      ['name' => 'Yahya Oubrahim', 'image' => 'yahya-oubrahim.jpg'],
-      ['name' => 'Abraham Awe', 'image' => 'abraham-awe.jpg'],
-      ['name' => 'Femi Mosaku-Johnson', 'image' => 'femi-mosaku-johnson.jpg'],
-      ['name' => 'Joash Ombati', 'image' => 'joash-ombati.jpg'],
-      ['name' => 'Richard Mayungbe', 'image' => 'richard-mayungbe.jpg'],
-      ['name' => 'Meryem Bouzoubaa', 'image' => 'meryem-bouzoubaa.jpg'],
-      ['name' => 'Emeka Offor', 'image' => 'emeka-offor.jpg'],
-      ['name' => 'Raksha Beecum-Khadaroo', 'image' => 'raksha-beecum-khadaroo.jpg'],
-      ['name' => 'Babongile Mthwthwa', 'image' => 'babongile-mthwthwa.jpg'],
-      ['name' => 'Catherine Jeruto', 'image' => 'catherine-jeruto.jpg'],
-      ['name' => 'Tayo Felix Ogunneye', 'image' => 'tayo-felix-ogunneye.jpg'],
-      ['name' => 'Craig Skinner', 'image' => 'craig-skinner.jpg'],
-      ['name' => 'Paolo Rovatti', 'image' => null],
-      ['name' => 'Izabella Ferreira Pinto de Calvaho', 'image' => 'izabella-ferreira-pinto-de-calvaho.jpg'],
-      ['name' => 'Brendan Greiner', 'image' => 'brendan-greiner.jpg'],
-      ['name' => 'Kenneth Oguzie', 'image' => 'kenneth-oguzie.jpg'],
-      ['name' => 'Olu Ajayi', 'image' => 'olu-ajayi.jpg'],
-      ];
-      @endphp
-      <div class="grid g4" style="margin-top:26px">
-        @foreach ($judges as $judge)
-        <div class="spk">
-          <div class="av">
-            @if ($judge['image'])
-            <img src="{{ asset('assets/images/judges/'.$judge['image']) }}" alt="{{ $judge['name'] }}" loading="lazy">
-            @else
-            {{ collect(explode(' ', $judge['name']))->map(fn($w) => mb_substr($w, 0, 1))->join('') }}
-            @endif
-          </div>
-          <div class="nm">{{ $judge['name'] }}</div>
-          @if (!empty($judge['role']))
-          <div class="rl">{{ $judge['role'] }}</div>
-          @endif
-        </div>
-        @endforeach
-      </div>
-    </div>
-  </section>
-
-  <section class="band cream">
+  <section class="band white">
     <div class="wrap">
       <div class="sec-eyebrow">Objectives</div>
       <h2 class="sec-title">Why these awards <span class="ac">matter.</span></h2>
@@ -191,9 +117,8 @@
         </div>
         <div class="card">
           <div class="k">06</div>
-          <h3>One Global Gathering</h3>
-          <p>A virtual Mid-Year Summit and one flagship in-person Awards &amp; Summit — accessible, global,
-            multi-sector.</p>
+          <h3>Connect the Profession</h3>
+          <p>Regional awards and summits that bring leaders, regulators and innovators together across borders.</p>
         </div>
       </div>
     </div>

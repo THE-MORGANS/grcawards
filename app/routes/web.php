@@ -28,6 +28,7 @@ use App\Http\Controllers\AwardWinnerController;
 use App\Http\Controllers\VoteSummaryController;
 use App\Http\Controllers\GuestRegistrationController;
 use App\Http\Controllers\NominationController;
+use App\Http\Controllers\SiteContentController;
 use App\Http\Controllers\NominationConsentController;
 use App\Http\Controllers\NominationModerationController;
 
@@ -196,6 +197,14 @@ Route::get('/', [LandingPageController::class, 'showLandingIndex'])->name('landi
 Route::get('event', [LandingPageController::class, 'showEditionAfrica'])->name('edition.africa');
 Route::get('event/speakers-nairobi-2026', [LandingPageController::class, 'showEventSpeakers'])->name('edition.africa.speakers');
 Route::get('tickets', [LandingPageController::class, 'showTickets'])->name('show_tickets');
+Route::get('about/history', [SiteContentController::class, 'history'])->name('about.history');
+Route::get('about/founder', [SiteContentController::class, 'founder'])->name('about.founder');
+Route::get('regional-editions', [SiteContentController::class, 'regions'])->name('regions.index');
+Route::get('regional-editions/{region}', [SiteContentController::class, 'region'])->name('regions.show');
+Route::get('the-award/categories', [SiteContentController::class, 'categories'])->name('award.categories');
+Route::get('the-award/nomination-guidelines', [SiteContentController::class, 'guidelines'])->name('award.guidelines');
+Route::get('summit/exhibition', [SiteContentController::class, 'exhibition'])->name('summit.exhibition');
+Route::redirect('hall-of-fame', '/the-award/all-winners', 301);
 Route::get('past-winners', [LandingPageController::class, 'showPastWinners'])->name('show_past_winners');
 Route::get('the-award/about-the-award', [LandingPageController::class, 'showAboutTheAward'])->name('about_the_award');
 Route::get('the-award/uk-awards', [LandingPageController::class, 'showAboutUKAwards'])->name('about_uk_awards');

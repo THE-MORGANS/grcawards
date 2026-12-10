@@ -179,7 +179,7 @@
     <div class="wrap">
       <div class="sec-eyebrow">Past Summits</div>
       <h2 class="sec-title">Seven years of <span class="ac">raising the standard.</span></h2>
-      <p class="sec-intro">Since 2020, the Summit has grown from a single Lagos edition into a global platform.
+      <p class="sec-intro">The Summit has grown from a single Lagos edition into a global platform.
         Explore recaps from previous years.</p>
       <div class="grid g4" style="margin-top:26px">
         <a class="card" href="{{ route('show_summit') }}">

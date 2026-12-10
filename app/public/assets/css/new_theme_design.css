@@ -1557,12 +1557,12 @@ footer.site .base {
     }
 }
 /* With 10 top-level items (3 of them dropdowns), the horizontal nav starts
-   wrapping mid-item anywhere from ~761px up to ~1199px — a very common
+   wrapping mid-item anywhere from ~761px up to ~1279px — a very common
    laptop/tablet window width — well before the mobile hamburger breakpoint
    below kicks in, so it just looked broken instead of collapsing. This
    switches to the same hamburger/drawer nav for that whole range too,
    without touching any of the other (non-nav) mobile-only rules below. */
-@media (max-width: 1199px) and (min-width: 761px) {
+@media (max-width: 1279px) and (min-width: 761px) {
     .nav-toggle {
         display: block;
     }
@@ -1641,4 +1641,59 @@ footer.site .base {
     .glance {
         grid-template-columns: repeat(2, 1fr);
     }
+}
+
+/* 11 top-level nav items: the links get their own row under the logo. */
+@media (min-width: 1280px) {
+    .nav-in {
+        max-width: 1400px;
+        height: auto;
+        flex-wrap: wrap;
+        padding: 8px 24px 2px;
+    }
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 0;
+    }
+    .nav-links > li > a {
+        padding: 8px 6px;
+        font-size: 12.5px;
+        white-space: nowrap;
+    }
+    .nav-links > li > a.active::after {
+        position: absolute;
+        left: 6px;
+        right: 6px;
+        bottom: 2px;
+        margin: 0;
+        font-size: 0;
+    }
+    .nav-links > li:nth-last-child(-n + 4) .drop {
+        left: auto;
+        right: 0;
+    }
+}
+@media (max-width: 1279px) {
+    #nav-check:checked ~ .nav-links {
+        max-height: calc(100vh - 68px);
+        overflow-y: auto;
+    }
+}
+.has-drop:focus-within .drop {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+section[id], .callout[id] {
+    scroll-margin-top: 120px;
+}
+.page-list {
+    list-style: disc;
+    padding-left: 20px;
+}
+.page-list li {
+    margin-bottom: 7px;
+    font-size: 14.5px;
 }

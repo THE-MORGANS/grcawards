@@ -17,42 +17,41 @@
     <div class="wrap">
       <div class="crumb"><a href="{{ route('landing.index') }}">Home</a> · Judges &amp; Process</div>
       <h1>Independent judging. <span class="ac">Uncompromising integrity.</span></h1>
-      <p>An Advisory Council and an independent, international panel of judges uphold transparency and rigour —
-        assessing shortlisted nominees against published, sector-specific criteria.</p>
+      <p>An independent, international panel of judges assesses shortlisted nominees against published criteria.</p>
     </div>
   </header>
 
-  <section class="band white">
+  <section class="band white" id="process">
     <div class="wrap">
-      <div class="sec-eyebrow">The Judging Process</div>
-      <h2 class="sec-title">From public vote <span class="ac">to finalist.</span></h2>
+      <div class="sec-eyebrow">Our awards process</div>
+      <h2 class="sec-title">From nomination <span class="ac">to recognition.</span></h2>
       <div class="timeline" style="margin-top:30px">
-        <div class="tl"><span class="num">01</span>
-          <div class="status">Public</div>
-          <h3>Voting</h3>
-          <div class="when">Voting window</div>
-          <p>The public votes via the secure online platform. Nominees with the highest votes are contacted about
-            their category and criteria.</p>
+        @foreach([
+          ['Nomination', 'Nominations are submitted, then screened for eligibility.'],
+          ['Shortlist', 'Up to five nominees per award are shortlisted, followed by integrity checks and due diligence.'],
+          ['Voting and judging', 'The public votes where the award allows it, and independent judges score each nominee.'],
+          ['Finalists and winners', 'Up to three finalists are named. Results are verified and ratified before they are presented.'],
+        ] as [$stage, $text])
+        <div class="tl"><span class="num">{{ sprintf('%02d', $loop->iteration) }}</span>
+          <h3>{{ $stage }}</h3>
+          <p>{{ $text }}</p>
         </div>
-        <div class="tl"><span class="num">02</span>
-          <div class="status">Shortlist</div>
-          <h3>Top 5 to Judges</h3>
-          <div class="when">After voting</div>
-          <p>The top 5 per category submit documentary evidence demonstrating they meet the criteria for their
-            category.</p>
+        @endforeach
+      </div>
+      <div class="grid g2" style="margin-top:34px;align-items:start">
+        <div class="card">
+          <h3>How nominees are scored</h3>
+          <p>Judges rate each nominee from 0 (no evidence) to 5 (exceptional achievement) on five published criteria.
+            Each criterion has its own weight, and together they give a score out of 100.</p>
+          <p style="margin-top:10px">For most awards, the final score is 75% independent judging and 25% verified public voting. The
+            awards PS02, PS03 and IN03 are decided by judges only.</p>
         </div>
-        <div class="tl"><span class="num">03</span>
-          <div class="status">Independent</div>
-          <h3>Assessment</h3>
-          <div class="when">Judging window</div>
-          <p>Judges score each nominee separately — without conflict, bias or knowledge of other judges' scores —
-            against published criteria.</p>
-        </div>
-        <div class="tl"><span class="num">04</span>
-          <div class="status">Finalists</div>
-          <h3>Top 3 Recommended</h3>
-          <div class="when">Before the Gala</div>
-          <p>Consolidated scores determine the top 3 finalists per category, subject to Awards Committee review.</p>
+        <div class="card">
+          <h3>Minimum standards</h3>
+          <p>Public popularity cannot override professional standards. Meeting the standard does not guarantee
+            recognition, and an award may be withheld.</p>
+          <p style="margin-top:10px">If final scores are equal, the nominee with the higher judging score ranks first, followed by
+            documented independent moderation.</p>
         </div>
       </div>
     </div>
@@ -71,9 +70,9 @@
     </div>
   </section>
 
-  <section class="band white">
+  <section class="band white" id="panel">
     <div class="wrap">
-      <div class="sec-eyebrow">Advisory Council &amp; Judges</div>
+      <div class="sec-eyebrow">Our Judges</div>
       <h2 class="sec-title">A global panel of <span class="ac">distinguished experts.</span></h2>
       <p class="sec-intro">An independent panel of judges from multiple countries brings regional perspective and
         sector-specific expertise to the 2026 judging process.</p>

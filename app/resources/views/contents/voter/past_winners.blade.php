@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-@section('title', 'Past Winners — GRC & Financial Crime Prevention Awards & Summit')
+@section('title', 'Past Recipients')
 
 <head>
   @include('partials.voter.head')
@@ -44,10 +44,8 @@
       </div>
 
       <div class="callout center" style="max-width:820px;margin:36px auto 0">
-        <h3>The 2026 edition has moved to judging.</h3>
-        <p style="color:var(--muted);font-size:14px;margin-bottom:14px">Nominations and public voting have closed —
-          winners will be announced live at the Gala.</p>
-        <a class="btn btn-crimson" href="{{ route('show_tickets') }}">Book Your Gala Ticket →</a>
+        <h3>Looking for a full list of winners?</h3>
+        <a class="btn btn-crimson" style="margin-top:12px" href="{{ route('show_all_winners') }}">Visit the Hall of Fame →</a>
       </div>
     </div>
   </section>

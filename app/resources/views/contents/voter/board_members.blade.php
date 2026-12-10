@@ -18,9 +18,9 @@
     <div class="wrap">
       <div class="crumb"><a href="{{ route('landing.index') }}">Home</a> · Advisory Council</div>
       <h1>Our Advisory <span class="ac">Governing Council.</span></h1>
-      <p>Appointed in 2025, the Advisory Governing Council provides strategic guidance and upholds transparency and
-        integrity across the judging process — bringing distinguished leaders from across the GRC and financial
-        crime prevention profession.</p>
+      <p>Established in 2025, the Council brings together distinguished professionals to support strategic direction,
+        regional expansion and long-term sustainability. It respects the independence of the judging panels, and
+        membership does not confer preferential treatment.</p>
     </div>
   </header>
 

@@ -1,45 +1,79 @@
+@php
+    $nav = [
+        ['Home', route('landing.index'), ['/'], []],
+        ['About Us', route('about_the_award'), ['the-award/about-the-award', 'about/*', 'advisory/*'], array_filter([
+            ['About the Awards', route('about_the_award')],
+            ['Vision, Mission & Values', route('about_the_award') . '#mission'],
+            ['History & Journey', route('about.history')],
+            config('site.founder_page_published') ? ['Our Founder', route('about.founder')] : null,
+            ['Advisory Governing Council', route('board_members')],
+            ['Our Global Impact', route('about_the_award') . '#impact'],
+            ['THE MORGANS Consortium', 'https://morgansconsortium.com'],
+        ])],
+        ['Regional Editions', route('regions.index'), ['regional-editions*'], array_map(
+            fn ($r) => [$r['label'], route('regions.show', $r['key'])],
+            config('regions', [])
+        )],
+        ['The Awards', route('award.categories'), ['the-award/categories', 'the-award/nomination-guidelines', 'code-of-conduct'], [
+            ['Award Categories', route('award.categories')],
+            ['Nomination Guidelines', route('award.guidelines')],
+            ['Code of Conduct', route('CodeOfConduct')],
+        ]],
+        ['Judges & Assessment', route('judging_process'), ['judges/*'], [
+            ['Awards Process & Scoring', route('judging_process')],
+            ['Judging Panel', route('judging_process') . '#panel'],
+        ]],
+        ['Nominees & Voting', route('show_top_nominees'), ['the-award/top-nominees', 'nominate*', 'vote*', 'login'], array_filter([
+            config('nominations.open') ? ['Nominate', route('nominate.region')] : null,
+            ['Top 3 Finalists', route('show_top_nominees')],
+            ['Vote', route('show_login_form')],
+        ])],
+        ['Summits & Exhibitions', route('show_summit'), ['summit*', 'event*', 'tickets'], [
+            ['The Summit', route('show_summit')],
+            ['Exhibition', route('summit.exhibition')],
+            ['Nairobi 2026', route('edition.africa')],
+        ]],
+        ['Sponsors & Partners', route('show_sponsors'), ['sponsors'], []],
+        ['Hall of Fame', route('show_all_winners'), ['the-award/all-winners', 'past-winners'], [
+            ['All Winners', route('show_all_winners')],
+            ['Past Recipients', route('show_past_winners')],
+        ]],
+        ['Media Centre', route('show_press'), ['media/*'], [
+            ['Press Coverage', route('show_press')],
+            ['Photo Galleries', route('show_press') . '#galleries'],
+        ]],
+        ['Contact Us', route('show_contact'), ['the-award/contact-us', 'others/*'], [
+            ['Contact Us', route('show_contact')],
+            ['FAQs', route('show_faqs')],
+        ]],
+    ];
+@endphp
 <div class="nav">
     <div class="nav-in">
-        <a class="nav-logo" href="{{route('landing.index')}}"><img src="{{asset('/assets/images/grclogo.png')}}" loading="lazy"
-                alt="GR"></a>
-        <input type="checkbox" id="nav-check"><label class="nav-toggle"
-            for="nav-check"><span></span><span></span><span></span></label>
+        <a class="nav-logo" href="{{ route('landing.index') }}"><img src="{{ asset('/assets/images/grclogo.png') }}"
+                alt="GRC &amp; Financial Crime Prevention Global Awards &amp; Summit"></a>
+        <input type="checkbox" id="nav-check"><label class="nav-toggle" for="nav-check"
+            aria-label="Menu"><span></span><span></span><span></span></label>
         <ul class="nav-links">
-            <li><a class="{{request()->is('/') ? 'active' : '' }}" href="{{route('landing.index')}}">Home</a></li>
-            <li><a class="{{request()->is('event') ? 'active' : '' }}" href="{{route('edition.africa')}}">Nairobi 2026</a></li>
-            <li class="has-drop"><a class="{{request()->is('the-award/*') || request()->is('judges/*') ? 'active' : '' }}" href="{{route('about_the_award')}}">The Award</a>
+            @foreach($nav as [$label, $url, $patterns, $children])
+            <li class="{{ $children ? 'has-drop' : '' }}">
+                <a class="{{ request()->is(...$patterns) ? 'active' : '' }}" href="{{ $url }}">{{ $label }}</a>
+                @if($children)
                 <ul class="drop">
-                    <li><a class="{{request()->is('the-award/about-the-award') ? 'active' : '' }}" href="{{route('about_the_award')}}">About the Award</a></li>
-                    <li><a href="{{route('about_the_award')}}#mission">Vision &amp; Mission</a></li>
-                    <li><a class="{{request()->is('the-award/sectors-and-categories') ? 'active' : '' }}" href="{{route('show_sect_cat')}}">Sectors &amp; Categories</a></li>
-                    <li><a class="{{request()->is('judges/judging-process') ? 'active' : '' }}" href="{{route('judging_process')}}">Judges &amp; Process</a></li>
-                    <li><a class="{{request()->is('the-award/contact-us') ? 'active' : '' }}" href="{{route('show_contact')}}">Contact us</a></li>
+                    @foreach($children as [$childLabel, $childUrl])
+                    <li><a class="{{ url()->current() === $childUrl ? 'active' : '' }}" href="{{ $childUrl }}">{{ $childLabel }}</a></li>
+                    @endforeach
                 </ul>
+                @endif
             </li>
-            <li><a class="{{request()->is('summit*') ? 'active' : '' }}" href="{{route('show_summit')}}">Summit</a></li>
-            <li class="has-drop"><a class="{{request()->is('sponsors') || request()->is('advisory/*') ? 'active' : '' }}" href="{{route('show_sponsors')}}">Sponsors</a>
-                <ul class="drop">
-                    <li><a class="{{request()->is('sponsors') ? 'active' : '' }}" href="{{route('show_sponsors')}}">Sponsors</a></li>
-                    <li><a class="{{request()->is('advisory/governing-council') ? 'active' : '' }}" href="{{route('board_members')}}">Advisory Council</a></li>
-                </ul>
-            </li>
-            <li><a class="{{request()->is('vote*') ? 'active' : '' }}" href="{{route('show_login_form')}}">Vote</a></li>
-            <li class="has-drop"><a class="{{request()->is('the-award/top-nominees') || request()->is('the-award/all-winners') ? 'active' : '' }}" href="{{route('show_top_nominees')}}">Top 3 Finalists</a>
-                <ul class="drop">
-                    <li><a class="{{request()->is('the-award/top-nominees') ? 'active' : '' }}" href="{{route('show_top_nominees')}}">Top 3 Finalists</a></li>
-                    <li><a class="{{request()->is('the-award/all-winners') ? 'active' : '' }}" href="{{route('show_all_winners')}}">All Winners</a></li>
-                </ul>
-            </li>
-            <li><a class="{{request()->is('tickets') ? 'active' : '' }}" href="{{route('show_tickets')}}">Tickets</a></li>
-            <li class="has-drop"><a class="{{request()->is('code-of-conduct') || request()->is('others/*') ? 'active' : '' }}" href="{{route('show_faqs')}}">Others</a>
-                <ul class="drop">
-                    <li><a class="{{request()->is('code-of-conduct') ? 'active' : '' }}" href="{{route('CodeOfConduct')}}">Code of Conduct</a></li>
-                    <li><a class="{{request()->is('others/terms-and-conditions') ? 'active' : '' }}" href="{{route('show_tc')}}">Terms &amp; Conditions</a></li>
-                    <li><a class="{{request()->is('others/privacy-policy') ? 'active' : '' }}" href="{{route('show_policy')}}">Privacy Policy</a></li>
-                    <li><a class="{{request()->is('others/faqs') ? 'active' : '' }}" href="{{route('show_faqs')}}">FAQs</a></li>
-                </ul>
-            </li>
+            @endforeach
         </ul>
-        <div class="nav-cta"><a class="btn btn-crimson btn-sm" href="{{route('show_login_form')}}">Voting Closed</a></div>
+        <div class="nav-cta">
+            @if(config('nominations.open'))
+            <a class="btn btn-crimson btn-sm" href="{{ route('nominate.region') }}">Nominate Now</a>
+            @else
+            <a class="btn btn-crimson btn-sm" href="{{ route('show_login_form') }}">Voting Closed</a>
+            @endif
+        </div>
     </div>
 </div>

@@ -223,7 +223,7 @@ class LandingPageController extends Controller
             if($award_program->id == 5) continue;
             $gallery = Gallery::where(['award_program_id'=> $award_program->id,'type'=> 'image' ])->inRandomOrder()->limit(1)->first();
             $award_program->hashid = Hashids::connection('awardProgram')->encode($award_program->id);
-            if ($gallery->count() > 0){
+            if ($gallery){
                 $award_program->random_gallery = $gallery;
                 $awardProgram = $award_program;
                 
@@ -484,7 +484,7 @@ class LandingPageController extends Controller
 
     public function VisionMission()
     {
-        return view('contents.voter.vision');
+        return redirect(route('about_the_award') . '#mission', 301);
     }
 
     /**

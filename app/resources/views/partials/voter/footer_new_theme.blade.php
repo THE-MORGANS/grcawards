@@ -3,26 +3,27 @@
     <div class="wrap">
         <div class="top">
             <div class="brand"><img src="{{ asset('assets/images/grclogo.png') }}" alt="GRC & FinCrime Prevention Awards & Summit">
-                <p>Celebrating global excellence in governance, risk, compliance and financial crime prevention —
-                    through one flagship annual gathering.</p>
-                <div class="eds"><span class="e"><span class="pin af"></span>Nairobi, Kenya · 20 Nov 2026</span></div>
+                <p>Celebrating global excellence in governance, risk, compliance and financial crime prevention, through four
+                    regional editions.</p>
             </div>
             <div>
-                <h5>The Event</h5>
+                <h5>The Awards</h5>
                 <ul>
-                    <li><a href="{{ route('edition.africa') }}">Nairobi 2026</a></li>
-                    <!-- <li><a href="{{ route('summit_programme') }}">Summit Programme</a></li> -->
-                    <li><a href="{{ route('show_tickets') }}">Tickets &amp; Booking</a></li>
+                    <li><a href="{{ route('regions.index') }}">Regional Editions</a></li>
+                    <li><a href="{{ route('award.categories') }}">Award Categories</a></li>
+                    <li><a href="{{ route('award.guidelines') }}">Nomination Guidelines</a></li>
+                    <li><a href="{{ route('judging_process') }}">Judges &amp; Assessment</a></li>
+                    <li><a href="{{ route('show_all_winners') }}">Hall of Fame</a></li>
                 </ul>
             </div>
             <div>
-                <h5>The Award</h5>
+                <h5>About</h5>
                 <ul>
-                    <li><a href="{{ route('about_the_award') }}">About the Award</a></li>
-                    <li><a href="{{ route('about_the_award') }}#mission">Vision &amp; Mission</a></li>
-                    <li><a href="{{ route('show_sect_cat') }}">Sectors &amp; Categories</a></li>
-                    <li><a href="{{ route('show_top_nominees') }}">Top 3 Finalists</a></li>
-                    <li><a href="{{ route('judging_process') }}">Judges &amp; Process</a></li>
+                    <li><a href="{{ route('about_the_award') }}">About the Awards</a></li>
+                    <li><a href="{{ route('about.history') }}">History &amp; Journey</a></li>
+                    <li><a href="{{ route('CodeOfConduct') }}">Code of Conduct</a></li>
+                    <li><a href="{{ route('show_tc') }}">Terms &amp; Conditions</a></li>
+                    <li><a href="{{ route('show_policy') }}">Privacy Policy</a></li>
                 </ul>
             </div>
             <div>
@@ -30,6 +31,7 @@
                 <ul>
                     <li><a href="{{ route('show_sponsors') }}">Sponsorship</a></li>
                     <li><a href="{{ route('show_sponsors') }}#packages">Packages</a></li>
+                    <li><a href="{{ route('summit.exhibition') }}">Exhibition</a></li>
                     <li><a href="{{ route('show_contact') }}">Speak at the Summit</a></li>
                     <li><a href="{{ route('show_faqs') }}">FAQs</a></li>
                 </ul>
