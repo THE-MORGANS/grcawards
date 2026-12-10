@@ -27,6 +27,7 @@ use App\Http\Controllers\JudgeFeedbackSurveyAdminController;
 use App\Http\Controllers\AwardWinnerController;
 use App\Http\Controllers\VoteSummaryController;
 use App\Http\Controllers\GuestRegistrationController;
+use App\Http\Controllers\NominationController;
 
 /*
 |--------------------------------------------------------------------------
@@ -251,3 +252,13 @@ Route::post('/vote/nominees', [VoteController::class, 'addVote'])->name('add.vot
 Route::get('{award}/vote/media/{nominee}', [VoteController::class, 'addMediaVote'])->name('add.media.vote')->middleware('voting_closed');
 Route::get('logout', [VoterLoginController::class, 'logout'])->name('logout');
 Route::post('add/new/nominee', [LandingPageController::class, 'AddNewNominee'])->name('add.nominee_new');
+
+Route::prefix('nominate')->name('nominate.')->group(function () {
+    Route::get('', [NominationController::class, 'chooseRegion'])->name('region');
+
+    Route::middleware('nomination_region')->prefix('{region}')->group(function () {
+        Route::get('', [NominationController::class, 'chooseCategory'])->name('category');
+        Route::get('category/{category}', [NominationController::class, 'chooseAward'])->name('award');
+        Route::get('category/{category}/award/{award}', [NominationController::class, 'startSubmission'])->name('submission');
+    });
+});

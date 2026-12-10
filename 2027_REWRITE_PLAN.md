@@ -174,6 +174,11 @@ Region architecture itself is now decided (Option A) — no longer a blocker.
 
 **Verification:** tinker end-to-end simulation through all 4 steps for one happy-path submission; explicit word-count boundary tests (149/150/151, 499/500/800/801 words).
 
+> **Progress 5a (2026-12-10):** Done — schema + steps 1–3 picker. Four tables (`nomination_submissions`, `nomination_achievements`, `nomination_documents`, `nomination_consents`) applied to all 4 regions, with models. Public wizard at `/nominate` → `/nominate/{region}` → `.../category/{category}` → `.../award/{award}` (`NominationController`, `SetNominationRegionConnection` middleware; region comes from the URL). Reads the inactive `GRCFinCrimeAwards2027` program by name; not linked from navigation yet. Step 4 is a "not open yet" placeholder until 5b. Verified over HTTP: all 4 regions show 8 categories / 30 awards / 150 criteria / 3 judges-only, every page 200, invalid region/category/award 404.
+> - **Decisions:** nominee types are individual / team / organisation (inferred; the source doc doesn't list them). SME = fewer than 250 employees globally including controlled entities (doc's proposed definition).
+> - **Landmine:** `php artisan regions:migrate` fails on Africa, and Europe has the same kind of unrecorded old migrations (e.g. `create_judges_table`, whose table already exists). The 5a migrations were applied with `migrate --database=<connection> --path=<file>` instead.
+> - **Open Phase 4 issues:** (1) the withholding rules also apply to the live 2026 program — 38/38 Europe awards (unjudged) and 5 Africa awards publicly show "Award Withheld This Cycle"; (2) the 3-award cap counts one sector's nominee row, so a nominee entered in several sectors can exceed 3 per region.
+
 ---
 
 ## Phase 6 — Admin CRUD Completion

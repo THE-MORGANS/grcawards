@@ -22,6 +22,10 @@ class Award extends Model
         return $this->belongsTo(Sector::class, 'sector_id');
     }
 
+    public function rubricCriteria(){
+        return $this->hasMany(AwardRubricCriterion::class, 'award_id')->orderBy('sort_order');
+    }
+
     public function hasNominee($award_id)
     {
         $nominee = Nominee::get();
