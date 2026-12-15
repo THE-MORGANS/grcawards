@@ -16,8 +16,9 @@
             fn ($r) => [$r['label'], route('regions.show', $r['key'])],
             array_values(config('regions', []))
         )],
-        ['Summit', route('show_summit'), ['summit*', 'event*', 'tickets', 'sponsors', 'awards-summit*', 'programme'], [
+        ['Summit', route('show_summit'), ['summit*', 'malawi-2027*', 'event*', 'tickets', 'sponsors', 'awards-summit*', 'programme'], [
             ['The Summit', route('show_summit')],
+            ['Malawi 2027', route('malawi.show')],
             ['Nairobi 2026', route('edition.africa')],
             ['Exhibition', route('summit.exhibition')],
             ['Sponsors & partners', route('show_sponsors')],

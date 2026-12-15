@@ -31,6 +31,8 @@ use App\Http\Controllers\NominationController;
 use App\Http\Controllers\SiteContentController;
 use App\Http\Controllers\NominationConsentController;
 use App\Http\Controllers\NominationModerationController;
+use App\Http\Controllers\MalawiConferenceController;
+use App\Http\Controllers\EventEnquiryController;
 
 /*
 |--------------------------------------------------------------------------
@@ -57,6 +59,7 @@ Route::prefix('admin')->group(function () {
     Route::post('login', [AdminLoginController::class, 'login'])->name('admin.loginn');
     Route::middleware(['auth:admin', 'super_admin'])->get('/images/upload', [AdminController::class, 'UploadFile'])->name('admin.UploadFile');
     Route::middleware(['auth:admin', 'super_admin'])->post('/images/uploads', [AdminController::class, 'UploadFiles'])->name('admin.UploadFiles');
+    Route::middleware(['auth:admin', 'super_admin', 'admin_region'])->get('event-enquiries', [EventEnquiryController::class, 'index'])->name('admin.event_enquiries');
     Route::middleware(['auth:admin', 'admin_region'])->get('', [AwardProgramsController::class, 'getAllAwardPrograms'])->name('award.programs');
     Route::middleware('auth:admin')->get('region/{region}', [AdminRegionController::class, 'switch'])->name('admin.region.switch');
     // Super admins only by default: judges share the auth:admin guard, so pages
@@ -197,6 +200,8 @@ Route::get('regional-editions', [SiteContentController::class, 'regions'])->name
 Route::get('regional-editions/{region}', [SiteContentController::class, 'region'])->name('regions.show');
 Route::get('the-award/categories', [SiteContentController::class, 'categories'])->name('award.categories');
 Route::get('the-award/nomination-guidelines', [SiteContentController::class, 'guidelines'])->name('award.guidelines');
+Route::get('malawi-2027/{page?}', [MalawiConferenceController::class, 'show'])->name('malawi.show');
+Route::post('malawi-2027/enquiry/{type}', [MalawiConferenceController::class, 'enquire'])->middleware('throttle:20,10')->name('malawi.enquire');
 Route::get('summit/exhibition', [SiteContentController::class, 'exhibition'])->name('summit.exhibition');
 Route::redirect('hall-of-fame', '/the-award/all-winners', 301);
 Route::get('past-winners', [LandingPageController::class, 'showPastWinners'])->name('show_past_winners');

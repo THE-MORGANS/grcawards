@@ -16,7 +16,7 @@
 }
 .winner-chip img { object-fit: cover; background: var(--cream); }
 .winner-chip .avatar-fallback {
-    background: var(--cream); color: var(--gold-deep);
+    background: var(--cream); color: var(--accent-ink);
     display: flex; align-items: center; justify-content: center;
     font-family: var(--sans); font-size: 13px; font-weight: 700;
 }

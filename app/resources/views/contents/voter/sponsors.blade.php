@@ -5,7 +5,7 @@
 <head>
   @include('partials.voter.head')
 
-  <link rel="stylesheet" href="{{ asset('assets/css/new_theme_design.css') }}">
+  <link rel="stylesheet" href="{{ asset('assets/css/new_theme_design.css') }}?v=2">
 </head>
 
 <body>
@@ -154,7 +154,7 @@
         style="margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
         <div>
           <h3 style="color:#fff">Ready to discuss a partnership?</h3>
-          <p style="color:#d9d2c4;font-size:14px">Request our full Sponsorship Prospectus or a bespoke
+          <p style="color:#d3d9e8;font-size:14px">Request our full Sponsorship Prospectus or a bespoke
             package.</p>
         </div>
         <a class="btn btn-gold" href="mailto:events@grcfincrimeawards.com?subject=Sponsorship%20Enquiry">Request

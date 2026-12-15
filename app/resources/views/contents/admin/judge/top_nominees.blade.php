@@ -7,68 +7,68 @@
 <style>
     .cat-card { margin-bottom: 1.5rem; }
     .cat-card .card-header {
-        background: #faf7f0; border-bottom: 1px solid #e4ddcd; padding: 14px 20px;
+        background: #f7f8fb; border-bottom: 1px solid #dde1ea; padding: 14px 20px;
         display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
-    .cat-card .card-header h5 { margin: 0; font-size: 15px; font-weight: 700; color: #1a1a1a; }
+    .cat-card .card-header h5 { margin: 0; font-size: 15px; font-weight: 700; color: #1b2030; }
     .view-criteria-btn { border-radius: 0; font-size: 12px; flex-shrink: 0; }
     .nominee-links { display: flex; align-items: center; gap: 10px; margin-top: 3px; flex-wrap: wrap; }
     .view-criteria-link {
         display: inline-flex; align-items: center; gap: 3px; border: none; background: none; padding: 0;
-        font-size: 11px; font-weight: 600; color: #8a5c05;
+        font-size: 11px; font-weight: 600; color: #16224c;
     }
     .view-criteria-link:hover { text-decoration: underline; }
     .view-criteria-link i { font-size: 12px; }
     .view-criteria-link.has-evidence { color: #1f7a4d; }
 
     /* Evidence modal */
-    .evidence-item { padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid #e4ddcd; }
+    .evidence-item { padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid #dde1ea; }
     .evidence-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
     .evidence-item-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
-    .evidence-item-head h5 { font-size: 14px; font-weight: 700; color: #1a1a1a; margin: 0; }
+    .evidence-item-head h5 { font-size: 14px; font-weight: 700; color: #1b2030; margin: 0; }
     .evidence-weight {
-        background: rgba(224,181,91,0.18); color: #8a5c05; font-size: 11px; font-weight: 700;
+        background: rgba(22,34,76,0.18); color: #16224c; font-size: 11px; font-weight: 700;
         padding: 2px 9px; border-radius: 0; flex-shrink: 0;
     }
     .evidence-strength {
         display: inline-block; font-size: 10.5px; font-weight: 700;  
-        background: rgba(224,181,91,.1); color: #8a5c05; padding: 2px 8px; border-radius: 0; margin-bottom: 8px;
+        background: rgba(22,34,76,.1); color: #16224c; padding: 2px 8px; border-radius: 0; margin-bottom: 8px;
     }
-    .evidence-assessment { font-size: 12.5px; font-style: italic; color: #5c5443; margin-bottom: 8px; }
-    .evidence-text { font-size: 13px; color: #1a1a1a; line-height: 1.6; margin-bottom: 10px; }
+    .evidence-assessment { font-size: 12.5px; font-style: italic; color: #545b6e; margin-bottom: 8px; }
+    .evidence-text { font-size: 13px; color: #1b2030; line-height: 1.6; margin-bottom: 10px; }
     .evidence-sources { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .evidence-sources a {
-        font-size: 11.5px; font-weight: 600; color: #8a5c05; background: #e4ddcd;
+        font-size: 11.5px; font-weight: 600; color: #16224c; background: #dde1ea;
         padding: 4px 10px; border-radius: 0; text-decoration: none;
     }
-    .evidence-sources a:hover { background: rgba(224,181,91,0.22); }
-    .evidence-note { font-size: 12px; color: #5c5443; margin: 0 0 10px; }
+    .evidence-sources a:hover { background: rgba(22,34,76,0.22); }
+    .evidence-note { font-size: 12px; color: #545b6e; margin: 0 0 10px; }
 
     .evidence-flag {
         font-size: 12px; font-weight: 600; padding: 8px 12px; border-radius: 0; margin-bottom: 10px;
-        background: #faf7f0; color: #8a5c05; border: 1px solid rgba(224,181,91,.25);
+        background: #f7f8fb; color: #16224c; border: 1px solid rgba(22,34,76,.25);
     }
     .evidence-flag strong {  font-size: 10.5px;  display: block; margin-bottom: 2px; }
 
-    .adverse-block { border: 1px solid #e4ddcd; border-radius: 0; padding: 10px 12px; margin-top: 6px; }
+    .adverse-block { border: 1px solid #dde1ea; border-radius: 0; padding: 10px 12px; margin-top: 6px; }
     .adverse-block-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
     .adverse-badge {
         display: inline-block; font-size: 10.5px; font-weight: 700;  
         padding: 2px 9px; border-radius: 0;
     }
     .adverse-badge.none { background: rgba(31,122,77,.1); color: #1f7a4d; }
-    .adverse-badge.low, .adverse-badge.moderate { background: rgba(224,181,91,.1); color: #8a5c05; }
+    .adverse-badge.low, .adverse-badge.moderate { background: rgba(22,34,76,.1); color: #16224c; }
     .adverse-badge.high, .adverse-badge.critical { background: rgba(250,71,71,.1); color: #b3261e; }
-    .adverse-date { font-size: 11px; color: #5c5443; }
-    .adverse-summary { font-size: 12.5px; color: #1a1a1a; line-height: 1.6; margin-bottom: 6px; }
-    .adverse-treatment { font-size: 12px; color: #5c5443; line-height: 1.6; margin: 0; }
-    .adverse-treatment strong { color: #1a1a1a; }
+    .adverse-date { font-size: 11px; color: #545b6e; }
+    .adverse-summary { font-size: 12.5px; color: #1b2030; line-height: 1.6; margin-bottom: 6px; }
+    .adverse-treatment { font-size: 12px; color: #545b6e; line-height: 1.6; margin: 0; }
+    .adverse-treatment strong { color: #1b2030; }
 
     /* Criteria modal */
     .criteria-html-content h1,
     .criteria-html-content h2,
     .criteria-html-content h3 {
-        color: #1a1a1a;
+        color: #1b2030;
         font-weight: 700;
         margin-top: 1.25rem;
         margin-bottom: 0.6rem;
@@ -79,59 +79,59 @@
         margin-bottom: 1.2rem;
     }
     .criteria-html-content strong {
-        color: #8a5c05;
+        color: #16224c;
         font-weight: 700;
     }
     .rank-badge {
         display: inline-flex; align-items: center; justify-content: center;
         width: 26px; height: 26px; border-radius: 0;
-        background: #e4ddcd; color: #5c5443; font-weight: 700; font-size: 12px;
+        background: #dde1ea; color: #545b6e; font-weight: 700; font-size: 12px;
     }
-    .rank-badge.top3 { background: rgba(224,181,91,0.22); color: #8a5c05; }
+    .rank-badge.top3 { background: rgba(22,34,76,0.22); color: #16224c; }
     .sector-heading {
         display: flex; align-items: center; gap: 10px;
         margin: 28px 0 14px;
     }
     .sector-heading:first-of-type { margin-top: 0; }
     .sector-heading h4 {
-        margin: 0; font-size: 19px; font-weight: 800; color: #8a5c05;
+        margin: 0; font-size: 19px; font-weight: 800; color: #16224c;
          
     }
     .sector-heading .sector-count {
-        background: #e4ddcd; color: #5c5443; padding: 2px 10px;
+        background: #dde1ea; color: #545b6e; padding: 2px 10px;
         border-radius: 0; font-size: 11px; font-weight: 700;
     }
     .sector-heading::after {
-        content: ''; flex: 1; height: 1px; background: #e4ddcd;
+        content: ''; flex: 1; height: 1px; background: #dde1ea;
     }
     /* This page has no "action" column, so the last header shouldn't get
        the shared nominees-table treatment reserved for a voting-input column. */
     .nominees-table thead th:last-child {
-        background: #faf7f0 !important;
-        color: #5c5443 !important;
+        background: #f7f8fb !important;
+        color: #545b6e !important;
         text-align: left !important;
     }
     .you-voted-badge {
         display: inline-flex; align-items: center; gap: 4px;
         padding: 4px 10px; border-radius: 0; font-weight: 700; font-size: 12px;
     }
-    .you-voted-badge.pending { background: #e4ddcd; color: #5c5443; }
+    .you-voted-badge.pending { background: #dde1ea; color: #545b6e; }
     .you-voted-badge.scored { background: rgba(31,122,77,.1); color: #1f7a4d; }
-    .you-voted-badge.commented { background: rgba(224,181,91,.1); color: #8a5c05; }
+    .you-voted-badge.commented { background: rgba(22,34,76,.1); color: #16224c; }
     .score-select { min-width: 90px; }
     .comment-btn { white-space: nowrap; }
     .comment-btn.has-comment {
-        background: rgba(224,181,91,0.18); color: #8a5c05; border-color: rgba(224,181,91,0.40);
+        background: rgba(22,34,76,0.18); color: #16224c; border-color: rgba(22,34,76,0.40);
     }
     .clear-btn {
-        border: none; background: none; color: #5c5443; font-size: 15px;
+        border: none; background: none; color: #545b6e; font-size: 15px;
         line-height: 1; padding: 0 2px; flex-shrink: 0;
     }
     .clear-btn:hover { color: #b3261e; }
-    tr.row-incomplete { background: rgba(224,181,91,.08); }
+    tr.row-incomplete { background: rgba(22,34,76,.08); }
     tr.row-voted { background: rgba(31,122,77,.04); }
     .vote-footer {
-        padding: 16px 20px; border-top: 1px solid #e4ddcd;
+        padding: 16px 20px; border-top: 1px solid #dde1ea;
         display: flex; justify-content: flex-end; align-items: center;
     }
     .btn-submit-vote { border-radius: 0; font-weight: 600; text-transform: none;  }
@@ -153,7 +153,7 @@
                 <div class="card-body p-4">
                     <div class="row align-items-center">
                         <div class="col-lg-8">
-                            <h2 class="nom-title">Top Nominees <span style="color:#ead3aa">by Category</span></h2>
+                            <h2 class="nom-title">Top Nominees <span style="color:#c5cfe8">by Category</span></h2>
                             <p class="nom-subtitle">Score the nominees in each award category</p>
                         </div>
                         <div class="col-lg-4">
@@ -177,10 +177,10 @@
     @if($votedPercentage == 100 && !$feedbackSubmitted)
     <div class="row">
         <div class="col-12">
-            <div class="alert d-flex align-items-center justify-content-between flex-wrap gap-2" style="background:#e4ddcd; border:1px solid rgba(224,181,91,0.40); border-radius: 0;">
+            <div class="alert d-flex align-items-center justify-content-between flex-wrap gap-2" style="background:#dde1ea; border:1px solid rgba(22,34,76,0.40); border-radius: 0;">
                 <div>
-                    <strong style="color:#1a1a1a;">You've voted in every category — thank you.</strong>
-                    <span style="color:#5c5443;"> We'd appreciate 5–7 minutes of your feedback on the judging process.</span>
+                    <strong style="color:#1b2030;">You've voted in every category — thank you.</strong>
+                    <span style="color:#545b6e;"> We'd appreciate 5–7 minutes of your feedback on the judging process.</span>
                 </div>
                 <a href="{{ route('admin.judge_feedback_survey', $award_program) }}" class="btn btn-sm btn-primary">Share Feedback</a>
             </div>
@@ -505,7 +505,7 @@
             <div class="modal-body">
                 <h6 id="rubricModalNomineeName" class="mb-3 fw-bold"></h6>
                 <div id="rubricCriteriaRows"></div>
-                <div class="d-flex justify-content-between align-items-center mt-3 pt-2" style="border-top: 1px solid #e4ddcd;">
+                <div class="d-flex justify-content-between align-items-center mt-3 pt-2" style="border-top: 1px solid #dde1ea;">
                     <span class="text-muted small">Weighted overall</span>
                     <strong id="rubricOverallPreview">&mdash;</strong>
                 </div>

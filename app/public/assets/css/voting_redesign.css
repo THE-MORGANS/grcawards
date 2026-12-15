@@ -3,10 +3,10 @@
    JS (.nominee-option, .selected, modal ids, etc.) keeps working unmodified. */
 
 :root {
-  --color-light-bg: var(--paper, #FAF7F0);
+  --color-light-bg: var(--paper, #f7f8fb);
   --color-card-bg: #ffffff;
-  --color-accent-gold: var(--gold, #C9A24B);
-  --color-accent-gold-hover: var(--gold-deep, #A8842F);
+  --color-accent-gold: var(--accent, #9c2424);
+  --color-accent-gold-hover: var(--accent-ink, #16224c);
   --color-text-primary: var(--navy, #16224C);
   --color-text-secondary: var(--muted, #6d6a60);
   --color-text-muted: #9a9488;

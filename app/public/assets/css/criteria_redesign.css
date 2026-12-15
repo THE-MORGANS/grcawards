@@ -5,7 +5,7 @@
 .crit-hero {
     border: none;
     border-radius: 0;
-    background: #000000;
+    background: #16224c;
     color: #fff;
     overflow: hidden;
     position: relative;
@@ -76,8 +76,8 @@
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    background: #faf7f0;
-    border: 1px solid #e4ddcd;
+    background: #f7f8fb;
+    border: 1px solid #dde1ea;
     color: #4a4fd6;
     border-radius: 0;
     padding: 12px 16px;
@@ -93,12 +93,12 @@
 .crit-select-label {
     font-size: 13px;
     font-weight: 600;
-    color: #1a1a1a;
+    color: #1b2030;
     margin-bottom: 8px;
 }
 .crit-select {
     border-radius: 0;
-    border: 1px solid #e4ddcd;
+    border: 1px solid #dde1ea;
     padding: 0.65rem 0.9rem;
     font-size: 14px;
 }
@@ -109,26 +109,26 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 14px;
-    background: #faf7f0;
-    border: 1px solid #e4ddcd;
+    background: #f7f8fb;
+    border: 1px solid #dde1ea;
     border-radius: 0;
     padding: 14px 18px;
     margin: 18px 0 24px;
 }
 .crit-summary-empty {
-    color: #5c5443;
+    color: #545b6e;
     font-size: 13px;
     font-style: italic;
 }
 .crit-summary-name {
     font-weight: 700;
-    color: #1a1a1a;
+    color: #1b2030;
     font-size: 15px;
     margin-right: auto;
 }
 .crit-votes-badge {
     background: rgba(224,181,91,0.18);
-    color: #8a5c05;
+    color: #16224c;
     font-weight: 700;
     font-size: 12.5px;
     padding: 5px 12px;
@@ -162,12 +162,12 @@
 .crit-field label {
     font-size: 12.5px;
     font-weight: 600;
-    color: #5c5443;
+    color: #545b6e;
     margin-bottom: 6px;
 }
 .crit-field .form-control {
     border-radius: 0;
-    border: 1px solid #e4ddcd;
+    border: 1px solid #dde1ea;
     padding: 0.65rem 0.9rem;
     font-size: 13.5px;
 }
@@ -186,7 +186,7 @@
     gap: 10px;
     flex-wrap: wrap;
     padding-top: 18px;
-    border-top: 1px solid #e4ddcd;
+    border-top: 1px solid #dde1ea;
     margin-top: 6px;
 }
 .crit-footer .btn {

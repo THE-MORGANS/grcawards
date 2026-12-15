@@ -1,0 +1,210 @@
+GRC AWARDS: UPDATING THE LIVE SERVER
+Written 15 December 2026
+
+No terminal is needed. You need the hosting panel, its File Manager (or FTP),
+and phpMyAdmin.
+
+THE PLAN
+    1. Back up
+    2. Create the two new databases
+    3. Import the database files
+    4. Add the new lines to .env
+    5. Replace the six folders
+    6. Copy the server's pictures back
+    7. Delete the old saved files
+    8. Test
+    9. Open nominations
+
+"The site folder" below means the folder on the server that holds the file
+named "artisan". The six folders are inside it.
+
+
+----------------------------------------------------------------------
+1. BACK UP
+----------------------------------------------------------------------
+[ ] In phpMyAdmin, export the Africa and Europe databases. Keep the files.
+
+
+----------------------------------------------------------------------
+2. CREATE THE TWO NEW DATABASES
+----------------------------------------------------------------------
+The site now uses four databases, one for each region:
+
+    Africa                         already on the server: keep it
+    Europe                         already on the server: keep it
+    Middle East and Asia-Pacific   NEW: create it, empty
+    Americas                       NEW: create it, empty
+
+[ ] Create the two new ones in the hosting panel. Leave them empty.
+[ ] Give them the same database user as the Africa database, with all
+    privileges. The site uses one username and password for all four.
+
+Do not recreate or empty Africa or Europe. They hold the real votes, winners
+and ticket sales. If Europe is not on the server, stop and ask the developer.
+
+
+----------------------------------------------------------------------
+3. IMPORT THE DATABASE FILES
+----------------------------------------------------------------------
+The files are in the folder "server_database_files" on the office computer.
+Do not upload them to the website. Import them in phpMyAdmin.
+
+Each file is imported twice, once into each database shown:
+
+    DATABASE                        FILE TO IMPORT
+    Africa                          1_africa_and_europe.sql
+    Europe                          1_africa_and_europe.sql
+    Middle East and Asia-Pacific    2_middle_east_and_americas.sql
+    Americas                        2_middle_east_and_americas.sql
+
+For each one: click the database name on the left, click the "Import" tab,
+choose the file, then press "Import" (or "Go") at the bottom.
+
+[ ] Africa   [ ] Europe   [ ] Middle East and Asia-Pacific   [ ] Americas
+
+File 1 only adds new things. It does not change or delete existing votes,
+winners or ticket sales. Importing it twice by mistake does no harm.
+File 2 is for empty databases. Elsewhere it stops with "Table 'admins'
+already exists" and changes nothing.
+
+CHECK EACH ONE: click the database, click the "SQL" tab, paste in the text of
+3_check.sql and press "Go". It should show 30 awards and 150 criteria.
+
+[ ] Africa   [ ] Europe   [ ] Middle East and Asia-Pacific   [ ] Americas
+
+If any import shows a red error, stop and send it to the developer. The old
+site is still running at this point.
+
+
+----------------------------------------------------------------------
+4. ADD THE NEW LINES TO .env
+----------------------------------------------------------------------
+Edit the .env already on the server. Do not upload the one from the office
+computer: it has test settings.
+
+[ ] Leave DB_DATABASE, DB_USERNAME and DB_PASSWORD as they are.
+[ ] Add these lines, or correct them if they are already there:
+
+    DB_UK_DATABASE=(name of the Europe database)
+    DB_ME_APAC_DATABASE=(name of the new Middle East database)
+    DB_AMERICAS_DATABASE=(name of the new Americas database)
+
+Use the full names shown in the hosting panel. They often start with the
+account name, for example "account_grcawards_uk".
+
+
+----------------------------------------------------------------------
+5. REPLACE THE SIX FOLDERS
+----------------------------------------------------------------------
+The site will show errors from here until step 7 is finished, so pick a quiet
+time. It is quicker to upload the six folders as one zip file and extract it on
+the server, after renaming the old ones.
+
+[ ] On the server, rename the old folders. Do not delete them:
+
+    app        ->  app_old
+    config     ->  config_old
+    database   ->  database_old
+    public     ->  public_old
+    resources  ->  resources_old
+    routes     ->  routes_old
+
+[ ] Upload the six new folders into the same place.
+
+Leave everything else on the server alone: .env, vendor, storage, bootstrap,
+artisan and the rest. They have not changed since the PayPal update of
+20 October 2026. If that update never went live, upload "vendor",
+"composer.json" and "composer.lock" too.
+
+
+----------------------------------------------------------------------
+6. COPY THE SERVER'S PICTURES BACK
+----------------------------------------------------------------------
+Judge photos added in admin are saved inside "public", so the new folder does
+not have them all.
+
+[ ] Copy the files that are missing from the new folder:
+
+    from  public_old/assets/images/judges
+    to    public/assets/images/judges
+
+    from  public_old/assets/images/past_winners
+    to    public/assets/images/past_winners
+
+[ ] Compare public_old/.htaccess with public/.htaccess. If the old one has
+    extra lines added by the hosting company, copy those lines across.
+
+
+----------------------------------------------------------------------
+7. DELETE THE OLD SAVED FILES
+----------------------------------------------------------------------
+The site keeps ready-made copies of its pages and settings. The old copies
+must go, or visitors may still see old pages. The site makes new ones itself.
+
+In File Manager (turn on "Show hidden files"), delete only these:
+
+[ ] In bootstrap/cache: config.php and any file starting with "routes".
+    If they are not there, that is fine. Leave the other files.
+[ ] In storage/framework/views: every file ending in .php.
+
+Keep the folders themselves.
+
+
+----------------------------------------------------------------------
+8. TEST
+----------------------------------------------------------------------
+[ ] The home page opens in navy and white. If not, press Ctrl+F5.
+[ ] The winners page still shows the 2026 winners.
+[ ] Judge photos show.
+[ ] Admin login works, and you can switch between the four regions.
+[ ] /malawi-2027 opens. Send a test message from its contact page. It should
+    appear in admin under "Malawi 2027 enquiries", and the email should reach
+    events@grcfincrimeawards.com.
+[ ] The ticket page reaches the payment page. Do not pay.
+
+
+----------------------------------------------------------------------
+9. OPEN NOMINATIONS
+----------------------------------------------------------------------
+Do this only once the test email has arrived, because nominees are asked for
+their consent by email.
+
+In admin, choose the region at the top. Then go to All programmes > the menu
+beside GRCFinCrimeAwards2027 > Dates, and enter (times are UTC):
+
+    Nominations   (today)          to   31 March 2027, 23:59
+    Judging       12 April 2027    to   16 May 2027, 23:59
+    Voting        24 May 2027      to   30 June 2027, 23:59
+
+Tick "These dates are confirmed" and save. Do this for each region:
+
+[ ] Africa   [ ] Europe   [ ] Middle East and Asia-Pacific   [ ] Americas
+
+[ ] Open /nominate and check that you can choose a region and an award.
+
+The judging and voting dates are placeholders, and ticking the box shows them
+to the public. Check them first.
+
+Do not press "Activate" on the 2027 programme. Nominations open by date, and
+2026 must stay active so its winners keep showing.
+
+
+----------------------------------------------------------------------
+AFTERWARDS
+----------------------------------------------------------------------
+[ ] Change the Lusaka admin password. It is written in the code, in
+    app/Http/Controllers/Auth/LusakaAdminController.php.
+[ ] After two weeks with no problems, delete the six "_old" folders.
+
+
+----------------------------------------------------------------------
+IF SOMETHING GOES WRONG
+----------------------------------------------------------------------
+"500 error" or a white page:
+    Read the last lines of storage/logs/laravel.log. The usual cause is a
+    wrong database name in .env, or a database user without access.
+
+To go back to the old site:
+    Rename the six new folders out of the way, remove "_old" from the old
+    ones, then do step 7 again. The database changes only
+    add things, so they can stay.

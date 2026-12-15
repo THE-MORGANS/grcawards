@@ -8,7 +8,7 @@
     .sa-header-card {
         border: none;
         border-radius: 0;
-        background: #000000;
+        background: #16224c;
         color: #fff;
         overflow: hidden;
         position: relative;
@@ -21,7 +21,7 @@
         width: 220px;
         height: 220px;
         border-radius: 0;
-        background: rgba(224,181,91,0.32);
+        background: rgba(22,34,76,0.32);
     }
     .sa-back-link {
         font-size: 12.5px;
@@ -110,8 +110,8 @@
         padding: 9px 18px;
         font-size: 13px;
         font-weight: 600;
-        color: #5c5443;
-        background: #e4ddcd;
+        color: #545b6e;
+        background: #dde1ea;
         border: 1px solid transparent;
         display: flex;
         align-items: center;
@@ -120,11 +120,11 @@
     }
     .sa-sector-tabs .nav-link .badge {
         background: rgba(108,117,125,.15);
-        color: #5c5443;
+        color: #545b6e;
         font-weight: 700;
     }
     .sa-sector-tabs .nav-link.active {
-        background: #8a5c05;
+        background: #16224c;
         color: #fff;
     }
     .sa-sector-tabs .nav-link.active .badge {
@@ -132,8 +132,8 @@
         color: #fff;
     }
     .sa-sector-tabs .nav-link:not(.active):hover {
-        background: #e4ddcd;
-        color: #1a1a1a;
+        background: #dde1ea;
+        color: #1b2030;
     }
 
     /* Award cards */
@@ -142,7 +142,7 @@
         width: 100%;
         display: flex;
         flex-direction: column;
-        border: 1px solid #e4ddcd;
+        border: 1px solid #dde1ea;
         border-radius: 0;
         padding: 20px;
         background: #fff;
@@ -157,7 +157,7 @@
     .award-card-title {
         font-size: 15.5px;
         font-weight: 700;
-        color: #1a1a1a;
+        color: #1b2030;
         margin: 0;
         line-height: 1.35;
     }
@@ -185,20 +185,20 @@
         gap: 10px;
         padding: 8px 10px;
         border-radius: 0;
-        background: #faf7f0;
+        background: #f7f8fb;
         transition: background .15s ease;
     }
     .nominee-row:hover {
-        background: #e4ddcd;
+        background: #dde1ea;
     }
     .nominee-row.rank-1 {
-        background: rgba(224,181,91,.08);
+        background: rgba(22,34,76,.08);
     }
     .nominee-row.rank-2 {
-        background: rgba(224,181,91,.10);
+        background: rgba(22,34,76,.10);
     }
     .nominee-row.rank-3 {
-        background: rgba(224,181,91,.08);
+        background: rgba(22,34,76,.08);
     }
     .nominee-rank {
         flex-shrink: 0;
@@ -210,20 +210,20 @@
         justify-content: center;
         font-size: 11px;
         font-weight: 700;
-        color: #5c5443;
-        background: #e4ddcd;
+        color: #545b6e;
+        background: #dde1ea;
     }
     .nominee-row.rank-1 .nominee-rank {
-        background: #e0b55b;
-        color: #000;
+        background: #16224c;
+        color: #fff;
     }
     .nominee-row.rank-2 .nominee-rank {
-        background: #5c5443;
+        background: #545b6e;
         color: #fff;
     }
     .nominee-row.rank-3 .nominee-rank {
-        background: #e0b55b;
-        color: #000;
+        background: #737b90;
+        color: #fff;
     }
     .nominee-info {
         flex: 1 1 auto;
@@ -232,7 +232,7 @@
     .nominee-name {
         font-size: 13px;
         font-weight: 600;
-        color: #1a1a1a;
+        color: #1b2030;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -240,35 +240,35 @@
     .nominee-bar-track {
         height: 5px;
         border-radius: 0;
-        background: #e4ddcd;
+        background: #dde1ea;
         margin-top: 5px;
         overflow: hidden;
     }
     .nominee-bar-fill {
         height: 100%;
         border-radius: 0;
-        background: #8a5c05;
+        background: #16224c;
     }
     .nominee-row.rank-1 .nominee-bar-fill {
-        background: #e0b55b;
+        background: #16224c;
     }
     .nominee-row.rank-2 .nominee-bar-fill {
-        background: #5c5443;
+        background: #545b6e;
     }
     .nominee-row.rank-3 .nominee-bar-fill {
-        background: #e0b55b;
+        background: #3f6fb0;
     }
     .nominee-votes {
         flex-shrink: 0;
         font-size: 12.5px;
         font-weight: 700;
-        color: #1a1a1a;
+        color: #1b2030;
         min-width: 66px;
         text-align: right;
     }
     .nominee-votes small {
         font-weight: 500;
-        color: #5c5443;
+        color: #545b6e;
         font-size: 10.5px;
     }
 </style>

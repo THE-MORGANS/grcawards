@@ -1,8 +1,8 @@
 :root {
-    --primary-gradient: #000000;
-    --secondary-gradient: #000000;
-    --accent-gradient: #000000;
-    --success-gradient: #000000;
+    --primary-gradient: #16224c;
+    --secondary-gradient: #16224c;
+    --accent-gradient: #16224c;
+    --success-gradient: #16224c;
     
     --glass-bg: rgba(255, 255, 255, 0.7);
     --glass-border: rgba(255, 255, 255, 0.4);
@@ -109,11 +109,11 @@
 .icon-votes { background: var(--secondary-gradient); }
 .icon-categories { background: var(--accent-gradient); }
 .icon-sectors { background: var(--success-gradient); }
-.icon-awards { background: #e0b55b; }
-.icon-nominees { background: #000000; }
+.icon-awards { background: #3f6fb0; }
+.icon-nominees { background: #16224c; }
 
 .card-label {
-    color: #5c5443;
+    color: #545b6e;
     font-size: 0.875rem;
     font-weight: 600;
     
@@ -122,7 +122,7 @@
 }
 
 .card-value {
-    color: #1a1a1a;
+    color: #1b2030;
     font-size: 2.25rem;
     font-weight: 800;
     margin: 0;
@@ -134,7 +134,7 @@
     border-radius: 0;
     padding: 2rem;
     box-shadow: none;
-    border: 1px solid #e4ddcd;
+    border: 1px solid #dde1ea;
 }
 
 .table-header {
@@ -147,7 +147,7 @@
 .table-title {
     font-size: 1.5rem;
     font-weight: 700;
-    color: #1a1a1a;
+    color: #1b2030;
 }
 
 .modern-table {
@@ -157,22 +157,22 @@
 }
 
 .modern-table th {
-    background: #faf7f0;
+    background: #f7f8fb;
     padding: 1rem 1.5rem;
     text-align: left;
     font-size: 0.75rem;
     font-weight: 700;
-    color: #5c5443;
+    color: #545b6e;
     
     
-    border-bottom: 2px solid #e4ddcd;
+    border-bottom: 2px solid #dde1ea;
 }
 
 .modern-table td {
     padding: 1.25rem 1.5rem;
     font-size: 0.95rem;
-    color: #1a1a1a;
-    border-bottom: 1px solid #e4ddcd;
+    color: #1b2030;
+    border-bottom: 1px solid #dde1ea;
     vertical-align: middle;
 }
 
@@ -181,12 +181,12 @@
 }
 
 .modern-table tr:hover td {
-    background: #faf7f0;
+    background: #f7f8fb;
 }
 
 .email-pill {
-    background: #faf7f0;
-    color: #8a5c05;
+    background: #f7f8fb;
+    color: #16224c;
     padding: 0.375rem 1rem;
     border-radius: 0;
     font-weight: 500;
@@ -205,7 +205,7 @@
     border: none;
     border-radius: 0;
     padding: 0.5rem 1rem;
-    color: #5c5443;
+    color: #545b6e;
     font-weight: 600;
     transition: all 0.2s;
 }
@@ -223,8 +223,8 @@
 }
 
 [data-layout-mode="dark"] .card-label { color: #9ca3af; }
-[data-layout-mode="dark"] .card-value { color: #faf7f0; }
-[data-layout-mode="dark"] .table-container { background: #1f2937; border-color: #1a1a1a; }
-[data-layout-mode="dark"] .table-title { color: #e4ddcd; }
-[data-layout-mode="dark"] .modern-table th { background: #1a1a1a; border-color: #1a1a1a; }
-[data-layout-mode="dark"] .modern-table td { color: #a89f8b; border-color: #1a1a1a; }
+[data-layout-mode="dark"] .card-value { color: #f7f8fb; }
+[data-layout-mode="dark"] .table-container { background: #1f2937; border-color: #1b2030; }
+[data-layout-mode="dark"] .table-title { color: #dde1ea; }
+[data-layout-mode="dark"] .modern-table th { background: #1b2030; border-color: #1b2030; }
+[data-layout-mode="dark"] .modern-table td { color: #9aa5c4; border-color: #1b2030; }

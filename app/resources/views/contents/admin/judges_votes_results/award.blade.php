@@ -7,7 +7,7 @@
     .ar-header-card {
         border: none;
         border-radius: 0;
-        background: #000000;
+        background: #16224c;
         color: #fff;
         overflow: hidden;
         position: relative;
@@ -20,7 +20,7 @@
         width: 220px;
         height: 220px;
         border-radius: 0;
-        background: rgba(224,181,91,0.32);
+        background: rgba(22,34,76,0.32);
     }
     .ar-back-link { font-size: 12.5px; color: rgba(255,255,255,.65); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 12px; }
     .ar-back-link:hover { color: #fff; }
@@ -32,37 +32,37 @@
     .ar-stat .lbl { font-size: 10.5px;   color: rgba(255,255,255,.55); margin-top: 4px; }
     .ar-stat.is-accent .val { color: #1f7a4d; }
 
-    .ar-nominee-card { border: 1px solid #e4ddcd; border-radius: 0; margin-bottom: 14px; overflow: hidden; background: #fff; }
+    .ar-nominee-card { border: 1px solid #dde1ea; border-radius: 0; margin-bottom: 14px; overflow: hidden; background: #fff; }
     .ar-nominee-head {
         display: flex; align-items: center; gap: 14px; padding: 16px 20px; cursor: pointer;
         transition: background .15s ease;
     }
-    .ar-nominee-head:hover { background: #faf7f0; }
-    .ar-nominee-head[aria-expanded="true"] { background: #faf7f0; border-bottom: 1px solid #e4ddcd; }
-    .ar-rank { flex-shrink: 0; width: 34px; height: 34px; border-radius: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #5c5443; background: #e4ddcd; }
-    .ar-rank.rank-1 { background: #e0b55b; color: #000; }
-    .ar-rank.rank-2 { background: #5c5443; color: #fff; }
-    .ar-rank.rank-3 { background: #e0b55b; color: #000; }
+    .ar-nominee-head:hover { background: #f7f8fb; }
+    .ar-nominee-head[aria-expanded="true"] { background: #f7f8fb; border-bottom: 1px solid #dde1ea; }
+    .ar-rank { flex-shrink: 0; width: 34px; height: 34px; border-radius: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #545b6e; background: #dde1ea; }
+    .ar-rank.rank-1 { background: #16224c; color: #fff; }
+    .ar-rank.rank-2 { background: #545b6e; color: #fff; }
+    .ar-rank.rank-3 { background: #737b90; color: #fff; }
     .ar-nominee-info { flex: 1 1 auto; min-width: 0; }
-    .ar-nominee-name { font-size: 14.5px; font-weight: 700; color: #1a1a1a; }
-    .ar-nominee-sub { font-size: 12px; color: #5c5443; margin-top: 2px; }
+    .ar-nominee-name { font-size: 14.5px; font-weight: 700; color: #1b2030; }
+    .ar-nominee-sub { font-size: 12px; color: #545b6e; margin-top: 2px; }
     .ar-nominee-sub i { margin-right: 3px; }
     .ar-avg-score { flex-shrink: 0; text-align: center; }
-    .ar-avg-score .num { font-size: 20px; font-weight: 700; color: #8a5c05; line-height: 1; }
-    .ar-avg-score .lbl { font-size: 10px; color: #5c5443;   }
-    .ar-chevron { flex-shrink: 0; color: #5c5443; transition: transform .2s ease; }
+    .ar-avg-score .num { font-size: 20px; font-weight: 700; color: #16224c; line-height: 1; }
+    .ar-avg-score .lbl { font-size: 10px; color: #545b6e;   }
+    .ar-chevron { flex-shrink: 0; color: #545b6e; transition: transform .2s ease; }
     .ar-nominee-head[aria-expanded="true"] .ar-chevron { transform: rotate(180deg); }
 
     .ar-judge-table { width: 100%; }
-    .ar-judge-table th { background: #faf7f0; font-size: 10.5px; font-weight: 700;   color: #5c5443; padding: 10px 20px; text-align: left; border-bottom: 1px solid #e4ddcd; }
-    .ar-judge-table td { padding: 12px 20px; border-bottom: 1px solid #faf7f0; font-size: 13px; vertical-align: top; }
+    .ar-judge-table th { background: #f7f8fb; font-size: 10.5px; font-weight: 700;   color: #545b6e; padding: 10px 20px; text-align: left; border-bottom: 1px solid #dde1ea; }
+    .ar-judge-table td { padding: 12px 20px; border-bottom: 1px solid #f7f8fb; font-size: 13px; vertical-align: top; }
     .ar-judge-table tr:last-child td { border-bottom: none; }
-    .ar-judge-name { font-weight: 600; color: #1a1a1a; }
-    .ar-judge-email { font-size: 11.5px; color: #5c5443; }
-    .ar-score-badge { display: inline-block; font-size: 12.5px; font-weight: 700; color: #fff; background: #8a5c05; padding: 2px 11px; border-radius: 0; }
-    .ar-score-badge.none { background: #e4ddcd; color: #5c5443; }
+    .ar-judge-name { font-weight: 600; color: #1b2030; }
+    .ar-judge-email { font-size: 11.5px; color: #545b6e; }
+    .ar-score-badge { display: inline-block; font-size: 12.5px; font-weight: 700; color: #fff; background: #16224c; padding: 2px 11px; border-radius: 0; }
+    .ar-score-badge.none { background: #dde1ea; color: #545b6e; }
     .ar-comment { color: #495057; line-height: 1.5; }
-    .ar-comment.empty { color: #a89f8b; font-style: italic; }
+    .ar-comment.empty { color: #9aa5c4; font-style: italic; }
 </style>
 @endsection
 

@@ -5,7 +5,7 @@
 <head>
   @include('partials.voter.head')
 
-  <link rel="stylesheet" href="{{ asset('assets/css/new_theme_design.css') }}">
+  <link rel="stylesheet" href="{{ asset('assets/css/new_theme_design.css') }}?v=2">
   <link rel="stylesheet" href="{{ asset('assets/css/speakers_nairobi_2026.css') }}">
 </head>
 
@@ -77,7 +77,7 @@
         style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
         <div>
           <h3 style="color:#fff">Join them in Nairobi.</h3>
-          <p style="color:#d9d2c4;font-size:14px">20 November 2026 · The Concord Hotel & Suites, Parklands.</p>
+          <p style="color:#d3d9e8;font-size:14px">20 November 2026 · The Concord Hotel & Suites, Parklands.</p>
         </div>
         <a class="btn btn-gold" href="{{ route('show_tickets') }}">Book Tickets</a>
       </div>

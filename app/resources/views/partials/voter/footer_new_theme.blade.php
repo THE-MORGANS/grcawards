@@ -29,6 +29,7 @@
             <div>
                 <h5>Partner</h5>
                 <ul>
+                    <li><a href="{{ route('malawi.show') }}">Malawi 2027 Conference</a></li>
                     <li><a href="{{ route('show_sponsors') }}">Sponsorship</a></li>
                     <li><a href="{{ route('show_sponsors') }}#packages">Packages</a></li>
                     <li><a href="{{ route('summit.exhibition') }}">Exhibition</a></li>

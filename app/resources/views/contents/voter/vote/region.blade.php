@@ -10,8 +10,8 @@
 @section('intro', $program ? $program->phaseMessage('voting') : 'Voting is not open yet.')
 
 @section('content')
-<link rel="stylesheet" href="{{ asset('assets/css/categories_new_theme.css') }}">
-<link rel="stylesheet" href="{{ asset('assets/css/nominate_new_theme.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/categories_new_theme.css') }}?v=2">
+<link rel="stylesheet" href="{{ asset('assets/css/nominate_new_theme.css') }}?v=2">
 <section class="band white">
   <div class="wrap">
     @if(session('vote_success'))<div class="alert-box alert-success" role="status">{{ session('vote_success') }}</div>@endif

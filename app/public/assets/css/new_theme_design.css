@@ -5,24 +5,24 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap");
 
 :root {
-    --navy: #000000;
-    --navy-deep: #000000;
-    --navy-soft: #2b2410;
-    --navy-line: #3a321c;
-    --crimson: #8a5c05;
-    --crimson-deep: #6b4703;
-    --gold: #e0b55b;
-    --gold-soft: #ead3aa;
-    --gold-deep: #8a5c05;
+    --navy: #16224c;
+    --navy-deep: #0e1838;
+    --navy-soft: #1d2c5e;
+    --navy-line: #34426f;
+    --crimson: #9c2424;
+    --crimson-deep: #7d1a1a;
+    --accent: #9c2424;
+    --on-dark: #c5cfe8;
+    --accent-ink: #16224c;
     --paper: #ffffff;
-    --cream: #f1e2c4;
-    --ink: #1a1a1a;
-    --muted: #5c5443;
-    --line: #d9c79c;
-    --line-soft: #d9d2c4;
-    --eu: #8a5c05;
-    --eu-soft: #ead3aa;
-    --af: #e0b55b;
+    --cream: #eef1f6;
+    --ink: #1b2030;
+    --muted: #545b6e;
+    --line: #c9d0de;
+    --line-soft: #d8dde6;
+    --eu: #3f6fb0;
+    --eu-soft: #c5cfe8;
+    --af: #9c2424;
     --maxw: 1296px;
     --sans: "Poppins", -apple-system, Segoe UI, sans-serif;
     --serif: "Lora", Georgia, serif;
@@ -62,7 +62,7 @@ a {
     font-family: var(--serif);
 }
 .gold {
-    color: var(--gold-deep);
+    color: var(--accent-ink);
 }
 .italic {
     font-family: var(--serif);
@@ -88,7 +88,7 @@ a {
 .divider .dia {
     width: 8px;
     height: 8px;
-    background: var(--gold);
+    background: var(--accent);
     transform: rotate(45deg);
 }
 
@@ -107,12 +107,12 @@ a {
     white-space: nowrap;
 }
 .btn-gold {
-    background: var(--gold);
+    background: var(--accent);
     color: var(--navy);
     box-shadow: none;
 }
 .btn-gold:hover {
-    background: var(--gold-soft);
+    background: var(--on-dark);
     box-shadow: none;
 }
 .btn-crimson {
@@ -128,8 +128,8 @@ a {
     border: 1px solid rgba(255, 255, 255, 0.42);
 }
 .btn-ghost:hover {
-    border-color: var(--gold);
-    color: var(--gold-soft);
+    border-color: var(--accent);
+    color: var(--on-dark);
 }
 .btn-navy {
     background: var(--navy);
@@ -163,7 +163,7 @@ a {
     font-family: var(--sans);
     font-weight: 600;
     font-size: 13px;
-    color: var(--gold);
+    color: var(--accent);
 }
 .hero h1 {
     font-family: var(--sans);
@@ -178,12 +178,12 @@ a {
     font-family: var(--serif);
     font-weight: 500;
     font-style: italic;
-    color: var(--gold-soft);
+    color: var(--on-dark);
     letter-spacing: 0;
 }
 .hero .lede {
     font-size: 16.5px;
-    color: #d9d2c4;
+    color: #d3d9e8;
     max-width: 660px;
     margin-top: 20px;
 }
@@ -202,7 +202,7 @@ a {
     padding: 6px 16px;
     font-weight: 600;
     font-size: 13px;
-    color: var(--gold-soft);
+    color: var(--on-dark);
 }
 .hero-badge .dot {
     width: 7px;
@@ -257,7 +257,7 @@ a {
     z-index: 1;
 }
 .sky-fill {
-    fill: var(--gold);
+    fill: var(--accent);
 }
 
 .page-hero {
@@ -286,11 +286,11 @@ a {
 }
 .page-hero .crumb {
     font-size: 13px;
-    color: var(--gold-soft);
+    color: var(--on-dark);
     margin-bottom: 12px;
 }
 .page-hero .crumb a {
-    color: #d9d2c4;
+    color: #d3d9e8;
 }
 .page-hero h1 {
     font-family: var(--sans);
@@ -304,13 +304,13 @@ a {
     font-family: var(--serif);
     font-style: italic;
     font-weight: 500;
-    color: var(--gold-soft);
+    color: var(--on-dark);
 }
 .page-hero.eu h1 .ac {
     color: var(--eu-soft);
 }
 .page-hero p {
-    color: #d9d2c4;
+    color: #d3d9e8;
     max-width: 700px;
     margin-top: 14px;
     font-size: 15px;
@@ -326,8 +326,8 @@ a {
     margin-bottom: 14px;
 }
 .ed-tag.af {
-    background: rgba(224, 181, 91, 0.16);
-    color: var(--gold-soft);
+    background: rgba(255, 255, 255, 0.16);
+    color: var(--on-dark);
     border: 1px solid var(--line);
 }
 .ed-tag.eu {
@@ -357,7 +357,7 @@ section.band {
     color: var(--crimson);
 }
 .band.navy .sec-eyebrow {
-    color: var(--gold-soft);
+    color: var(--on-dark);
 }
 .sec-title {
     font-family: var(--sans);
@@ -375,10 +375,10 @@ section.band {
     font-family: var(--serif);
     font-style: italic;
     font-weight: 500;
-    color: var(--gold-deep);
+    color: var(--accent-ink);
 }
 .band.navy .sec-title .ac {
-    color: var(--gold-soft);
+    color: var(--on-dark);
 }
 .sec-intro {
     max-width: 730px;
@@ -387,7 +387,7 @@ section.band {
     font-size: 15px;
 }
 .band.navy .sec-intro {
-    color: #d9d2c4;
+    color: #d3d9e8;
 }
 
 .grid {
@@ -417,7 +417,7 @@ section.band {
     font-family: var(--sans);
     font-weight: 600;
     font-size: 26px;
-    color: var(--gold-deep);
+    color: var(--accent-ink);
 }
 .card h3 {
     font-family: var(--sans);
@@ -488,7 +488,7 @@ section.band {
 .edcard .lbl {
     font-size: 13px;
     font-weight: 700;
-    color: var(--gold-soft);
+    color: var(--on-dark);
     position: relative;
     z-index: 2;
 }
@@ -509,7 +509,7 @@ section.band {
     font-family: var(--serif);
     font-style: italic;
     font-size: 16px;
-    color: #d9d2c4;
+    color: #d3d9e8;
     position: relative;
     z-index: 2;
 }
@@ -519,7 +519,7 @@ section.band {
     gap: 8px 18px;
     margin: 16px 0 18px;
     font-size: 13px;
-    color: #d9d2c4;
+    color: #d3d9e8;
     position: relative;
     z-index: 2;
 }
@@ -547,8 +547,8 @@ section.band {
     color: #fff;
 }
 .status-pill.soon {
-    background: rgba(224, 181, 91, 0.2);
-    color: var(--gold-soft);
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--on-dark);
     border: 1px solid var(--line);
 }
 
@@ -571,7 +571,7 @@ section.band {
     font-family: var(--sans);
     font-weight: 600;
     font-size: 30px;
-    color: var(--gold-deep);
+    color: var(--accent-ink);
     line-height: 1;
 }
 .band.navy .stats {
@@ -581,7 +581,7 @@ section.band {
     border-color: var(--navy-line);
 }
 .band.navy .stats .n {
-    color: var(--gold-soft);
+    color: var(--on-dark);
 }
 .stats .l {
     font-size: 13px;
@@ -589,7 +589,7 @@ section.band {
     margin-top: 8px;
 }
 .band.navy .stats .l {
-    color: #d9d2c4;
+    color: #d3d9e8;
 }
 
 .glance {
@@ -599,13 +599,13 @@ section.band {
 }
 .glance .gi {
     background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(224, 181, 91, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 0;
     padding: 16px;
 }
 .glance .gi .lab {
     font-size: 13px;
-    color: var(--gold-soft);
+    color: var(--on-dark);
 }
 .glance .gi .val {
     font-weight: 600;
@@ -622,7 +622,7 @@ section.band {
 }
 .band.cream .glance .gi .lab,
 .band.white .glance .gi .lab {
-    color: var(--gold-deep);
+    color: var(--accent-ink);
 }
 .band.cream .glance .gi .val,
 .band.white .glance .gi .val {
@@ -653,7 +653,7 @@ section.band {
     left: 0;
     width: 100%;
     height: 4px;
-    background: linear-gradient(90deg, var(--crimson), var(--gold));
+    background: linear-gradient(90deg, var(--crimson), var(--accent));
 }
 .tl .status {
     font-size: 13px;
@@ -680,7 +680,7 @@ section.band {
 .tl .when {
     font-family: var(--serif);
     font-style: italic;
-    color: var(--gold-deep);
+    color: var(--accent-ink);
     font-size: 13px;
 }
 .tl p {
@@ -702,7 +702,7 @@ section.band {
 .sr .t {
     font-family: var(--sans);
     font-weight: 700;
-    color: var(--gold-deep);
+    color: var(--accent-ink);
     width: 92px;
     flex: none;
     font-size: 14px;
@@ -735,7 +735,7 @@ section.band {
     font-family: var(--sans);
     font-weight: 600;
     font-size: 20px;
-    color: var(--gold);
+    color: var(--accent);
     flex: none;
     width: 34px;
 }
@@ -751,7 +751,7 @@ section.band {
     font-size: 13px;
     font-weight: 600;
     color: var(--crimson);
-    background: rgba(138, 92, 5, 0.07);
+    background: rgba(156, 36, 36, 0.07);
     padding: 3px 9px;
     border-radius: 0;
 }
@@ -779,7 +779,7 @@ section.band {
     font-weight: 700;
     color: var(--navy);
     font-size: 26px;
-    background: linear-gradient(135deg, #f1e2c4, #f1e2c4);
+    background: linear-gradient(135deg, #eef1f6, #eef1f6);
     border: 1px solid var(--line);
     overflow: hidden;
 }
@@ -790,7 +790,7 @@ section.band {
     border-radius: 0;
 }
 .spk.intl .av {
-    background: linear-gradient(135deg, #f1e2c4, #f1e2c4);
+    background: linear-gradient(135deg, #eef1f6, #eef1f6);
 }
 .spk .nm {
     font-family: var(--sans);
@@ -808,7 +808,7 @@ section.band {
 }
 .spk .ses-ref {
     font-size: 13px;
-    color: var(--gold-deep);
+    color: var(--accent-ink);
     margin-top: 9px;
 }
 
@@ -895,7 +895,7 @@ section.band {
     box-shadow: var(--sh);
 }
 .price.feat {
-    border: 2px solid var(--gold);
+    border: 2px solid var(--accent);
     box-shadow: none;
 }
 .price .flag {
@@ -949,7 +949,7 @@ section.band {
     content: "✓";
     position: absolute;
     left: 0;
-    color: var(--gold-deep);
+    color: var(--accent-ink);
     font-weight: 700;
 }
 .price .btn {
@@ -1007,7 +1007,7 @@ section.band {
     width: 6px;
     height: 6px;
     border-radius: 0;
-    background: var(--gold);
+    background: var(--accent);
 }
 .chips {
     display: flex;
@@ -1027,7 +1027,7 @@ section.band {
 .callout {
     background: linear-gradient(
         120deg,
-        rgba(224, 181, 91, 0.12),
+        rgba(255, 255, 255, 0.12),
         rgba(138, 92, 5, 0.06)
     );
     border: 1px solid var(--line);
@@ -1138,7 +1138,7 @@ section.band {
     font-family: var(--sans);
     font-weight: 700;
     font-size: 17px;
-    color: #5c5443;
+    color: #545b6e;
 }
 @keyframes scroll {
     from {
@@ -1183,7 +1183,7 @@ section.band {
 .faq summary::after {
     content: "+";
     font-size: 20px;
-    color: var(--gold-deep);
+    color: var(--accent-ink);
 }
 .faq details[open] summary::after {
     content: "–";
@@ -1207,7 +1207,7 @@ section.band {
 .office .flag {
     font-size: 13px;
     font-weight: 700;
-    color: var(--gold-deep);
+    color: var(--accent-ink);
 }
 .office h3 {
     font-family: var(--sans);
@@ -1254,12 +1254,12 @@ section.band {
 .field textarea:focus,
 .field select:focus {
     outline: none;
-    border-color: var(--gold);
+    border-color: var(--accent);
 }
 
 footer.site {
     background: var(--navy-deep);
-    color: #d9d2c4;
+    color: #d3d9e8;
     padding: 56px 0 26px;
 }
 footer.site .top {
@@ -1273,7 +1273,7 @@ footer.site .brand img {
 }
 footer.site .brand p {
     font-size: 13px;
-    color: #d9d2c4;
+    color: #d3d9e8;
     max-width: 290px;
 }
 footer.site .eds {
@@ -1288,7 +1288,7 @@ footer.site .eds .e {
     padding: 5px 12px;
     border-radius: 0;
     border: 1px solid var(--navy-line);
-    color: #d9d2c4;
+    color: #d3d9e8;
     display: flex;
     align-items: center;
     gap: 7px;
@@ -1297,7 +1297,7 @@ footer.site h5 {
     font-family: var(--sans);
     font-weight: 700;
     font-size: 13px;
-    color: var(--gold-soft);
+    color: var(--on-dark);
     margin-bottom: 12px;
 }
 footer.site ul {
@@ -1308,10 +1308,10 @@ footer.site ul {
 }
 footer.site a {
     font-size: 13px;
-    color: #d9d2c4;
+    color: #d3d9e8;
 }
 footer.site a:hover {
-    color: var(--gold-soft);
+    color: var(--on-dark);
 }
 footer.site .offices {
     display: grid;
@@ -1329,7 +1329,7 @@ footer.site .off .c {
 }
 footer.site .off p {
     font-size: 13px;
-    color: #d9d2c4;
+    color: #d3d9e8;
     line-height: 1.5;
 }
 footer.site .base {
@@ -1341,7 +1341,7 @@ footer.site .base {
     justify-content: space-between;
     gap: 10px;
     font-size: 13px;
-    color: #d9d2c4;
+    color: #d3d9e8;
 }
 
 @media (max-width: 900px) {
@@ -1403,7 +1403,7 @@ section[id], .callout[id] {
 }
 
 /* ==========================================================================
-   Logo palette design: white, black and gold, square edges, light headings.
+   Brand palette: navy, white and cool grey, with crimson for the main action. Gold stays in the logo.
    ========================================================================== */
 section.band {
     padding: clamp(56px, 7vw, 100px) 0;
@@ -1415,7 +1415,7 @@ section.band {
     font-weight: 400;
     line-height: 1.12;
     letter-spacing: -0.025em;
-    color: #000;
+    color: #fff;
     max-width: 980px;
 }
 .hero.login-hero h1 {
@@ -1440,7 +1440,7 @@ section.band {
     font-size: 14px;
     font-weight: 500;
     letter-spacing: 0;
-    color: var(--gold-deep);
+    color: var(--accent-ink);
 }
 .sec-intro,
 .page-hero p,
@@ -1449,12 +1449,12 @@ section.band {
     line-height: 1.65;
 }
 
-/* Page headers sit on the logo gold. */
+/* Page headers are navy. */
 .hero,
 .page-hero,
 .page-hero.eu {
-    background: var(--gold);
-    color: #000;
+    background: var(--navy);
+    color: #fff;
     padding: clamp(44px, 5vw, 76px) 0;
     min-height: 0;
 }
@@ -1466,7 +1466,7 @@ section.band {
 .page-hero .crumb a,
 .page-hero .pay-back,
 .hero .eyebrow {
-    color: #000;
+    color: #e3e8f4;
 }
 .page-hero .crumb {
     font-size: 14px;
@@ -1476,7 +1476,7 @@ section.band {
     background: none;
     border: 0;
     padding: 0;
-    color: #000;
+    color: #e3e8f4;
     font-size: 14px;
 }
 .hero-badge .dot {
@@ -1521,26 +1521,22 @@ section.band {
 .btn.btn.confirm-button {
     width: 100%;
 }
-.btn.btn-gold {
-    background: var(--gold);
-    color: #000;
-}
-.btn.btn-gold:hover {
-    background: var(--gold-soft);
-    color: #000;
-}
-.btn.btn-navy,
-.btn.btn-crimson,
-.page-hero .btn.btn-gold,
-.hero .btn.btn-gold {
-    background: #000;
+.btn.btn-gold,
+.btn.btn-crimson {
+    background: var(--crimson);
     color: #fff;
 }
-.btn.btn-navy:hover,
-.btn.btn-crimson:hover,
-.page-hero .btn.btn-gold:hover,
-.hero .btn.btn-gold:hover {
-    background: var(--gold-deep);
+.btn.btn-gold:hover,
+.btn.btn-crimson:hover {
+    background: var(--crimson-deep);
+    color: #fff;
+}
+.btn.btn-navy {
+    background: var(--navy);
+    color: #fff;
+}
+.btn.btn-navy:hover {
+    background: #2f4382;
     color: #fff;
 }
 .btn.btn-ghost {
@@ -1548,16 +1544,29 @@ section.band {
     border-color: currentColor;
     color: #fff;
 }
-.page-hero .btn.btn-ghost,
-.hero .btn.btn-ghost {
-    color: #000;
+.band.white .btn.btn-ghost,
+.band.cream .btn.btn-ghost {
+    color: var(--navy);
 }
-.btn.btn-ghost:hover,
-.page-hero .btn.btn-ghost:hover,
-.hero .btn.btn-ghost:hover {
+.btn.btn-ghost:hover {
     background: #fff;
     border-color: #fff;
-    color: #000;
+    color: var(--navy);
+}
+.band.white .btn.btn-ghost:hover,
+.band.cream .btn.btn-ghost:hover {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+}
+/* On navy the main button is white. */
+:is(.hero, .page-hero, .home-hero, .home-judges, .band.navy, .callout.navy) .btn.btn-gold {
+    background: #fff;
+    color: var(--navy);
+}
+:is(.hero, .page-hero, .home-hero, .home-judges, .band.navy, .callout.navy) .btn.btn-gold:hover {
+    background: #d3d9e8;
+    color: var(--navy);
 }
 a:focus-visible,
 button:focus-visible,
@@ -1575,13 +1584,13 @@ summary:focus-visible {
 .nm-grid .nm-card,
 .nm-awards .nm-award {
     border: 0;
-    border-top: 4px solid var(--gold);
+    border-top: 1px solid var(--navy);
     padding: 22px 0 10px;
     background: none;
 }
 .price.feat {
     border: 0;
-    border-top: 4px solid #000;
+    border-top: 3px solid var(--navy);
 }
 a.card:hover h3,
 .nm-card:hover .nm-card-title {
@@ -1611,7 +1620,7 @@ a.card:hover h3,
     overflow: visible;
 }
 .tl .num {
-    color: var(--gold-deep);
+    color: var(--accent-ink);
     font-size: 24px;
     right: 0;
 }
@@ -1620,7 +1629,7 @@ a.card:hover h3,
 .edcard.eu,
 .callout.navy,
 .login-split .login-info {
-    background: #000;
+    background: var(--navy);
 }
 .edcard {
     min-height: 0;
@@ -1673,11 +1682,11 @@ a.card:hover h3,
 }
 .sn-name {
     padding-left: 20px;
-    border-left: 3px solid var(--gold);
+    border-left: 1px solid var(--line);
     font-size: 17px;
     font-weight: 500;
     line-height: 1.4;
-    color: #000;
+    color: var(--ink);
     white-space: nowrap;
 }
 @media (max-width: 1240px) and (min-width: 961px), (max-width: 700px) {
@@ -1698,12 +1707,12 @@ a.card:hover h3,
     min-height: 104px;
     font-size: 16px;
     font-weight: 500;
-    color: #000;
+    color: var(--ink);
 }
 .sn-top > li > a:hover,
 .sn-top > li > a.active {
-    color: #000;
-    box-shadow: inset 0 -4px 0 var(--gold);
+    color: var(--ink);
+    box-shadow: inset 0 -4px 0 var(--accent);
 }
 .sn-panel {
     position: absolute;
@@ -1712,7 +1721,7 @@ a.card:hover h3,
     top: 100%;
     background: #fff;
     border-top: 1px solid var(--line-soft);
-    border-bottom: 4px solid var(--gold);
+    border-bottom: 1px solid var(--line-soft);
     visibility: hidden;
     opacity: 0;
     transition: opacity 0.15s, visibility 0.15s;
@@ -1739,20 +1748,20 @@ a.card:hover h3,
     margin-bottom: 8px;
     font-size: 16px;
     font-weight: 600;
-    color: var(--gold-deep);
+    color: var(--accent-ink);
 }
 .sn-cols a {
     display: block;
     padding: 6px 0;
     font-size: 15px;
     line-height: 1.5;
-    color: #000;
+    color: var(--ink);
 }
 .sn-cols a:hover,
 .sn-cols a.active {
-    color: #000;
+    color: var(--ink);
     text-decoration: underline;
-    text-decoration-color: var(--gold-deep);
+    text-decoration-color: var(--accent-ink);
     text-decoration-thickness: 2px;
     text-underline-offset: 5px;
 }
@@ -1764,7 +1773,7 @@ a.card:hover h3,
     background: none;
     font-size: 16px;
     font-weight: 600;
-    color: #000;
+    color: var(--ink);
     cursor: pointer;
 }
 @media (max-width: 960px) {
@@ -1805,7 +1814,7 @@ a.card:hover h3,
 .home-hero {
     position: relative;
     overflow: hidden;
-    background: #000;
+    background: var(--navy);
     color: #fff;
     height: clamp(640px, calc(100vh - 104px), 840px);
 }
@@ -1923,7 +1932,7 @@ a.card:hover h3,
     border-bottom: 1px solid var(--line-soft);
 }
 .band.cream .home-rows li {
-    border-color: #cdb27c;
+    border-color: #c3cad8;
 }
 .home-rows a,
 .home-rows span {
@@ -1934,14 +1943,14 @@ a.card:hover h3,
     padding: 18px 0;
     font-size: clamp(17px, 1.7vw, 22px);
     line-height: 1.35;
-    color: #000;
+    color: var(--ink);
 }
 .home-rows a:hover {
-    color: var(--gold-deep);
+    color: var(--accent-ink);
 }
 .home-rows svg {
     flex: none;
-    color: var(--gold-deep);
+    color: var(--accent-ink);
 }
 .btn.home-more {
     margin-top: 28px;
@@ -1949,7 +1958,7 @@ a.card:hover h3,
 .home-judges {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    background: #000;
+    background: var(--navy);
     color: #fff;
 }
 .home-judges img {
@@ -1980,7 +1989,7 @@ a.card:hover h3,
     margin-top: 40px;
 }
 .home-names div {
-    border-top: 4px solid var(--gold);
+    border-top: 1px solid var(--navy);
     padding-top: 16px;
 }
 .home-names h3 {
@@ -2018,13 +2027,20 @@ a.card:hover h3,
     margin-top: 32px;
     overflow-x: auto;
     padding-bottom: 12px;
-    scrollbar-color: var(--gold) var(--cream);
+    scrollbar-color: var(--navy) var(--cream);
 }
 .home-strip img {
     flex: none;
     width: auto;
     max-width: none;
     height: clamp(220px, 26vw, 360px);
+}
+.home-event {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 48px;
+    align-items: center;
+    justify-content: space-between;
 }
 .home-end .wrap {
     display: flex;
@@ -2064,9 +2080,6 @@ a.card:hover h3,
 }
 
 /* ---------- Footer ---------- */
-footer.site {
-    border-top: 6px solid var(--gold);
-}
 footer.site .brand img {
     height: 96px;
     padding: 8px;
@@ -2078,12 +2091,12 @@ footer.site .off p,
 footer.site .off .c,
 footer.site .base {
     font-size: 14px;
-    color: #d9d2c4;
+    color: #d3d9e8;
 }
 footer.site h5 {
     font-size: 15px;
     font-weight: 600;
-    color: var(--gold);
+    color: #fff;
 }
 @media (max-width: 560px) {
     footer.site .top {
@@ -2108,7 +2121,7 @@ p {
     background: none;
     border: 0;
     padding: 0;
-    color: var(--gold-deep);
+    color: var(--accent-ink);
 }
 .status-pill {
     align-self: flex-start;

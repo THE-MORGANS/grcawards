@@ -5,7 +5,7 @@
 <head>
   @include('partials.voter.head')
 
-  <link rel="stylesheet" href="{{ asset('assets/css/new_theme_design.css') }}">
+  <link rel="stylesheet" href="{{ asset('assets/css/new_theme_design.css') }}?v=2">
 </head>
 
 <body>
@@ -24,6 +24,8 @@
           Your Place →</a><a class="btn btn-ghost" href="#archive">Past Summits</a></div>
     </div>
   </header>
+
+  @include('partials.voter.next_event')
 
   <section class="band white">
     <div class="wrap">
@@ -144,19 +146,19 @@
           <h3>Themes &amp; Objectives</h3>
           <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:6px">
             <li style="font-size:14px;color:var(--ink);padding-left:16px;position:relative"><span
-                style="position:absolute;left:0;color:var(--gold-deep)">›</span> The convergence of AI, ESG and
+                style="position:absolute;left:0;color:var(--accent-ink)">›</span> The convergence of AI, ESG and
               digital compliance</li>
             <li style="font-size:14px;color:var(--ink);padding-left:16px;position:relative"><span
-                style="position:absolute;left:0;color:var(--gold-deep)">›</span> Strengthening AML/CTF frameworks and
+                style="position:absolute;left:0;color:var(--accent-ink)">›</span> Strengthening AML/CTF frameworks and
               cross-border collaboration</li>
             <li style="font-size:14px;color:var(--ink);padding-left:16px;position:relative"><span
-                style="position:absolute;left:0;color:var(--gold-deep)">›</span> Responding to cyber threats,
+                style="position:absolute;left:0;color:var(--accent-ink)">›</span> Responding to cyber threats,
               regulatory shifts and fraud risks</li>
             <li style="font-size:14px;color:var(--ink);padding-left:16px;position:relative"><span
-                style="position:absolute;left:0;color:var(--gold-deep)">›</span> Promoting a culture of compliance,
+                style="position:absolute;left:0;color:var(--accent-ink)">›</span> Promoting a culture of compliance,
               ethics and data accountability</li>
             <li style="font-size:14px;color:var(--ink);padding-left:16px;position:relative"><span
-                style="position:absolute;left:0;color:var(--gold-deep)">›</span> RegTech, FinTech, SupTech and
+                style="position:absolute;left:0;color:var(--accent-ink)">›</span> RegTech, FinTech, SupTech and
               blockchain in GRC transformation</li>
           </ul>
         </div>

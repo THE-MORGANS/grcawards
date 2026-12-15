@@ -5,30 +5,30 @@
 @section('style')
 <style>
     .jfd-wrapper { max-width: 900px; margin: 0 auto; }
-    .jfd-back { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; color: #8a5c05; margin-bottom: 14px; }
+    .jfd-back { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; color: #16224c; margin-bottom: 14px; }
 
-    .jfd-summary { background: #fff; border: 1px solid #e4ddcd; border-radius: 0; padding: 22px 26px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
-    .jfd-summary h1 { font-size: 19px; font-weight: 700; color: #1a1a1a; margin-bottom: 4px; }
-    .jfd-summary .jfd-meta { font-size: 12.5px; color: #5c5443; }
-    .jfd-region { display: inline-block; font-size: 11px; font-weight: 700;   padding: 3px 10px; border-radius: 0; background: rgba(224,181,91,0.18); color: #8a5c05; }
+    .jfd-summary { background: #fff; border: 1px solid #dde1ea; border-radius: 0; padding: 22px 26px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .jfd-summary h1 { font-size: 19px; font-weight: 700; color: #1b2030; margin-bottom: 4px; }
+    .jfd-summary .jfd-meta { font-size: 12.5px; color: #545b6e; }
+    .jfd-region { display: inline-block; font-size: 11px; font-weight: 700;   padding: 3px 10px; border-radius: 0; background: rgba(22,34,76,0.18); color: #16224c; }
 
-    .jfd-testimonial { background: #faf7f0; border: 1px solid rgba(224,181,91,.25); border-radius: 0; padding: 18px 22px; margin-bottom: 20px; }
-    .jfd-testimonial h4 { font-size: 12.5px; font-weight: 700;   color: #8a5c05; margin-bottom: 8px; }
-    .jfd-testimonial p { font-size: 14px; font-style: italic; color: #1a1a1a; margin-bottom: 6px; }
-    .jfd-testimonial .consent { font-size: 11.5px; color: #5c5443; }
+    .jfd-testimonial { background: #f7f8fb; border: 1px solid rgba(22,34,76,.25); border-radius: 0; padding: 18px 22px; margin-bottom: 20px; }
+    .jfd-testimonial h4 { font-size: 12.5px; font-weight: 700;   color: #16224c; margin-bottom: 8px; }
+    .jfd-testimonial p { font-size: 14px; font-style: italic; color: #1b2030; margin-bottom: 6px; }
+    .jfd-testimonial .consent { font-size: 11.5px; color: #545b6e; }
 
-    .jfd-section { background: #fff; border: 1px solid #e4ddcd; border-radius: 0; margin-bottom: 16px; overflow: hidden; }
-    .jfd-section-head { background: #faf7f0; border-bottom: 1px solid #e4ddcd; padding: 12px 22px; }
-    .jfd-section-head h3 { font-size: 13.5px; font-weight: 700; color: #1a1a1a; margin: 0; }
+    .jfd-section { background: #fff; border: 1px solid #dde1ea; border-radius: 0; margin-bottom: 16px; overflow: hidden; }
+    .jfd-section-head { background: #f7f8fb; border-bottom: 1px solid #dde1ea; padding: 12px 22px; }
+    .jfd-section-head h3 { font-size: 13.5px; font-weight: 700; color: #1b2030; margin: 0; }
     .jfd-section-body { padding: 4px 22px 16px; }
 
-    .jfd-q { padding: 14px 0; border-bottom: 1px solid #faf7f0; }
+    .jfd-q { padding: 14px 0; border-bottom: 1px solid #f7f8fb; }
     .jfd-q:last-child { border-bottom: none; }
-    .jfd-q-text { font-size: 12.5px; font-weight: 600; color: #5c5443; margin-bottom: 6px; }
-    .jfd-q-answer { font-size: 13.5px; color: #1a1a1a; }
-    .jfd-q-answer.empty { color: #a89f8b; font-style: italic; }
+    .jfd-q-text { font-size: 12.5px; font-weight: 600; color: #545b6e; margin-bottom: 6px; }
+    .jfd-q-answer { font-size: 13.5px; color: #1b2030; }
+    .jfd-q-answer.empty { color: #9aa5c4; font-style: italic; }
     .jfd-scale-answer { display: inline-flex; align-items: center; gap: 8px; }
-    .jfd-scale-badge { display: inline-block; font-size: 13px; font-weight: 700; color: #fff; background: #8a5c05; padding: 2px 11px; border-radius: 0; }
+    .jfd-scale-badge { display: inline-block; font-size: 13px; font-weight: 700; color: #fff; background: #16224c; padding: 2px 11px; border-radius: 0; }
 </style>
 @endsection
 

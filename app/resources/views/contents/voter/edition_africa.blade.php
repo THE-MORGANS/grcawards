@@ -5,7 +5,7 @@
 <head>
   @include('partials.voter.head')
 
-  <link rel="stylesheet" href="{{ asset('assets/css/new_theme_design.css') }}">
+  <link rel="stylesheet" href="{{ asset('assets/css/new_theme_design.css') }}?v=2">
   <link rel="stylesheet" href="{{ asset('assets/css/speakers_nairobi_2026.css') }}">
 </head>
 
@@ -597,7 +597,7 @@
 
   <section class="band navy">
     <div class="wrap center">
-      <div style="font-family:var(--sans);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:10px">
+      <div style="font-family:var(--sans);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--on-dark);margin-bottom:10px">
         Voting Has Closed</div>
       <h2 class="sec-title">Be part of THE GLOBAL PERIMETER.</h2>
       <div class="cta-row" style="justify-content:center;margin-top:22px"><a class="btn btn-gold"

@@ -14,12 +14,12 @@
         width: 100%;
         display: flex;
         flex-direction: column;
-        border: 1px solid #e4ddcd;
+        border: 1px solid #dde1ea;
         border-left: 3px solid transparent;
         transition: border-left-color .18s ease;
     }
     .category-card:hover {
-        border-left-color: #e0b55b;
+        border-left-color: #3f6fb0;
     }
     .category-card .card-body {
         flex: 1 1 auto;
@@ -30,17 +30,17 @@
         font-size: 11px;
         
         
-        color: #5c5443;
+        color: #545b6e;
         margin-bottom: 8px;
     }
     .category-card .category-title {
         font-size: 17px;
         font-weight: 700;
-        color: #1a1a1a;
+        color: #1b2030;
         margin-bottom: 10px;
     }
     .category-card .category-desc {
-        color: #5c5443;
+        color: #545b6e;
         font-size: 13.5px;
         line-height: 1.6;
         margin-bottom: 16px;
@@ -48,18 +48,18 @@
     .category-card .category-footer {
         margin-top: auto;
         padding-top: 14px;
-        border-top: 1px solid #e4ddcd;
+        border-top: 1px solid #dde1ea;
         display: flex;
         align-items: center;
         justify-content: space-between;
         font-size: 13px;
     }
     .category-card .category-sectors {
-        color: #5c5443;
+        color: #545b6e;
     }
     .category-card .view-link {
         font-weight: 600;
-        color: #8a5c05;
+        color: #16224c;
         display: inline-flex;
         align-items: center;
         gap: 3px;
@@ -86,7 +86,7 @@
                     <div class="card-body">
                         <div class="d-flex justify-content-between align-items-start">
                             <h6 class="category-eyebrow mb-0">Category</h6>
-                            <span class="badge ms-1" style="padding:4px 8px; font-size:12px; white-space:nowrap; background:rgba(224,181,91,.15); color:#8a5c05;">{{$category->award_count}} {{ Str::plural('award', $category->award_count) }}</span>
+                            <span class="badge ms-1" style="padding:4px 8px; font-size:12px; white-space:nowrap; background:rgba(22,34,76,.15); color:#16224c;">{{$category->award_count}} {{ Str::plural('award', $category->award_count) }}</span>
                         </div>
                         <h4 class="category-title">{{$category->name}}</h4>
                         <p class="category-desc">{{ \Illuminate\Support\Str::limit($category->description, 130) }}</p>

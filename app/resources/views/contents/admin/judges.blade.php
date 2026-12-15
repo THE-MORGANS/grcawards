@@ -127,7 +127,7 @@
                                         @if($judge->path_to_image)
                                             <img src="{{ asset($judge->path_to_image) }}" class="judge-profile-img">
                                         @else
-                                            <div class="bg-soft-primary d-flex align-items-center justify-content-center h-100 text-primary fw-bold" style="background: #faf7f0;">
+                                            <div class="bg-soft-primary d-flex align-items-center justify-content-center h-100 text-primary fw-bold" style="background: #f7f8fb;">
                                                 {{ substr($judge->name, 0, 1) }}
                                             </div>
                                         @endif
@@ -139,7 +139,7 @@
                                 </div>
                             </td>
                             <td>
-                                <span class="badge bg-soft-info text-info px-3 py-1" style="background: #faf7f0;">
+                                <span class="badge bg-soft-info text-info px-3 py-1" style="background: #f7f8fb;">
                                     {{ $judge->awardProgram->year ?? 'N/A' }}
                                 </span>
                             </td>

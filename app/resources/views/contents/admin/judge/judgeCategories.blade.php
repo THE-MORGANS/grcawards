@@ -7,7 +7,7 @@
     .jc-hero {
         border: none;
         border-radius: 0;
-        background: #000000;
+        background: #16224c;
         color: #fff;
         overflow: hidden;
         position: relative;
@@ -20,7 +20,7 @@
         width: 220px;
         height: 220px;
         border-radius: 0;
-        background: rgba(224,181,91,0.32);
+        background: rgba(22,34,76,0.32);
     }
     .jc-back-link {
         font-size: 12.5px;
@@ -92,7 +92,7 @@
     .jc-sector-title {
         font-size: 15px;
         font-weight: 700;
-        color: #1a1a1a;
+        color: #1b2030;
         display: flex;
         align-items: center;
         gap: 10px;
@@ -102,12 +102,12 @@
         content: '';
         width: 4px;
         height: 18px;
-        background: #8a5c05;
+        background: #16224c;
         border-radius: 0;
     }
     .jc-sector-title .badge {
-        background: rgba(224,181,91,0.18);
-        color: #8a5c05;
+        background: rgba(22,34,76,0.18);
+        color: #16224c;
         font-weight: 600;
     }
 
@@ -117,7 +117,7 @@
         width: 100%;
         display: flex;
         flex-direction: column;
-        border: 1px solid #e4ddcd;
+        border: 1px solid #dde1ea;
         border-radius: 0;
         padding: 20px;
         background: #fff;
@@ -132,7 +132,7 @@
     .jc-award-title {
         font-size: 15px;
         font-weight: 700;
-        color: #1a1a1a;
+        color: #1b2030;
         margin: 0;
         line-height: 1.35;
     }
@@ -142,14 +142,14 @@
     }
     .jc-award-desc {
         font-size: 13px;
-        color: #5c5443;
+        color: #545b6e;
         line-height: 1.6;
         margin-bottom: 14px;
     }
     .jc-read-more-btn {
         border: none;
         background: none;
-        color: #8a5c05;
+        color: #16224c;
         font-weight: 600;
         font-size: 12.5px;
         padding: 0;
@@ -162,7 +162,7 @@
     .jc-award-actions {
         margin-top: auto;
         padding-top: 14px;
-        border-top: 1px solid #e4ddcd;
+        border-top: 1px solid #dde1ea;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -189,14 +189,14 @@
     }
     .judge-pagination .page-link {
         border: none;
-        background: #e4ddcd;
+        background: #dde1ea;
         border-radius: 0;
         margin: 0 3px;
-        color: #5c5443;
+        color: #545b6e;
         font-weight: 600;
     }
     .judge-pagination .page-item.active .page-link {
-        background: #8a5c05;
+        background: #16224c;
         color: #fff;
     }
 
@@ -204,7 +204,7 @@
     .criteria-html-content h1,
     .criteria-html-content h2,
     .criteria-html-content h3 {
-        color: #1a1a1a;
+        color: #1b2030;
         font-weight: 700;
         margin-top: 1.25rem;
         margin-bottom: 0.6rem;
@@ -215,7 +215,7 @@
         margin-bottom: 1.2rem;
     }
     .criteria-html-content strong {
-        color: #8a5c05;
+        color: #16224c;
         font-weight: 700;
     }
 </style>

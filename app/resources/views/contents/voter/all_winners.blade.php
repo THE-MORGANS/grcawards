@@ -5,10 +5,10 @@
 <head>
   @include('partials.voter.head')
 
-  <link rel="stylesheet" href="{{ asset('assets/css/new_theme_design.css') }}">
-  <link rel="stylesheet" href="{{ asset('assets/css/categories_new_theme.css') }}">
-  <link rel="stylesheet" href="{{ asset('assets/css/top_nominees_new_theme.css') }}">
-  <link rel="stylesheet" href="{{ asset('assets/css/all_winners_new_theme.css') }}">
+  <link rel="stylesheet" href="{{ asset('assets/css/new_theme_design.css') }}?v=2">
+  <link rel="stylesheet" href="{{ asset('assets/css/categories_new_theme.css') }}?v=2">
+  <link rel="stylesheet" href="{{ asset('assets/css/top_nominees_new_theme.css') }}?v=2">
+  <link rel="stylesheet" href="{{ asset('assets/css/all_winners_new_theme.css') }}?v=2">
 </head>
 
 <body>
@@ -98,7 +98,7 @@
         style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
         <div>
           <h3 style="color:#fff">Want to be on this list next?</h3>
-          <p style="color:#d9d2c4;font-size:14px">See the award categories and how to enter.</p>
+          <p style="color:#d3d9e8;font-size:14px">See the award categories and how to enter.</p>
         </div>
         <a class="btn btn-gold" href="{{ route('award.categories') }}">Explore the Awards →</a>
       </div>

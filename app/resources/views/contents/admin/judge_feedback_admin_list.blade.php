@@ -6,23 +6,23 @@
 <style>
     .jf-wrapper { max-width: 1100px; }
     .jf-header { margin-bottom: 1.5rem; }
-    .jf-header h1 { font-size: 22px; font-weight: 700; color: #1a1a1a; margin-bottom: 4px; }
-    .jf-header p { color: #5c5443; font-size: 13.5px; margin: 0; }
+    .jf-header h1 { font-size: 22px; font-weight: 700; color: #1b2030; margin-bottom: 4px; }
+    .jf-header p { color: #545b6e; font-size: 13.5px; margin: 0; }
 
-    .jf-card { background: #fff; border-radius: 0; box-shadow: none; border: 1px solid #e4ddcd; }
+    .jf-card { background: #fff; border-radius: 0; box-shadow: none; border: 1px solid #dde1ea; }
     .jf-table { width: 100%; border-collapse: collapse; }
     .jf-table thead th {
-        background: #faf7f0; font-size: 11px; font-weight: 700;  
-        color: #5c5443; padding: 12px 20px; text-align: left; border-bottom: 1px solid #e4ddcd;
+        background: #f7f8fb; font-size: 11px; font-weight: 700;  
+        color: #545b6e; padding: 12px 20px; text-align: left; border-bottom: 1px solid #dde1ea;
     }
-    .jf-table tbody td { padding: 14px 20px; border-bottom: 1px solid #faf7f0; font-size: 13.5px; vertical-align: middle; }
+    .jf-table tbody td { padding: 14px 20px; border-bottom: 1px solid #f7f8fb; font-size: 13.5px; vertical-align: middle; }
     .jf-table tbody tr:last-child td { border-bottom: none; }
-    .jf-table tbody tr:hover { background: #faf7f0; }
+    .jf-table tbody tr:hover { background: #f7f8fb; }
 
-    .jf-judge { font-weight: 600; color: #1a1a1a; }
-    .jf-region { display: inline-block; font-size: 11px; font-weight: 700;   padding: 3px 10px; border-radius: 0; background: rgba(224,181,91,0.18); color: #8a5c05; }
+    .jf-judge { font-weight: 600; color: #1b2030; }
+    .jf-region { display: inline-block; font-size: 11px; font-weight: 700;   padding: 3px 10px; border-radius: 0; background: rgba(22,34,76,0.18); color: #16224c; }
     .jf-testimonial { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: #1f7a4d; font-weight: 600; }
-    .jf-empty { padding: 60px 20px; text-align: center; color: #5c5443; }
+    .jf-empty { padding: 60px 20px; text-align: center; color: #545b6e; }
     .jf-pagination { padding: 16px 20px; }
 </style>
 @endsection

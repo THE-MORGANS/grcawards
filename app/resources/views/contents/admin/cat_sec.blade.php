@@ -14,12 +14,12 @@
         width: 100%;
         display: flex;
         flex-direction: column;
-        border: 1px solid #e4ddcd;
+        border: 1px solid #dde1ea;
         border-left: 3px solid transparent;
         transition: border-left-color .18s ease;
     }
     .category-card:hover {
-        border-left-color: #8a5c05;
+        border-left-color: #16224c;
     }
     .category-card .card-body {
         flex: 1 1 auto;
@@ -30,17 +30,17 @@
         font-size: 11px;
         
         
-        color: #5c5443;
+        color: #545b6e;
         margin-bottom: 8px;
     }
     .category-card .category-title {
         font-size: 17px;
         font-weight: 700;
-        color: #1a1a1a;
+        color: #1b2030;
         margin-bottom: 10px;
     }
     .category-card .category-desc {
-        color: #5c5443;
+        color: #545b6e;
         font-size: 13.5px;
         line-height: 1.6;
         margin-bottom: 16px;
@@ -48,18 +48,18 @@
     .category-card .category-footer {
         margin-top: auto;
         padding-top: 14px;
-        border-top: 1px solid #e4ddcd;
+        border-top: 1px solid #dde1ea;
         display: flex;
         align-items: center;
         justify-content: space-between;
         font-size: 13px;
     }
     .category-card .category-sectors {
-        color: #5c5443;
+        color: #545b6e;
     }
     .category-card .view-link {
         font-weight: 600;
-        color: #8a5c05;
+        color: #16224c;
         display: inline-flex;
         align-items: center;
         gap: 3px;

@@ -17,7 +17,7 @@
                             <a href="{{route('admin.load_judge_category_page',request()->segment(3))}}" class="nom-back-link">
                                 <i class="mdi mdi-arrow-left"></i> Return to Judging
                             </a>
-                            <h2 class="nom-title">Nominees for <span style="color:#ead3aa">{{ $awards[0]->awards->name }} Awards</span></h2>
+                            <h2 class="nom-title">Nominees for <span style="color:#c5cfe8">{{ $awards[0]->awards->name }} Awards</span></h2>
                             <p class="nom-subtitle">Judges Voting System &middot; Award Year: {{$currentYear?->year ?? 'N/A'}}</p>
                         </div>
                         <div class="col-lg-4">

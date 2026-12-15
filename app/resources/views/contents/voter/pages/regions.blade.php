@@ -15,7 +15,7 @@
         <a class="card" href="{{ route('regions.show', $region['key']) }}">
           <h3>{{ $region['label'] }}</h3>
           <p>{{ $coverage[$region['key']] ?? '' }}</p>
-          <p style="margin-top:12px;font-weight:600;color:var(--gold-deep)">Explore this edition →</p>
+          <p style="margin-top:12px;font-weight:600;color:var(--accent-ink)">Explore this edition →</p>
         </a>
       @endforeach
     </div>

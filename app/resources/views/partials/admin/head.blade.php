@@ -11,4 +11,4 @@
 @yield('style')
 
 {{-- Last, so it can restyle the template and the page styles above. --}}
-<link href="{{ asset('assets/css/admin_theme.css') }}?v=1" rel="stylesheet">
+<link href="{{ asset('assets/css/admin_theme.css') }}?v=2" rel="stylesheet">

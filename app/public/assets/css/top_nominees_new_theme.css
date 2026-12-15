@@ -17,7 +17,7 @@
     font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: var(--ink);
 }
 .top3-item:last-child { border-bottom: none; }
-.top3-item .dot { flex: none; width: 6px; height: 6px; border-radius: 0; background: var(--gold); }
+.top3-item .dot { flex: none; width: 6px; height: 6px; border-radius: 0; background: var(--accent); }
 .top3-empty { font-size: 13px; color: var(--muted); font-style: italic; margin-top: 10px; }
 .top3-empty.top3-withheld { color: #b02a2a; font-weight: 600; font-style: normal; }
 
@@ -30,7 +30,7 @@
     padding: 10px 4px; margin-bottom: -1px; cursor: pointer; transition: color .2s, border-color .2s;
 }
 .tn-region-tab:hover { color: var(--navy); }
-.tn-region-tab.active { color: var(--crimson); border-bottom-color: var(--gold); }
+.tn-region-tab.active { color: var(--crimson); border-bottom-color: var(--accent); }
 
 .tn-region-panel { display: none; }
 .tn-region-panel.active { display: block; }

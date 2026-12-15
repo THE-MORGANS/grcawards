@@ -8,7 +8,7 @@
     .vs-wrapper { padding: 1.5rem 0 2rem;  }
 
     .vs-hero {
-        background: #000000;
+        background: #16224c;
         border-radius: 0;
         padding: 2.25rem 2.5rem;
         margin-bottom: 1.75rem;
@@ -51,22 +51,22 @@
     .vs-export-btn-pdf { background: #b3261e; color: #fff; }
     .vs-export-btn-pdf:hover { color: #fff; }
 
-    .vs-region-tabs { display: inline-flex; gap: .3rem; background: #fff; border: 1px solid #e4ddcd; border-radius: 0; padding: .3rem; margin-bottom: 1.25rem; box-shadow: none; }
+    .vs-region-tabs { display: inline-flex; gap: .3rem; background: #fff; border: 1px solid #dde1ea; border-radius: 0; padding: .3rem; margin-bottom: 1.25rem; box-shadow: none; }
     .vs-region-tab {
-        border: none; background: transparent; color: #5c5443; font-size: .82rem; font-weight: 700;
+        border: none; background: transparent; color: #545b6e; font-size: .82rem; font-weight: 700;
         padding: .5rem 1.3rem; border-radius: 0; text-decoration: none; transition: all .15s ease;
         cursor: pointer; display: inline-flex; align-items: center; gap: .4rem;
     }
-    .vs-region-tab:hover { background: #f7f4ed; color: #1a1a1a; text-decoration: none; }
-    .vs-region-tab.active { background: #000000; color: #fff; box-shadow: none; }
+    .vs-region-tab:hover { background: #f4f6f9; color: #1b2030; text-decoration: none; }
+    .vs-region-tab.active { background: #16224c; color: #fff; box-shadow: none; }
     .vs-region-tab.active:hover { color: #fff; }
 
-    .vs-region-empty { background: #fff; border: 1px solid #e4ddcd; border-radius: 0; padding: 3rem 1.5rem; text-align: center; color: #5c5443; margin-bottom: 1.75rem; }
+    .vs-region-empty { background: #fff; border: 1px solid #dde1ea; border-radius: 0; padding: 3rem 1.5rem; text-align: center; color: #545b6e; margin-bottom: 1.75rem; }
     .vs-region-empty i { font-size: 2.2rem; display: block; margin-bottom: .6rem; opacity: .5; }
 
     .vs-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.1rem; margin-bottom: 1.75rem; }
     .vs-kpi {
-        background: #fff; border: 1px solid #e4ddcd; border-radius: 0; padding: 1.4rem 1.5rem;
+        background: #fff; border: 1px solid #dde1ea; border-radius: 0; padding: 1.4rem 1.5rem;
         box-shadow: none; transition: transform .2s, box-shadow .2s;
         display: flex; align-items: center; gap: 1rem;
     }
@@ -75,21 +75,21 @@
         width: 50px; height: 50px; min-width: 50px; border-radius: 0; display: flex; align-items: center;
         justify-content: center; font-size: 1.35rem; color: #fff;
     }
-    .vs-kpi-nominees { background: #000000; }
-    .vs-kpi-voters { background: #000000; }
-    .vs-kpi-public { background: #000000; }
-    .vs-kpi-judges { background: #000000; }
-    .vs-kpi-jvotes { background: #e0b55b; }
-    .vs-kpi-label { color: #5c5443; font-size: .76rem; font-weight: 700;   margin-bottom: .2rem; }
-    .vs-kpi-value { color: #1a1a1a; font-size: 1.65rem; font-weight: 800; line-height: 1; }
-    .vs-kpi-sub { color: #5c5443; font-size: .72rem; font-weight: 600; margin-top: .3rem; }
+    .vs-kpi-nominees { background: #16224c; }
+    .vs-kpi-voters { background: #16224c; }
+    .vs-kpi-public { background: #16224c; }
+    .vs-kpi-judges { background: #16224c; }
+    .vs-kpi-jvotes { background: #3f6fb0; }
+    .vs-kpi-label { color: #545b6e; font-size: .76rem; font-weight: 700;   margin-bottom: .2rem; }
+    .vs-kpi-value { color: #1b2030; font-size: 1.65rem; font-weight: 800; line-height: 1; }
+    .vs-kpi-sub { color: #545b6e; font-size: .72rem; font-weight: 600; margin-top: .3rem; }
 
     .vs-card {
-        background: #fff; border: 1px solid #e4ddcd; border-radius: 0; padding: 1.6rem 1.75rem;
+        background: #fff; border: 1px solid #dde1ea; border-radius: 0; padding: 1.6rem 1.75rem;
         box-shadow: none; height: 100%;
     }
-    .vs-card-title { font-size: 1.05rem; font-weight: 700; color: #1a1a1a; margin-bottom: .2rem; }
-    .vs-card-desc { font-size: .8rem; color: #5c5443; margin-bottom: 1.1rem; }
+    .vs-card-title { font-size: 1.05rem; font-weight: 700; color: #1b2030; margin-bottom: .2rem; }
+    .vs-card-desc { font-size: .8rem; color: #545b6e; margin-bottom: 1.1rem; }
 
     .vs-row { display: grid; gap: 1.5rem; margin-bottom: 1.5rem; }
     .vs-row-trend { grid-template-columns: 1.65fr 1fr; }
@@ -97,51 +97,51 @@
     @media (max-width: 992px) { .vs-row-trend, .vs-row-formula { grid-template-columns: 1fr; } }
 
     .vs-window-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; height: 100%; align-content: center; }
-    .vs-window-stat { background: #faf7f0; border-radius: 0; padding: 1rem 1.1rem; }
-    .vs-window-lbl { color: #5c5443; font-size: .72rem; font-weight: 700;   margin-bottom: .3rem; }
-    .vs-window-val { color: #1a1a1a; font-size: 1.25rem; font-weight: 800; }
+    .vs-window-stat { background: #f7f8fb; border-radius: 0; padding: 1rem 1.1rem; }
+    .vs-window-lbl { color: #545b6e; font-size: .72rem; font-weight: 700;   margin-bottom: .3rem; }
+    .vs-window-val { color: #1b2030; font-size: 1.25rem; font-weight: 800; }
 
     .vs-gauge-pair { display: flex; flex-direction: column; gap: 1.25rem; height: 100%; justify-content: center; }
     .vs-gauge-item { display: flex; align-items: center; gap: 1rem; }
     .vs-gauge-chart { width: 110px; min-width: 110px; }
-    .vs-gauge-info .vs-gauge-num { font-size: 1.4rem; font-weight: 800; color: #1a1a1a; }
-    .vs-gauge-info .vs-gauge-lbl { font-size: .78rem; color: #5c5443; font-weight: 600; }
+    .vs-gauge-info .vs-gauge-num { font-size: 1.4rem; font-weight: 800; color: #1b2030; }
+    .vs-gauge-info .vs-gauge-lbl { font-size: .78rem; color: #545b6e; font-weight: 600; }
     .vs-gauge-info .vs-gauge-frac { font-size: .72rem; color: #b6bccb; margin-top: 2px; }
 
     /* Calculation explainer */
     .vs-formula-visual { display: flex; align-items: center; height: 34px; border-radius: 0; overflow: hidden; margin-bottom: 1.1rem; }
     .vs-formula-seg { display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: .78rem; height: 100%; }
-    .vs-formula-judges { background: #000000; width: 75%; }
-    .vs-formula-public { background: #e0b55b; width: 25%; }
+    .vs-formula-judges { background: #16224c; width: 75%; }
+    .vs-formula-public { background: #3f6fb0; width: 25%; }
     .vs-formula-steps { list-style: none; margin: 0; padding: 0; }
-    .vs-formula-steps li { display: flex; gap: .75rem; padding: .6rem 0; border-bottom: 1px dashed #e4ddcd; font-size: .84rem; color: #5c5443; }
+    .vs-formula-steps li { display: flex; gap: .75rem; padding: .6rem 0; border-bottom: 1px dashed #dde1ea; font-size: .84rem; color: #545b6e; }
     .vs-formula-steps li:last-child { border-bottom: none; }
-    .vs-formula-steps b { color: #1a1a1a; }
+    .vs-formula-steps b { color: #1b2030; }
     .vs-formula-dot { width: 10px; height: 10px; border-radius: 0; margin-top: 5px; flex-shrink: 0; }
     .vs-formula-note {
-        margin-top: 1rem; background: #faf7f0; border-radius: 0; padding: .8rem 1rem;
-        font-size: .78rem; color: #5c5443; display: flex; gap: .6rem; align-items: flex-start;
+        margin-top: 1rem; background: #f7f8fb; border-radius: 0; padding: .8rem 1rem;
+        font-size: .78rem; color: #545b6e; display: flex; gap: .6rem; align-items: flex-start;
     }
-    .vs-formula-note i { color: #8a5c05; font-size: 1rem; }
+    .vs-formula-note i { color: #16224c; font-size: 1rem; }
 
     /* Category table */
-    .vs-table-wrap { background: #fff; border: 1px solid #e4ddcd; border-radius: 0; padding: 1.6rem 1.75rem; box-shadow: none; }
+    .vs-table-wrap { background: #fff; border: 1px solid #dde1ea; border-radius: 0; padding: 1.6rem 1.75rem; box-shadow: none; }
     .vs-cat-table { width: 100%; border-collapse: collapse; }
     .vs-cat-table thead th {
         text-align: left; font-size: .72rem; font-weight: 700;  
-        color: #5c5443; padding: .8rem 1rem; border-bottom: 2px solid #e4ddcd;
+        color: #545b6e; padding: .8rem 1rem; border-bottom: 2px solid #dde1ea;
     }
-    .vs-cat-table tbody td { padding: 1rem; border-bottom: 1px solid #e4ddcd; font-size: .86rem; color: #1a1a1a; vertical-align: middle; }
+    .vs-cat-table tbody td { padding: 1rem; border-bottom: 1px solid #dde1ea; font-size: .86rem; color: #1b2030; vertical-align: middle; }
     .vs-cat-table tbody tr:last-child td { border-bottom: none; }
-    .vs-cat-table tbody tr:hover td { background: #faf7f0; }
-    .vs-cat-name { font-weight: 700; color: #1a1a1a; }
-    .vs-share-bar-track { background: #e4ddcd; border-radius: 0; height: 7px; width: 100%; min-width: 90px; overflow: hidden; }
-    .vs-share-bar-fill { height: 100%; border-radius: 0; background: #e0b55b; }
-    .vs-empty { text-align: center; padding: 3rem 1rem; color: #5c5443; }
+    .vs-cat-table tbody tr:hover td { background: #f7f8fb; }
+    .vs-cat-name { font-weight: 700; color: #1b2030; }
+    .vs-share-bar-track { background: #dde1ea; border-radius: 0; height: 7px; width: 100%; min-width: 90px; overflow: hidden; }
+    .vs-share-bar-fill { height: 100%; border-radius: 0; background: #3f6fb0; }
+    .vs-empty { text-align: center; padding: 3rem 1rem; color: #545b6e; }
     .vs-empty i { font-size: 2.2rem; display: block; margin-bottom: .6rem; opacity: .5; }
 
     /* Demotion activity */
-    .vs-demotion-reason { color: #5c5443; max-width: 320px; display: block; }
+    .vs-demotion-reason { color: #545b6e; max-width: 320px; display: block; }
 </style>
 @endsection
 
@@ -317,7 +317,7 @@
                     <span><b>Public vote share (25%)</b> &mdash; a nominee's share of all public votes cast within their award (their votes &divide; total votes in that award &times; 100).</span>
                 </li>
                 <li>
-                    <span class="vs-formula-dot" style="background:#8a5c05"></span>
+                    <span class="vs-formula-dot" style="background:#16224c"></span>
                     <span><b>Overall score</b> = (Judges % &times; 0.75) + (Public % &times; 0.25). Nominees are ranked highest to lowest within each award.</span>
                 </li>
             </ul>
@@ -431,8 +431,8 @@
             xaxis: { categories: catLabels, labels: { style: { fontSize: '11px' } } },
             legend: { show: false },
             dataLabels: { enabled: true, style: { fontSize: '11px' } },
-            colors: ['#8a5c05', '#8a5c05', '#b3261e', '#1f7a4d', '#e0b55b', '#a18cd1', '#e0b55b', '#8a5c05'],
-            grid: { borderColor: '#e4ddcd', strokeDashArray: 4 },
+            colors: ['#16224c'],
+            grid: { borderColor: '#dde1ea', strokeDashArray: 4 },
             tooltip: { theme: 'light' },
         }).render();
 
@@ -444,7 +444,7 @@
                 plotOptions: {
                     radialBar: {
                         hollow: { size: '55%' },
-                        track: { background: '#e4ddcd' },
+                        track: { background: '#dde1ea' },
                         dataLabels: {
                             name: { show: false },
                             value: { show: true, fontSize: '13px', fontWeight: 700, offsetY: 6 }
@@ -455,7 +455,7 @@
         }
 
         gauge('#vs-judges-gauge', {{ $judgingCoverage }}, '#1f7a4d');
-        gauge('#vs-voters-gauge', {{ $voterTurnout }}, '#8a5c05');
+        gauge('#vs-voters-gauge', {{ $voterTurnout }}, '#16224c');
     })();
 </script>
 @endsection

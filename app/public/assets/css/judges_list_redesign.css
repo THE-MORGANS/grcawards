@@ -1,8 +1,8 @@
 :root {
-    --primary-gradient: #000000;
-    --secondary-gradient: #000000;
-    --accent-gradient: #000000;
-    --success-gradient: #000000;
+    --primary-gradient: #16224c;
+    --secondary-gradient: #16224c;
+    --accent-gradient: #16224c;
+    --success-gradient: #16224c;
     
     --glass-bg: rgba(255, 255, 255, 0.7);
     --glass-border: rgba(255, 255, 255, 0.4);
@@ -91,7 +91,7 @@
 .card-title-modern {
     font-size: 1.25rem;
     font-weight: 700;
-    color: #1a1a1a;
+    color: #1b2030;
     margin-bottom: 1.5rem;
     display: flex;
     align-items: center;
@@ -99,7 +99,7 @@
 }
 
 .card-title-modern i {
-    color: #8a5c05;
+    color: #16224c;
 }
 
 /* Form Styling */
@@ -109,13 +109,13 @@
 
 .form-label-modern {
     font-weight: 600;
-    color: #5c5443;
+    color: #545b6e;
     font-size: 0.875rem;
     margin-bottom: 0.5rem;
 }
 
 .form-control-modern {
-    border: 2px solid #e4ddcd;
+    border: 2px solid #dde1ea;
     border-radius: 0;
     padding: 0.75rem 1rem;
     transition: all 0.2s;
@@ -123,7 +123,7 @@
 }
 
 .form-control-modern:focus {
-    border-color: #8a5c05;
+    border-color: #16224c;
     box-shadow: none;
 }
 
@@ -156,7 +156,7 @@
     background: transparent;
     border: none;
     padding: 1rem;
-    color: #5c5443;
+    color: #545b6e;
     font-size: 0.75rem;
     font-weight: 700;
     
@@ -177,18 +177,18 @@
 .judges-table td {
     padding: 1.25rem 1rem;
     vertical-align: middle;
-    border-top: 1px solid #e4ddcd;
-    border-bottom: 1px solid #e4ddcd;
+    border-top: 1px solid #dde1ea;
+    border-bottom: 1px solid #dde1ea;
 }
 
 .judges-table td:first-child {
-    border-left: 1px solid #e4ddcd;
+    border-left: 1px solid #dde1ea;
     border-top-left-radius: 12px;
     border-bottom-left-radius: 12px;
 }
 
 .judges-table td:last-child {
-    border-right: 1px solid #e4ddcd;
+    border-right: 1px solid #dde1ea;
     border-top-right-radius: 12px;
     border-bottom-right-radius: 12px;
 }
@@ -211,18 +211,18 @@
 
 .judge-name {
     font-weight: 700;
-    color: #1a1a1a;
+    color: #1b2030;
     margin-bottom: 0.125rem;
 }
 
 .judge-email-cell {
-    color: #5c5443;
+    color: #545b6e;
     font-size: 0.85rem;
 }
 
 .votes-badge-pill {
-    background: #faf7f0;
-    color: #8a5c05;
+    background: #f7f8fb;
+    color: #16224c;
     padding: 0.35rem 0.75rem;
     border-radius: 0;
     font-weight: 600;
@@ -240,9 +240,9 @@
     align-items: center;
     justify-content: center;
     transition: all 0.2s;
-    background: #faf7f0;
-    color: #5c5443;
-    border: 1px solid #e4ddcd;
+    background: #f7f8fb;
+    color: #545b6e;
+    border: 1px solid #dde1ea;
 }
 
 .action-btn:hover {
@@ -250,13 +250,13 @@
     
 }
 
-.btn-edit:hover { color: #8a5c05; border-color: #8a5c05; }
+.btn-edit:hover { color: #16224c; border-color: #16224c; }
 .btn-delete:hover { color: #b3261e; border-color: #b3261e; }
 
 /* Image Preview */
 #imagePreview {
     border-radius: 0;
-    border: 2px dashed #e4ddcd;
+    border: 2px dashed #dde1ea;
     padding: 5px;
     margin-top: 15px;
 }
@@ -270,7 +270,7 @@
 }
 
 .modal-header-modern {
-    border-bottom: 1px solid #e4ddcd;
+    border-bottom: 1px solid #dde1ea;
     padding: 1.5rem;
 }
 

@@ -8,7 +8,7 @@
     .sa-header-card {
         border: none;
         border-radius: 0;
-        background: #000000;
+        background: #16224c;
         color: #fff;
         overflow: hidden;
         position: relative;
@@ -21,7 +21,7 @@
         width: 220px;
         height: 220px;
         border-radius: 0;
-        background: rgba(224,181,91,.18);
+        background: rgba(22,34,76,.18);
     }
     .sa-back-link { font-size: 12.5px; color: rgba(255,255,255,.65); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 12px; transition: color .15s ease; }
     .sa-back-link:hover { color: #fff; }
@@ -31,22 +31,22 @@
     .sa-stat { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 0; padding: 12px 18px; min-width: 110px; text-align: center; }
     .sa-stat .val { font-size: 22px; font-weight: 700; line-height: 1; color: #fff; }
     .sa-stat .lbl { font-size: 10.5px;   color: rgba(255,255,255,.55); margin-top: 4px; }
-    .sa-stat.is-accent .val { color: #e0b55b; }
+    .sa-stat.is-accent .val { color: #fff; }
 
     .sa-sector-tabs { border: none; gap: 8px; flex-wrap: wrap; }
-    .sa-sector-tabs .nav-link { border-radius: 0 !important; padding: 9px 18px; font-size: 13px; font-weight: 600; color: #5c5443; background: #e4ddcd; border: 1px solid transparent; display: flex; align-items: center; gap: 8px; transition: all .15s ease; }
-    .sa-sector-tabs .nav-link .badge { background: rgba(108,117,125,.15); color: #5c5443; font-weight: 700; }
-    .sa-sector-tabs .nav-link.active { background: #e0b55b; color: #000; }
+    .sa-sector-tabs .nav-link { border-radius: 0 !important; padding: 9px 18px; font-size: 13px; font-weight: 600; color: #545b6e; background: #dde1ea; border: 1px solid transparent; display: flex; align-items: center; gap: 8px; transition: all .15s ease; }
+    .sa-sector-tabs .nav-link .badge { background: rgba(108,117,125,.15); color: #545b6e; font-weight: 700; }
+    .sa-sector-tabs .nav-link.active { background: #16224c; color: #fff; }
     .sa-sector-tabs .nav-link.active .badge { background: rgba(255,255,255,.25); color: #fff; }
-    .sa-sector-tabs .nav-link:not(.active):hover { background: #ead3aa; color: #1a1a1a; }
+    .sa-sector-tabs .nav-link:not(.active):hover { background: #c5cfe8; color: #1b2030; }
 
-    .award-card { height: 100%; width: 100%; display: flex; flex-direction: column; border: 1px solid #e4ddcd; border-radius: 0; padding: 20px; background: #fff; }
+    .award-card { height: 100%; width: 100%; display: flex; flex-direction: column; border: 1px solid #dde1ea; border-radius: 0; padding: 20px; background: #fff; }
     .award-card-header { text-align: center; margin: 4px 0 18px; }
-    .award-card-title { font-size: 15.5px; font-weight: 700; color: #1a1a1a; margin: 0; line-height: 1.35; }
+    .award-card-title { font-size: 15.5px; font-weight: 700; color: #1b2030; margin: 0; line-height: 1.35; }
     .award-card-actions { margin-bottom: 14px; }
     .award-card-actions .btn { border-radius: 0; font-size: 12px; }
-    .award-card-actions .btn-gold { background: #e0b55b; border-color: #e0b55b; color: #000; }
-    .award-card-actions .btn-gold:hover { background: #8a5c05; border-color: #8a5c05; color: #fff; }
+    .award-card-actions .btn-gold { background: #16224c; border-color: #16224c; color: #fff; }
+    .award-card-actions .btn-gold:hover { background: #16224c; border-color: #16224c; color: #fff; }
 
 </style>
 @endsection

@@ -8,7 +8,7 @@
     .wn-header-card {
         border: none;
         border-radius: 0;
-        background: #000000;
+        background: #16224c;
         color: #fff;
         overflow: hidden;
         position: relative;
@@ -22,7 +22,7 @@
         width: 260px;
         height: 260px;
         border-radius: 0;
-        background: rgba(224,181,91,.14);
+        background: rgba(22,34,76,.14);
     }
     .wn-header-card::after {
         content: '';
@@ -32,19 +32,19 @@
         width: 260px;
         height: 260px;
         border-radius: 0;
-        background: rgba(224,181,91,.10);
+        background: rgba(22,34,76,.10);
     }
     .wn-back-link { position: relative; z-index: 2; font-size: 12.5px; color: rgba(255,255,255,.6); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 14px; }
     .wn-back-link:hover { color: #fff; }
-    .wn-breadcrumb { position: relative; z-index: 2; font-size: 11px;   color: #d9b64d; margin-bottom: 8px; }
+    .wn-breadcrumb { position: relative; z-index: 2; font-size: 11px;   color: #c5cfe8; margin-bottom: 8px; }
     .wn-eyebrow { position: relative; z-index: 2; font-size: 11px;   color: rgba(255,255,255,.45); margin-bottom: 6px; }
     .wn-title { position: relative; z-index: 2; font-size: 26px; font-weight: 700; margin-bottom: 4px; text-wrap: balance; }
     .wn-sub { position: relative; z-index: 2; font-size: 12.5px; color: rgba(255,255,255,.55); }
     .wn-export-row { position: relative; z-index: 2; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
     .wn-btn { border-radius: 0; font-size: 12.5px; font-weight: 600; padding: 8px 18px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.08); color: #fff; transition: background .15s ease; }
     .wn-btn:hover { background: rgba(255,255,255,.16); color: #fff; }
-    .wn-btn.wn-btn-gold { background: #e0b55b; border-color: transparent; color: #1a1a1a; }
-    .wn-btn.wn-btn-gold:hover { filter: brightness(1.08); color: #1a1a1a; }
+    .wn-btn.wn-btn-gold { background: #fff; border-color: transparent; color: #1b2030; }
+    .wn-btn.wn-btn-gold:hover { filter: brightness(1.08); color: #1b2030; }
 </style>
 @endsection
 

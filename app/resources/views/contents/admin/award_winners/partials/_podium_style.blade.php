@@ -2,7 +2,7 @@
     /* Podium */
     .wn-podium-wrap {
         background: #fff;
-        border: 1px solid #e4ddcd;
+        border: 1px solid #dde1ea;
         border-radius: 0;
         padding: 40px 24px 0;
         margin-top: 22px;
@@ -13,8 +13,7 @@
         content: '';
         position: absolute;
         top: 0; left: 0; right: 0;
-        height: 4px;
-        background: #e0b55b;
+        height: 0;
     }
     .wn-podium { display: flex; align-items: flex-end; justify-content: center; gap: 18px; max-width: 720px; margin: 0 auto; }
     .wn-pod-col { flex: 1 1 0; max-width: 220px; display: flex; flex-direction: column; align-items: center; }
@@ -28,17 +27,17 @@
     .wn-pod-3 .wn-pod-medal { background: #a8730d; }
     .wn-pod-crown { color: #e0b55b; font-size: 22px; margin-bottom: 2px; }
 
-    .wn-pod-name { font-size: 14px; font-weight: 700; color: #1a1a1a; text-align: center; line-height: 1.3; margin-bottom: 4px; text-wrap: balance; min-height: 36px; display: flex; align-items: center; }
+    .wn-pod-name { font-size: 14px; font-weight: 700; color: #1b2030; text-align: center; line-height: 1.3; margin-bottom: 4px; text-wrap: balance; min-height: 36px; display: flex; align-items: center; }
     .wn-pod-1 .wn-pod-name { font-size: 15.5px; }
-    .wn-pod-score { font-size: 22px; font-weight: 800; color: #8a5c05; line-height: 1; font-variant-numeric: tabular-nums; }
-    .wn-pod-1 .wn-pod-score { font-size: 28px; color: #8a5c05; }
-    .wn-pod-score-lbl { font-size: 9.5px;   color: #5c5443; margin: 3px 0 12px; }
+    .wn-pod-score { font-size: 22px; font-weight: 800; color: #16224c; line-height: 1; font-variant-numeric: tabular-nums; }
+    .wn-pod-1 .wn-pod-score { font-size: 28px; color: #16224c; }
+    .wn-pod-score-lbl { font-size: 9.5px;   color: #545b6e; margin: 3px 0 12px; }
 
     .wn-pod-stand { width: 100%; border-radius: 0; display: flex; align-items: flex-start; justify-content: center; padding-top: 10px; font-size: 26px; font-weight: 800; color: rgba(255,255,255,.85); }
     .wn-pod-1 .wn-pod-stand { height: 130px; background: #e0b55b; }
     .wn-pod-2 .wn-pod-stand { height: 95px; background: #a9a49a; }
     .wn-pod-3 .wn-pod-stand { height: 72px; background: #a8730d; }
-    .wn-pod-empty { flex: 1 1 0; max-width: 220px; text-align: center; color: #a89f8b; font-size: 12.5px; font-style: italic; padding-bottom: 40px; }
+    .wn-pod-empty { flex: 1 1 0; max-width: 220px; text-align: center; color: #9aa5c4; font-size: 12.5px; font-style: italic; padding-bottom: 40px; }
 
     /* Compact variant — used when several podiums sit on one page (sectors/awards view) */
     .wn-podium-wrap.is-compact { padding: 26px 16px 0; margin-top: 16px; }
@@ -58,29 +57,29 @@
     /* Breakdown cards */
     .wn-breakdown { margin-top: 26px; }
     .wn-breakdown.is-compact { margin-top: 16px; }
-    .wn-bd-card { border: 1px solid #e4ddcd; border-radius: 0; padding: 18px 18px 16px; background: #fff; height: 100%; }
+    .wn-bd-card { border: 1px solid #dde1ea; border-radius: 0; padding: 18px 18px 16px; background: #fff; height: 100%; }
     .is-compact .wn-bd-card { padding: 13px 14px 12px; }
     .wn-bd-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
     .is-compact .wn-bd-head { margin-bottom: 9px; }
     .wn-bd-rank { flex-shrink: 0; width: 28px; height: 28px; border-radius: 0; display: flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 700; color: #fff; }
     .is-compact .wn-bd-rank { width: 22px; height: 22px; font-size: 11px; }
     .wn-bd-rank.r1 { background: #e0b55b; }
-    .wn-bd-rank.r2 { background: #5c5443; }
+    .wn-bd-rank.r2 { background: #545b6e; }
     .wn-bd-rank.r3 { background: #b0691f; }
-    .wn-bd-name { font-size: 13.5px; font-weight: 700; color: #1a1a1a; line-height: 1.3; }
+    .wn-bd-name { font-size: 13.5px; font-weight: 700; color: #1b2030; line-height: 1.3; }
     .is-compact .wn-bd-name { font-size: 12px; }
-    .wn-bd-row { display: flex; align-items: center; justify-content: space-between; font-size: 12px; padding: 7px 0; border-bottom: 1px dashed #e4ddcd; }
+    .wn-bd-row { display: flex; align-items: center; justify-content: space-between; font-size: 12px; padding: 7px 0; border-bottom: 1px dashed #dde1ea; }
     .is-compact .wn-bd-row { font-size: 11px; padding: 5px 0; }
     .wn-bd-row:last-of-type { border-bottom: none; }
-    .wn-bd-row .lbl { color: #5c5443; }
-    .wn-bd-row .expr { font-variant-numeric: tabular-nums; color: #1a1a1a; font-weight: 600; }
-    .wn-bd-total { margin-top: 10px; padding-top: 10px; border-top: 2px solid #ead3aa; display: flex; align-items: center; justify-content: space-between; }
+    .wn-bd-row .lbl { color: #545b6e; }
+    .wn-bd-row .expr { font-variant-numeric: tabular-nums; color: #1b2030; font-weight: 600; }
+    .wn-bd-total { margin-top: 10px; padding-top: 10px; border-top: 2px solid #dde1ea; display: flex; align-items: center; justify-content: space-between; }
     .is-compact .wn-bd-total { margin-top: 7px; padding-top: 7px; }
-    .wn-bd-total .lbl { font-size: 11.5px; font-weight: 700;   color: #8a5c05; }
-    .wn-bd-total .val { font-size: 19px; font-weight: 800; color: #8a5c05; font-variant-numeric: tabular-nums; }
+    .wn-bd-total .lbl { font-size: 11.5px; font-weight: 700;   color: #16224c; }
+    .wn-bd-total .val { font-size: 19px; font-weight: 800; color: #16224c; font-variant-numeric: tabular-nums; }
     .is-compact .wn-bd-total .val { font-size: 16px; }
 
-    .wn-capture { background: #faf7f0; border-radius: 0; padding: 1px; }
+    .wn-capture { background: #f7f8fb; border-radius: 0; padding: 1px; }
 
     /* Inside an award-card (sector overview list), the podium is already
        nested in a bordered white card — its own card chrome (border,
@@ -101,9 +100,9 @@
     .wn-mini-export {
         display: inline-flex; align-items: center; gap: 5px;
         margin-top: 12px; background: none; border: none; padding: 0;
-        font-size: 11.5px; font-weight: 600; color: #8a5c05;
+        font-size: 11.5px; font-weight: 600; color: #16224c;
     }
-    .wn-mini-export:hover { color: #8a5c05; text-decoration: underline; }
+    .wn-mini-export:hover { color: #16224c; text-decoration: underline; }
 
     @media print {
         .side-nav, .navbar-custom, .footer, .wn-export-row, .wn-mini-export { display: none !important; }
@@ -125,21 +124,21 @@
 
     .wn-withheld-banner {
         display: flex; align-items: flex-start; gap: 10px;
-        background: #faf7f0; border: 1px solid rgba(224,181,91,.3); color: #8a5c05;
+        background: #f7f8fb; border: 1px solid rgba(22,34,76,.3); color: #16224c;
         border-radius: 0; padding: 12px 16px; margin-bottom: 16px; font-size: 13px;
     }
     .wn-withheld-banner.is-compact { padding: 8px 12px; margin-bottom: 10px; font-size: 12px; }
     .wn-withheld-banner i { font-size: 18px; margin-top: 1px; flex-shrink: 0; }
     .wn-withheld-banner strong { display: block; margin-bottom: 2px; }
-    .wn-withheld-banner span { color: #8a5c05; }
+    .wn-withheld-banner span { color: #16224c; }
 
-    .wn-demotion-history { margin-top: 26px; border-top: 1px solid #e4ddcd; padding-top: 18px; }
-    .wn-demotion-history h6 { font-size: 11px; font-weight: 700;   color: #5c5443; margin-bottom: 12px; }
-    .wn-demotion-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px dashed #e4ddcd; }
+    .wn-demotion-history { margin-top: 26px; border-top: 1px solid #dde1ea; padding-top: 18px; }
+    .wn-demotion-history h6 { font-size: 11px; font-weight: 700;   color: #545b6e; margin-bottom: 12px; }
+    .wn-demotion-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px dashed #dde1ea; }
     .wn-demotion-row:last-child { border-bottom: none; }
-    .wn-demotion-row .nm { font-size: 12.5px; font-weight: 700; color: #1a1a1a; }
-    .wn-demotion-row .meta { font-size: 11px; color: #5c5443; margin: 2px 0 4px; }
-    .wn-demotion-row .reason { font-size: 12px; color: #5c5443; }
+    .wn-demotion-row .nm { font-size: 12.5px; font-weight: 700; color: #1b2030; }
+    .wn-demotion-row .meta { font-size: 11px; color: #545b6e; margin: 2px 0 4px; }
+    .wn-demotion-row .reason { font-size: 12px; color: #545b6e; }
 
     @media print {
         .wn-demote-trigger, .wn-demotion-history form { display: none !important; }

@@ -40,7 +40,7 @@ $demoteModalId = 'demote-modal-' . $award->id;
                 </div>
                 @endif
                 @if(!empty($n['flagged_for_moderation']))
-                <div class="wn-demoted-badge" style="background:rgba(224,181,91,.12); color:#8a5c05;"
+                <div class="wn-demoted-badge" style="background:rgba(22,34,76,.12); color:#16224c;"
                     title="Tied with another nominee on both Overall Score and Judges' Score — the source rules call for documented independent moderation here, not an automatic pick.">
                     <i class="mdi mdi-scale-balance"></i> Tied — needs moderation
                 </div>

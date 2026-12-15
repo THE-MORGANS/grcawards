@@ -6,8 +6,8 @@
 <style>
     .ts-wrapper { max-width: 1300px; }
     .ts-header { margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-    .ts-header h1 { font-size: 22px; font-weight: 700; color: #1a1a1a; margin-bottom: 4px; }
-    .ts-header p { color: #5c5443; font-size: 13.5px; margin: 0; }
+    .ts-header h1 { font-size: 22px; font-weight: 700; color: #1b2030; margin-bottom: 4px; }
+    .ts-header p { color: #545b6e; font-size: 13.5px; margin: 0; }
     .ts-export-btn {
         background: #1f7a4d; color: #fff; font-weight: 700; font-size: .82rem; padding: .6rem 1.2rem;
         border-radius: 0; border: none; display: inline-flex; align-items: center; gap: .4rem; text-decoration: none;
@@ -15,58 +15,58 @@
     .ts-export-btn:hover { color: #fff; opacity: .9; }
 
     .ts-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 1.5rem; }
-    .ts-kpi { background: #fff; border: 1px solid #e4ddcd; border-radius: 0; padding: 16px 18px; }
-    .ts-kpi-label { font-size: 11px; font-weight: 700;   color: #5c5443; margin-bottom: 4px; }
-    .ts-kpi-value { font-size: 22px; font-weight: 800; color: #1a1a1a; line-height: 1; }
+    .ts-kpi { background: #fff; border: 1px solid #dde1ea; border-radius: 0; padding: 16px 18px; }
+    .ts-kpi-label { font-size: 11px; font-weight: 700;   color: #545b6e; margin-bottom: 4px; }
+    .ts-kpi-value { font-size: 22px; font-weight: 800; color: #1b2030; line-height: 1; }
     .ts-kpi.paid .ts-kpi-value { color: #1f7a4d; }
-    .ts-kpi.pending .ts-kpi-value { color: #e0b55b; }
+    .ts-kpi.pending .ts-kpi-value { color: #8a5a00; }
     .ts-kpi.failed .ts-kpi-value { color: #b3261e; }
-    .ts-kpi-sub { font-size: 11px; color: #5c5443; margin-top: 3px; }
+    .ts-kpi-sub { font-size: 11px; color: #545b6e; margin-top: 3px; }
 
-    .ts-card { background: #fff; border-radius: 0; box-shadow: none; border: 1px solid #e4ddcd; }
-    .ts-filter-bar { padding: 16px 20px; border-bottom: 1px solid #e4ddcd; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .ts-card { background: #fff; border-radius: 0; box-shadow: none; border: 1px solid #dde1ea; }
+    .ts-filter-bar { padding: 16px 20px; border-bottom: 1px solid #dde1ea; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .ts-filter-bar select, .ts-filter-bar input[type="text"] { max-width: 220px; }
 
     .ts-table { width: 100%; border-collapse: collapse; }
     .ts-table thead th {
-        background: #faf7f0; font-size: 11px; font-weight: 700;  
-        color: #5c5443; padding: 12px 18px; text-align: left; border-bottom: 1px solid #e4ddcd; white-space: nowrap;
+        background: #f7f8fb; font-size: 11px; font-weight: 700;  
+        color: #545b6e; padding: 12px 18px; text-align: left; border-bottom: 1px solid #dde1ea; white-space: nowrap;
     }
-    .ts-table tbody td { padding: 13px 18px; border-bottom: 1px solid #faf7f0; font-size: 13px; vertical-align: middle; }
+    .ts-table tbody td { padding: 13px 18px; border-bottom: 1px solid #f7f8fb; font-size: 13px; vertical-align: middle; }
     .ts-table tbody tr:last-child td { border-bottom: none; }
-    .ts-table tbody tr:hover { background: #faf7f0; }
+    .ts-table tbody tr:hover { background: #f7f8fb; }
 
-    .ts-buyer-name { font-weight: 600; color: #1a1a1a; }
-    .ts-buyer-email { font-size: 11.5px; color: #5c5443; }
-    .ts-muted { color: #5c5443; }
-    .ts-amount { font-weight: 700; color: #1a1a1a; font-variant-numeric: tabular-nums; }
+    .ts-buyer-name { font-weight: 600; color: #1b2030; }
+    .ts-buyer-email { font-size: 11.5px; color: #545b6e; }
+    .ts-muted { color: #545b6e; }
+    .ts-amount { font-weight: 700; color: #1b2030; font-variant-numeric: tabular-nums; }
 
     .ts-status-badge {
         display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700;
           padding: 4px 11px; border-radius: 0;
     }
     .ts-status-badge.paid { background: rgba(31,122,77,.1); color: #1f7a4d; }
-    .ts-status-badge.pending { background: rgba(224,181,91,.15); color: #c28b1e; }
+    .ts-status-badge.pending { background: #fdf1d8; color: #7a5000; }
     .ts-status-badge.failed { background: rgba(179,38,30,.1); color: #b3261e; }
 
-    .ts-region-tag { font-size: 11px; font-weight: 600; color: #5c5443; background: #e4ddcd; padding: 3px 9px; border-radius: 0; }
+    .ts-region-tag { font-size: 11px; font-weight: 600; color: #545b6e; background: #dde1ea; padding: 3px 9px; border-radius: 0; }
 
-    .ts-empty { padding: 60px 20px; text-align: center; color: #5c5443; }
+    .ts-empty { padding: 60px 20px; text-align: center; color: #545b6e; }
     .ts-empty i { font-size: 40px; display: block; margin-bottom: 10px; opacity: .5; }
 
     .ts-pagination { padding: 16px 20px; }
 
     .ts-delete-btn {
-        background: none; border: none; color: #a89f8b; font-size: 16px; padding: 4px 6px;
+        background: none; border: none; color: #9aa5c4; font-size: 16px; padding: 4px 6px;
         border-radius: 0; cursor: pointer; transition: all .15s;
     }
     .ts-delete-btn:hover { color: #b3261e; background: rgba(179,38,30,.1); }
 
     .ts-resend-btn {
-        background: none; border: none; color: #a89f8b; font-size: 16px; padding: 4px 6px;
+        background: none; border: none; color: #9aa5c4; font-size: 16px; padding: 4px 6px;
         border-radius: 0; cursor: pointer; transition: all .15s;
     }
-    .ts-resend-btn:hover { color: #8a5c05; background: rgba(138,92,5,.1); }
+    .ts-resend-btn:hover { color: #16224c; background: rgba(138,92,5,.1); }
     .ts-resend-btn:disabled { opacity: .35; cursor: not-allowed; }
 </style>
 @endsection

@@ -98,7 +98,7 @@
                                         <td>
                                             <div class="d-flex align-items-center">
                                                 <div class="avatar-xs me-2">
-                                                    <span class="avatar-title bg-soft-primary text-primary rounded-circle small" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; background: #faf7f0; font-size: 10px;">
+                                                    <span class="avatar-title bg-soft-primary text-primary rounded-circle small" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; background: #f7f8fb; font-size: 10px;">
                                                         {{ substr($awp->admin?->fullname ?? '?', 0, 1) }}
                                                     </span>
                                                 </div>

@@ -8,9 +8,9 @@
   @endisset
   @include('partials.voter.head')
 
-  <link rel="stylesheet" href="{{ asset('assets/css/new_theme_design.css') }}">
-  <link rel="stylesheet" href="{{ asset('assets/css/categories_new_theme.css') }}">
-  <link rel="stylesheet" href="{{ asset('assets/css/nominate_new_theme.css') }}">
+  <link rel="stylesheet" href="{{ asset('assets/css/new_theme_design.css') }}?v=2">
+  <link rel="stylesheet" href="{{ asset('assets/css/categories_new_theme.css') }}?v=2">
+  <link rel="stylesheet" href="{{ asset('assets/css/nominate_new_theme.css') }}?v=2">
 </head>
 
 <body>

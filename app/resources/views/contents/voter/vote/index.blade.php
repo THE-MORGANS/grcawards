@@ -16,7 +16,7 @@
           <h3>{{ $region['label'] }}</h3>
           <p>{{ $region['program'] ? $region['program']->phaseMessage('voting') : 'Voting is not open yet.' }}</p>
           @if($region['program'] && $region['program']->isOpen('voting'))
-            <p style="margin-top:10px;font-weight:600;color:var(--gold-deep)">Vote now →</p>
+            <p style="margin-top:10px;font-weight:600;color:var(--accent-ink)">Vote now →</p>
           @endif
         </a>
       @endforeach

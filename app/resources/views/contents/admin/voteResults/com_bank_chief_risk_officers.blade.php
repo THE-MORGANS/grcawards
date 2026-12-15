@@ -6,7 +6,7 @@
 <link href="{{asset('assets/css/judges_redesign.css')}}" rel="stylesheet" type="text/css" />
 <style>
     .results-table td { font-size: 0.85rem; padding: 1.25rem 1rem; }
-    .results-table th { white-space: nowrap; background: #faf7f0 !important; }
+    .results-table th { white-space: nowrap; background: #f7f8fb !important; }
     .winner-badge {
         background: #e9f3ed;
         color: #1f7a4d;
@@ -18,7 +18,7 @@
         border: 1px solid #10b98133;
     }
     .overall-score { font-weight: 800; color: #b3261e; font-size: 1.1rem; }
-    .score-cell { font-weight: 600; color: #5c5443; }
+    .score-cell { font-weight: 600; color: #545b6e; }
 </style>
 @endsection
 
@@ -29,7 +29,7 @@
         <div class="col-12">
             <div class="d-flex align-items-center justify-content-between p-4 bg-white">
                 <div class="d-flex align-items-center">
-                    <div class="avatar-md bg-soft-primary d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px; background: #faf7f0;">
+                    <div class="avatar-md bg-soft-primary d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px; background: #f7f8fb;">
                         <i class="mdi mdi-chart-box-outline text-primary fs-3"></i>
                     </div>
                     <div>

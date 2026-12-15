@@ -1,11 +1,11 @@
 /* Judge nominee-voting pages — matches the admin theme used across the
-   votes/categories and judging-management pages (#8a5c05 primary, #1f7a4d
-   success, #1a1a1a dark, mdi icons). */
+   votes/categories and judging-management pages (#16224c primary, #1f7a4d
+   success, #1b2030 dark, mdi icons). */
 
 .nom-hero {
     border: none;
     border-radius: 0;
-    background: #000000;
+    background: #16224c;
     color: #fff;
     overflow: hidden;
     position: relative;
@@ -77,14 +77,14 @@
     border-radius: 0;
     padding: 12px 18px;
     font-size: 13px;
-    color: #5c5443;
+    color: #545b6e;
     display: flex;
     align-items: center;
     gap: 10px;
     margin-bottom: 20px;
 }
 .nom-info-banner i {
-    color: #8a5c05;
+    color: #16224c;
     font-size: 18px;
     flex-shrink: 0;
 }
@@ -94,7 +94,7 @@
    overflow-x:auto conflicts with this wrapper's overflow:hidden if they're
    ever merged onto the same element). */
 .nom-table-wrap {
-    border: 1px solid #e4ddcd;
+    border: 1px solid #dde1ea;
     border-radius: 0;
     overflow: hidden;
 }
@@ -105,26 +105,26 @@
     border-spacing: 0;
 }
 .nominees-table thead th {
-    background: #faf7f0;
+    background: #f7f8fb;
     padding: 12px 14px;
     font-size: 10.5px;
     
     
     font-weight: 700;
-    color: #5c5443;
-    border-bottom: 1px solid #e4ddcd;
+    color: #545b6e;
+    border-bottom: 1px solid #dde1ea;
     white-space: nowrap;
 }
 .nominees-table thead th:last-child {
-    background: #8a5c05;
+    background: #16224c;
     color: #fff;
     text-align: center;
 }
 .nominees-table tbody td {
     padding: 14px;
     vertical-align: middle;
-    border-bottom: 1px solid #e4ddcd;
-    color: #1a1a1a;
+    border-bottom: 1px solid #dde1ea;
+    color: #1b2030;
     font-size: 13px;
 }
 .nominees-table tbody tr:last-child td {
@@ -132,12 +132,12 @@
 }
 .nominee-name-cell {
     font-weight: 700;
-    color: #1a1a1a;
+    color: #1b2030;
     min-width: 180px;
 }
 .votes-badge {
-    background: #e4ddcd;
-    color: #5c5443;
+    background: #dde1ea;
+    color: #545b6e;
     padding: 4px 10px;
     border-radius: 0;
     font-weight: 700;
@@ -145,7 +145,7 @@
 }
 .percentage-badge {
     background: rgba(224,181,91,.1);
-    color: #8a5c05;
+    color: #16224c;
     padding: 4px 10px;
     border-radius: 0;
     font-weight: 700;
@@ -156,7 +156,7 @@
     max-width: 320px;
     line-height: 1.6;
     font-size: 12.5px;
-    color: #5c5443;
+    color: #545b6e;
 }
 
 .voting-input-wrapper {
@@ -165,22 +165,22 @@
 .voting-input {
     width: 90px;
     padding: 8px;
-    border: 1px solid #e4ddcd;
+    border: 1px solid #dde1ea;
     border-radius: 0;
     font-weight: 700;
     text-align: center;
     font-size: 15px;
-    color: #1a1a1a;
+    color: #1b2030;
 }
 .voting-input:focus {
-    border-color: #8a5c05;
+    border-color: #16224c;
     outline: none;
     box-shadow: none;
 }
 .voting-hint {
     display: block;
     font-size: 10px;
-    color: #5c5443;
+    color: #545b6e;
     margin-top: 5px;
     
     font-weight: 600;
