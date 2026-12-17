@@ -230,7 +230,7 @@ Route::get('winners/2024', [LandingPageController::class, 'showWinners2024'])->n
 Route::get('winners/2025', [LandingPageController::class, 'showWinners2025'])->name('show_winners2025');
 
 Route::get('media/pictures', [LandingPageController::class, 'showPicturesCategories'])->name('show_pictures_categories');
-Route::get('media/pictures/{award_program}', [LandingPageController::class, 'showPictures'])->name('show_pictures');
+Route::get('media/pictures/{year}', [LandingPageController::class, 'showPictures'])->name('show_pictures');
 
 Route::get('summit/wigrc-2026', [LandingPageController::class, 'showSummitWGRC2026'])->name('show_summit_wgrc_2026');
 Route::get('summit/grc-summit-2026', [LandingPageController::class, 'showSummitLusaka2026'])->name('show_summit_2026');

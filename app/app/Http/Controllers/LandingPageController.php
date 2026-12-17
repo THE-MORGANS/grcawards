@@ -16,9 +16,9 @@ use App\Models\Award;
 use App\Models\BoardMembers;
 use App\Models\CustomAwardNominee;
 use Illuminate\Support\Facades\DB;
-use App\Models\Gallery;
 use App\Models\SummitRegistration;
 use App\Services\AwardEligibilityEvaluator;
+use App\Services\PhotoGalleries;
 use Illuminate\Support\Facades\Auth;
 
 class LandingPageController extends Controller
@@ -125,31 +125,31 @@ class LandingPageController extends Controller
     public function showWinners2025(){
         return view('contents.voter.winners5');
     }
-    public function showPicturesCategories(){
-        $awardPrograms = [];
-        $award_programs = AwardProgram::all();
-        foreach($award_programs as $award_program){
-            if($award_program->id == 5) continue;
-            $gallery = Gallery::where(['award_program_id'=> $award_program->id,'type'=> 'image' ])->inRandomOrder()->limit(1)->first();
-            $award_program->hashid = Hashids::connection('awardProgram')->encode($award_program->id);
-            if ($gallery){
-                $award_program->random_gallery = $gallery;
-                $awardProgram = $award_program;
-                
-                array_push($awardPrograms, $awardProgram);
-            }
-        }
-        // return response()->json($awardPrograms);
-        return view('contents.voter.pictures_categories', ['award_programs' => $awardPrograms]);
+    public function showPicturesCategories()
+    {
+        return view('contents.voter.pictures_categories', ['galleries' => PhotoGalleries::all()]);
     }
 
-    public function showPictures($award_program){
-        $award_program_id = Hashids::connection('awardProgram')->decode($award_program)[0];
-        $award_program = AwardProgram::where('id', $award_program_id)->first();
-        // $gallery = Gallery::where('award_program_id', $award_program->id)->get();
-        $award_program->gallery;
-        // return response()->json($award_program);
-        return view('contents.voter.pictures')->with(['award_program' => $award_program]);
+    public function showPictures(string $year)
+    {
+        $galleries = PhotoGalleries::all();
+
+        if (!isset($galleries[$year])) {
+            // Addresses used to carry a code in place of the year.
+            $id = Hashids::connection('awardProgram')->decode($year)[0] ?? null;
+            $programme = $id ? AwardProgram::on('mysql')->find($id) : null;
+            abort_unless($programme, 404);
+
+            return isset($galleries[$programme->year])
+                ? redirect()->route('show_pictures', $programme->year)
+                : redirect()->route('show_pictures_categories');
+        }
+
+        return view('contents.voter.pictures', [
+            'year' => $year,
+            'gallery' => $galleries[$year],
+            'galleries' => $galleries,
+        ]);
     }
 
     public function showSummitWGRC2026(){

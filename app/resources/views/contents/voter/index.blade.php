@@ -151,10 +151,14 @@
     <div class="wrap">
       <h2 class="sec-title">From previous editions</h2>
       <div class="home-strip" tabindex="0" role="region" aria-label="Photos from previous editions">
+        @foreach(array_slice(config('photo_galleries.2026.photos'), 0, 8) as $file => $alt)
+        <img src="{{ asset("assets/images/galleries/nairobi_2026/{$file}") }}" alt="{{ $alt }}" style="aspect-ratio:3/2;object-fit:cover" loading="lazy">
+        @endforeach
         @foreach([7, 14, 10, 15, 4, 11, 16, 13, 1, 5, 8, 9, 2, 6, 3] as $n)
         <img src="{{ $photo($n) }}" alt="Previous awards and summit, photo {{ $loop->iteration }}" loading="lazy">
         @endforeach
       </div>
+      <a class="btn btn-navy home-more" href="{{ route('show_pictures_categories') }}">See all photos</a>
 
       <h2 class="sec-title home-sub">Previous sponsors</h2>
       <div class="home-logos six">

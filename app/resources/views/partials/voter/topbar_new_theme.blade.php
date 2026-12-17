@@ -28,7 +28,7 @@
             ['All winners', route('show_all_winners')],
             ['Past recipients', route('show_past_winners')],
             ['Top 3 finalists', route('show_top_nominees')],
-            ['Photo galleries', route('show_press') . '#galleries'],
+            ['Photo galleries', route('show_pictures_categories')],
         ]],
         ['About', route('about_the_award'), ['the-award/about-the-award', 'about/*', 'advisory/*', 'media/*', 'the-award/contact-us', 'others/*'], array_filter([
             ['About the awards', route('about_the_award')],

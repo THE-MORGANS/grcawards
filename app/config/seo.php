@@ -33,6 +33,7 @@ return [
         'award.guidelines' => ['description' => 'Who can be nominated, what to submit, and the integrity rules for the GRC & Financial Crime Prevention Global Awards.'],
         'show_all_winners' => ['description' => 'Every individual, organisation and institution recognised in the history of the GRC & Financial Crime Prevention Awards.'],
         'show_faqs' => ['description' => 'Answers to common questions about nominations, judging, voting, regions and sponsorship.'],
+        'show_pictures_categories' => ['description' => 'Photographs from past editions of the GRC & Financial Crime Prevention Awards & Summit, including Nairobi 2026.'],
         'show_press' => ['description' => 'Press coverage and photo galleries from the GRC & Financial Crime Prevention Awards & Summit.'],
     ],
 ];

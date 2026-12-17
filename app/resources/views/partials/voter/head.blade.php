@@ -18,7 +18,7 @@
 @endempty
 <meta content="GRC & FinCrime Prevention Awards & Summit" name="author" />
 <!-- App favicon -->
-<link rel="shortcut icon" href="https://res.cloudinary.com/the-morgans-consortium/image/upload/v1665490219/grcfincrimeawards/landing_page/grc_awards_summit_favicon_fmv96j.png">
+<link rel="shortcut icon" href="{{ asset('assets/images/site_icon.png') }}">
 <!-- =================== STYLE =================== -->
 <!-- <link rel="stylesheet" type="text/css" href="{{asset('assets/css/slick.min.css')}}" /> -->
 <link rel="stylesheet" href="{{asset('assets/css/bootstrap-grid.css')}}"/>
