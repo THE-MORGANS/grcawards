@@ -1,4 +1,4 @@
-@extends('contents.voter.malawi.layout')
+@extends('contents.voter.events.layout')
 @section('heading', 'Partner with a conference built around institutional trust')
 @section('intro', 'Place your organisation within a cross-sector conversation involving public institutions, regulators, businesses, professional bodies, practitioners and emerging leaders. Partnership packages can be aligned with your strategic priorities, audience and available budget.')
 
@@ -53,7 +53,7 @@
       <p>Ask for the sponsorship prospectus, or tell us what you have in mind and we can discuss a custom package.</p>
       <p>Speaking opportunities are subject to programme relevance and editorial approval. Sponsorship does not guarantee regulatory endorsement, an award, favourable coverage or access to confidential delegate data.</p>
     </div>
-    @include('contents.voter.malawi._form', ['type' => 'sponsorship'])
+    @include('contents.voter.events._form', ['type' => 'sponsorship'])
   </div>
 </section>
 @endsection

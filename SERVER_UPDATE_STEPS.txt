@@ -89,6 +89,17 @@ computer: it has test settings.
     DB_ME_APAC_DATABASE=(name of the new Middle East database)
     DB_AMERICAS_DATABASE=(name of the new Americas database)
 
+[ ] Add the email settings, if they are missing. Without them no email is sent:
+
+    MAIL_MAILER=smtp
+    MAIL_HOST=
+    MAIL_PORT=587
+    MAIL_USERNAME=
+    MAIL_PASSWORD=
+    MAIL_ENCRYPTION=tls        (use ssl if the port is 465)
+    MAIL_FROM_ADDRESS=
+    MAIL_FROM_NAME="GRC Awards"
+
 Use the full names shown in the hosting panel. They often start with the
 account name, for example "account_grcawards_uk".
 
@@ -110,6 +121,21 @@ the server, after renaming the old ones.
     routes     ->  routes_old
 
 [ ] Upload the six new folders into the same place.
+
+ALSO NEEDED ON THIS SERVER: the website shows its design files and pictures from
+public_html/grcawards/assets, not from app/public/assets.
+
+[ ] Upload everything inside app/public/assets (office computer) into
+    public_html/grcawards/assets. Choose "overwrite". Do not delete or rename
+    the folder there, because it holds pictures we do not have.
+[ ] Do not replace public_html/grcawards/index.php or its .htaccess.
+
+PRIVATE FILES: the whole "app" folder is inside the public website folder.
+[ ] Create public_html/grcawards/app/.htaccess containing this one line:
+
+    Require all denied
+
+[ ] Check that https://grcfincrimeawards.com/app/composer.json does not open.
 
 Leave everything else on the server alone: .env, vendor, storage, bootstrap,
 artisan and the rest. They have not changed since the PayPal update of

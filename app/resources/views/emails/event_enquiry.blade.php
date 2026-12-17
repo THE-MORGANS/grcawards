@@ -2,7 +2,7 @@
 <html lang="en">
 <body style="margin:0;padding:24px;background:#f4f6f9;font-family:Arial,Helvetica,sans-serif;color:#1b2030;">
   <div style="max-width:600px;margin:0 auto;background:#ffffff;border-top:4px solid #16224c;padding:28px;font-size:15px;line-height:1.6;">
-    <p><b>New {{ $enquiry->type }} enquiry, Malawi 2027 conference</b></p>
+    <p><b>New {{ $enquiry->type }} enquiry, {{ $enquiry->eventLabel() }}</b></p>
     @foreach([
       'Name' => $enquiry->name,
       'Job title' => $enquiry->job_title,

@@ -1,4 +1,4 @@
-@extends('contents.voter.malawi.layout')
+@extends('contents.voter.events.layout')
 @section('heading', 'Frequently asked questions')
 @section('intro', 'Tickets, speaking, sponsorship and what to expect on the day.')
 

@@ -1,4 +1,4 @@
-@extends('contents.voter.malawi.layout')
+@extends('contents.voter.events.layout')
 @section('heading', $event['theme'])
 @section('intro')
 GRC &amp; Financial Crime Prevention Conference Malawi 2027. Building resilient institutions, trusted markets and a future of responsible AI, regulatory cooperation and financial crime prevention.
@@ -19,8 +19,8 @@ GRC &amp; Financial Crime Prevention Conference Malawi 2027. Building resilient 
         <p>The conference will bring together leaders and practitioners from the public, private and non-profit sectors for one focused day of practical discussion, professional learning and cross-border collaboration. It will examine governance, enterprise risk, regulatory compliance, ethics, responsible technology, sustainability, institutional resilience and financial integrity as connected leadership responsibilities.</p>
         <p>This is not a financial-sector-only event. It is designed for every organisation that must make responsible decisions, protect its stakeholders and remain resilient in a complex world.</p>
         <div class="cta-row">
-          <a class="btn btn-crimson" href="{{ route('malawi.show', 'attend') }}">Register to attend</a>
-          <a class="btn btn-ghost" href="{{ route('malawi.show', 'programme') }}">Explore the programme</a>
+          <a class="btn btn-crimson" href="{{ route('event.show', ['malawi-2027', 'attend']) }}">Register to attend</a>
+          <a class="btn btn-ghost" href="{{ route('event.show', ['malawi-2027', 'programme']) }}">Explore the programme</a>
         </div>
       </div>
     </div>
@@ -106,8 +106,8 @@ GRC &amp; Financial Crime Prevention Conference Malawi 2027. Building resilient 
     <div>
       <p class="sec-intro" style="margin-top:0">Register early to secure the best available rate and guarantee access to the full conference and exhibition programme.</p>
       <div class="cta-row">
-        <a class="btn btn-crimson" href="{{ route('malawi.show', 'attend') }}#form">Secure your place</a>
-        <a class="btn btn-ghost" href="{{ route('malawi.show', 'attend') }}#tickets">View ticket options</a>
+        <a class="btn btn-crimson" href="{{ route('event.show', ['malawi-2027', 'attend']) }}#form">Secure your place</a>
+        <a class="btn btn-ghost" href="{{ route('event.show', ['malawi-2027', 'attend']) }}#tickets">View ticket options</a>
       </div>
     </div>
   </div>

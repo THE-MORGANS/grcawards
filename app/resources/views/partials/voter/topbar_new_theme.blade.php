@@ -1,6 +1,7 @@
 @php
     $nominationsOpen = \App\Services\CycleWindows::anyOpen('nominations');
     $votingOpen = \App\Services\CycleWindows::anyOpen('voting');
+    $upcoming = \App\Services\UpcomingEvents::all();
     // [label, landing page, url patterns that mark it active, links in its column]
     $nav = [
         ['Awards', route('award.categories'), ['the-award/categories', 'the-award/nomination-guidelines', 'the-award/sectors-and-categories', 'code-of-conduct', 'judges/*', 'nominate*', 'vote*', 'login'], array_filter([
@@ -16,9 +17,9 @@
             fn ($r) => [$r['label'], route('regions.show', $r['key'])],
             array_values(config('regions', []))
         )],
-        ['Summit', route('show_summit'), ['summit*', 'malawi-2027*', 'event*', 'tickets', 'sponsors', 'awards-summit*', 'programme'], [
+        ['Summit', route('show_summit'), array_merge(['summit*', 'event*', 'tickets', 'sponsors', 'awards-summit*', 'programme'], array_map(fn ($key) => "{$key}*", array_keys(config('events')))), [
             ['The Summit', route('show_summit')],
-            ['Malawi 2027', route('malawi.show')],
+            ...array_map(fn ($key, $event) => [$event['label'], route('event.show', $key)], array_keys($upcoming), $upcoming),
             ['Nairobi 2026', route('edition.africa')],
             ['Exhibition', route('summit.exhibition')],
             ['Sponsors & partners', route('show_sponsors')],

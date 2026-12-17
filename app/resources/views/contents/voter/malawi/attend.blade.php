@@ -1,4 +1,4 @@
-@extends('contents.voter.malawi.layout')
+@extends('contents.voter.events.layout')
 @section('heading', 'Join the conference in Lilongwe')
 @section('intro', 'Registration provides access to the full in-person conference programme, exhibition and professional networking experience. There is no virtual attendance option.')
 
@@ -53,7 +53,7 @@
       <h3>Admission</h3>
       <p>Admission will be restricted to registered delegates, confirmed speakers, accredited media, exhibitors, sponsors and authorised event personnel. Attendees may be required to present valid identification and their registration confirmation.</p>
     </div>
-    @include('contents.voter.malawi._form', ['type' => 'registration'])
+    @include('contents.voter.events._form', ['type' => 'registration'])
   </div>
 </section>
 @endsection

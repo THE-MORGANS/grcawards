@@ -1,4 +1,4 @@
-@extends('contents.voter.malawi.layout')
+@extends('contents.voter.events.layout')
 @section('heading', 'Programme')
 @section('intro', 'Designed around difficult decisions, not comfortable speeches. Keynotes and plenary discussions will examine how leaders can translate principles into governance systems, risk decisions, professional conduct and measurable institutional outcomes.')
 

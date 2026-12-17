@@ -1,4 +1,4 @@
-/* Malawi 2027 conference pages. Loads before new_theme_design.css. */
+/* Upcoming events: the home page list and each event's own pages. Loads before new_theme_design.css. */
 .mw-tabs { background: #fff; border-bottom: 1px solid var(--line-soft); }
 .mw-tabs .wrap { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; position: relative; }
 .mw-tabs .wrap::-webkit-scrollbar { display: none; }
@@ -41,7 +41,7 @@
 .mw-small { margin-top: 40px; font-size: 15px; max-width: 80ch; }
 
 .mw-agenda { list-style: none; margin: 0; padding: 0; }
-.mw-agenda li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 20px; padding: 16px 0; border-top: 1px solid var(--line-soft); font-size: 18px; line-height: 1.4; }
+.mw-agenda li { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 20px; padding: 16px 0; border-top: 1px solid var(--line-soft); font-size: 18px; line-height: 1.4; }
 .mw-agenda li:last-child { border-bottom: 1px solid var(--line-soft); }
 .mw-agenda .time { color: var(--accent-ink); font-weight: 500; font-variant-numeric: tabular-nums; }
 .mw-agenda .pause { font-size: 16px; color: var(--muted); }
@@ -66,6 +66,10 @@
 .mw-check input { flex: none; width: 20px; height: 20px; margin-top: 2px; accent-color: var(--navy); }
 .mw-field .mw-check span { color: var(--ink); }
 .mw-form .btn { justify-self: start; justify-content: center; }
+.mw-checks { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 22px; }
+.mw-checks legend { float: none; width: auto; padding: 0; font-size: 15px; font-weight: 600; line-height: 1.4; margin-bottom: 12px; }
+.mw-checks legend span { font-weight: 400; color: var(--muted); }
+.mw-checks .mw-error { grid-column: 1 / -1; }
 .mw-trap { position: absolute; left: -9999px; }
 .mw-note { border: 1px solid var(--navy); background: #fff; padding: 22px 24px; margin-bottom: 24px; font-size: 17px; }
 .mw-note.is-error { border-color: #b3261e; font-size: 16px; }
@@ -80,7 +84,7 @@
     .mw-facts { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 760px) {
-    .mw-lead, .mw-pair, .mw-cols, .mw-cols.two, .mw-form form { grid-template-columns: minmax(0, 1fr); }
+    .mw-lead, .mw-pair, .mw-cols, .mw-cols.two, .mw-checks, .mw-form form { grid-template-columns: minmax(0, 1fr); }
     .mw-list.two { columns: 1; }
     .mw-cols { gap: 28px; }
     .mw-agenda li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
@@ -94,3 +98,45 @@
 /* The list beside the photo is taller than the photo limit. */
 section.home-judges img { max-height: none; height: 0; min-height: 100%; }
 @media (max-width: 760px) { section.home-judges img { max-height: 300px; height: 300px; min-height: 0; } }
+
+/* Upcoming events, on the home and summit pages */
+#upcoming { scroll-margin-top: 80px; }
+.ev-title { margin-top: 0; }
+.ev-list { list-style: none; margin: 32px 0 0; padding: 0; border-bottom: 1px solid #c3cad8; }
+.ev-list li { display: grid; grid-template-columns: 230px minmax(0, 1fr) auto; gap: 16px 48px; align-items: center; padding: 28px 0; border-top: 1px solid #c3cad8; }
+.ev-list p { font-size: 16px; line-height: 1.5; margin: 0; }
+.ev-when b { display: block; font-size: 20px; font-weight: 600; line-height: 1.35; color: var(--navy); }
+.ev-list h3 { font-size: clamp(21px, 2vw, 27px); font-weight: 500; line-height: 1.25; margin: 0 0 6px; }
+.ev-list h3 a { color: var(--ink); }
+.ev-list h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ev-format { color: var(--muted); }
+
+@media (max-width: 900px) {
+    .ev-list li { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .ev-list .btn { justify-self: start; }
+}
+
+/* Parts used by single events */
+.ev-times { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+.ev-times div { display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-top: 1px solid #c3cad8; font-size: 17px; }
+.ev-times dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mw-cols p.ev-question { margin-top: 12px; color: var(--navy); font-weight: 600; }
+.ev-themes { list-style: none; counter-reset: theme; margin: 32px 0 0; padding: 0; border-bottom: 1px solid var(--line-soft); }
+.ev-themes li { counter-increment: theme; display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1.5fr); gap: 10px 32px; padding: 26px 0; border-top: 1px solid var(--line-soft); }
+.ev-themes li::before { content: counter(theme); font-size: 20px; line-height: 1.35; color: var(--accent-ink); }
+.ev-themes h3 { font-size: 20px; font-weight: 600; line-height: 1.35; }
+.ev-themes p { font-size: 17px; line-height: 1.65; }
+.home-judges .ev-why { margin-top: 26px; max-width: 560px; }
+.home-judges .ev-why h3 { color: #fff; font-size: 18px; font-weight: 600; }
+.home-judges .ev-why p { margin: 6px 0 22px; font-size: 16px; }
+.mw-cols.ev-roles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ev-roles ul { list-style: none; margin: 0; padding: 0; }
+.ev-roles li { font-size: 16px; line-height: 1.45; padding: 5px 0; }
+
+@media (max-width: 900px) { .mw-cols.ev-roles { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) {
+    .ev-times { grid-template-columns: minmax(0, 1fr); }
+    .ev-themes li { grid-template-columns: 28px minmax(0, 1fr); gap: 8px 12px; }
+    .ev-themes p { grid-column: 2; }
+}
+@media (max-width: 480px) { .mw-cols.ev-roles { grid-template-columns: minmax(0, 1fr); } }

@@ -1,5 +1,7 @@
 <?php
 
+use App\Services\UpcomingEvents;
+
 // Content for the Malawi 2027 conference pages (/malawi-2027). Text comes from the
 // organiser's "Website Content Master". Don't name a speaker or the venue here
 // until it is confirmed in writing.
@@ -28,20 +30,19 @@ $partnerships = [
     'Knowledge and media partner' => 'Support for research, publications, coverage or professional content.',
 ];
 
-// Field: [label, type, required, options or hint]
-$person = [
-    'name' => ['Full name', 'text', true],
-    'organisation' => ['Organisation', 'text', true],
-    'job_title' => ['Job title', 'text', true],
-    'email' => ['Email address', 'email', true],
-    'phone' => ['Telephone number', 'tel', true],
-    'country' => ['Country of residence', 'text', true],
-];
-
 return [
     'name' => 'GRC & Financial Crime Prevention Conference Malawi 2027',
     'theme' => 'Integrity Without Borders',
     'email' => 'events@grcfincrimeawards.com',
+    'label' => 'Malawi 2027',
+    'date' => '2027-08-20',
+    'when' => '20 August 2027',
+    'where' => 'Lilongwe, Malawi',
+    'format' => 'One-day, in-person conference and exhibition',
+    'views' => 'contents.voter.malawi',
+    'end_title' => 'Friday, 20 August 2027, Lilongwe',
+    'end_text' => 'GRC & Financial Crime Prevention Conference Malawi 2027, an initiative of THE MORGANS.',
+    'actions' => ['attend' => 'Book your pass', 'sponsor' => 'Become a sponsor', 'exhibit' => 'Exhibit'],
 
     // Page key => [menu label, browser title, description]. The key is the last part of the address.
     'pages' => [
@@ -82,7 +83,7 @@ return [
             'page' => 'attend',
             'submit' => 'Send booking request',
             'thanks' => 'Thank you. We have received your booking request. Your place is not confirmed until payment has cleared and we have sent you an official confirmation.',
-            'fields' => $person + [
+            'fields' => UpcomingEvents::PERSON + [
                 'badge_name' => ['Preferred badge name', 'text', false, 'If different from your full name.'],
                 'ticket' => ['Ticket category', 'select', true, array_map(fn ($t) => "{$t[0]} ({$t[1]})", $tickets)],
                 'delegates' => ['Number of delegates', 'number', true, 'Group bookings need at least five.'],
@@ -94,7 +95,7 @@ return [
             'page' => 'sponsor',
             'submit' => 'Send sponsorship enquiry',
             'thanks' => 'Thank you. We have received your sponsorship enquiry and will reply by email.',
-            'fields' => $person + [
+            'fields' => UpcomingEvents::PERSON + [
                 'request' => ['What would you like?', 'select', true, ['The sponsorship prospectus', 'To discuss a custom package']],
                 'area' => ['Preferred partnership area', 'select', false, array_keys($partnerships)],
                 'budget' => ['Indicative budget range', 'text', false],
@@ -107,7 +108,7 @@ return [
             'page' => 'exhibit',
             'submit' => 'Send exhibition enquiry',
             'thanks' => 'Thank you. We have received your exhibition enquiry and will reply by email.',
-            'fields' => $person + [
+            'fields' => UpcomingEvents::PERSON + [
                 'request' => ['What would you like?', 'select', true, ['To book an exhibition space', 'The exhibitor pack']],
                 'showcase' => ['What would you like to show?', 'textarea', true],
                 'message' => ['Additional comments', 'textarea', false],
@@ -117,7 +118,7 @@ return [
             'page' => 'contact',
             'submit' => 'Send message',
             'thanks' => 'Thank you. We have received your message and will reply by email.',
-            'fields' => $person + [
+            'fields' => UpcomingEvents::PERSON + [
                 'about' => ['Enquiry type', 'select', true, ['Registration', 'Sponsorship', 'Exhibition', 'Speaking', 'Speaker announcements', 'Media accreditation', 'Media kit', 'Something else']],
                 'message' => ['Message', 'textarea', true],
             ],

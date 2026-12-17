@@ -31,7 +31,7 @@ use App\Http\Controllers\NominationController;
 use App\Http\Controllers\SiteContentController;
 use App\Http\Controllers\NominationConsentController;
 use App\Http\Controllers\NominationModerationController;
-use App\Http\Controllers\MalawiConferenceController;
+use App\Http\Controllers\EventController;
 use App\Http\Controllers\EventEnquiryController;
 
 /*
@@ -200,8 +200,9 @@ Route::get('regional-editions', [SiteContentController::class, 'regions'])->name
 Route::get('regional-editions/{region}', [SiteContentController::class, 'region'])->name('regions.show');
 Route::get('the-award/categories', [SiteContentController::class, 'categories'])->name('award.categories');
 Route::get('the-award/nomination-guidelines', [SiteContentController::class, 'guidelines'])->name('award.guidelines');
-Route::get('malawi-2027/{page?}', [MalawiConferenceController::class, 'show'])->name('malawi.show');
-Route::post('malawi-2027/enquiry/{type}', [MalawiConferenceController::class, 'enquire'])->middleware('throttle:20,10')->name('malawi.enquire');
+// Each file in config/events is one event, and its name is the address.
+Route::get('{event}/{page?}', [EventController::class, 'show'])->where('event', implode('|', array_keys(config('events'))))->name('event.show');
+Route::post('{event}/enquiry/{type}', [EventController::class, 'enquire'])->where('event', implode('|', array_keys(config('events'))))->middleware('throttle:20,10')->name('event.enquire');
 Route::get('summit/exhibition', [SiteContentController::class, 'exhibition'])->name('summit.exhibition');
 Route::redirect('hall-of-fame', '/the-award/all-winners', 301);
 Route::get('past-winners', [LandingPageController::class, 'showPastWinners'])->name('show_past_winners');

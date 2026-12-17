@@ -1,4 +1,4 @@
-@extends('contents.voter.malawi.layout')
+@extends('contents.voter.events.layout')
 @section('heading', 'Showcase your organisation to decision-makers')
 @section('intro', 'The exhibition will provide a focused environment for relevant organisations to demonstrate services, technologies, research, training and institutional solutions to conference delegates.')
 
@@ -38,7 +38,7 @@
       <h2 class="sec-title">Book an exhibition space</h2>
       <p>Final dimensions, equipment, power access, branding rules and fees will be stated in the exhibitor pack.</p>
     </div>
-    @include('contents.voter.malawi._form', ['type' => 'exhibition'])
+    @include('contents.voter.events._form', ['type' => 'exhibition'])
   </div>
 </section>
 @endsection

@@ -12,7 +12,7 @@
     <ul>@foreach(array_unique($errors->all()) as $error)<li>{{ $error }}</li>@endforeach</ul>
   </div>
   @endif
-  <form method="POST" action="{{ route('malawi.enquire', $type) }}">
+  <form method="POST" action="{{ route('event.enquire', [$key, $type]) }}">
     @csrf
     <div class="mw-trap" aria-hidden="true">
       <label for="mw-website">Leave this empty</label>
@@ -21,10 +21,20 @@
     @foreach($form['fields'] as $name => $field)
     @php
       [$label, $kind, $required] = $field;
-      $options = $kind === 'select' ? $field[3] : [];
-      $hint = $kind === 'select' ? null : ($field[3] ?? null);
+      $options = in_array($kind, ['select', 'checks'], true) ? $field[3] : [];
+      $hint = $options ? null : ($field[3] ?? null);
       $value = old($name, $preset[$name] ?? ($name === 'delegates' ? 1 : ''));
     @endphp
+    @if($kind === 'checks')
+    <fieldset class="mw-field wide mw-checks">
+      <legend>{{ $label }} <span>Choose all that apply.</span></legend>
+      @foreach($options as $option)
+      <label class="mw-check"><input type="checkbox" name="{{ $name }}[]" value="{{ $option }}" @if(in_array($option, (array) $value, true)) checked @endif><span>{{ $option }}</span></label>
+      @endforeach
+      @error($name)<p class="mw-error">{{ $message }}</p>@enderror
+    </fieldset>
+    @continue
+    @endif
     <div class="mw-field {{ $kind === 'textarea' ? 'wide' : '' }}">
       <label for="mw-{{ $name }}">{{ $label }}@unless($required) <span>(optional)</span>@endunless</label>
       @if($hint)<p id="mw-{{ $name }}-hint">{{ $hint }}</p>@endif
@@ -46,7 +56,7 @@
       <label class="mw-check"><input type="checkbox" name="privacy" value="1" required @if(old('privacy')) checked @endif>
         <span>I agree to my details being used to deal with this request, as described in the <a href="{{ route('show_policy') }}" target="_blank" rel="noopener">privacy policy</a>.</span></label>
       <label class="mw-check"><input type="checkbox" name="updates" value="1" @if(old('updates')) checked @endif>
-        <span>Email me news about this conference (optional).</span></label>
+        <span>Email me news about this event (optional).</span></label>
     </div>
     <button type="submit" class="btn btn-navy" data-loading="Sending…">{{ $form['submit'] }}</button>
   </form>

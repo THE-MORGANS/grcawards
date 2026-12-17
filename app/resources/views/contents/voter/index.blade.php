@@ -5,6 +5,7 @@
 <head>
   @include('partials.voter.head')
 
+  <link rel="stylesheet" href="{{ asset('assets/css/events.css') }}?v=2">
   <link rel="stylesheet" href="{{ asset('assets/css/new_theme_design.css') }}?v=2">
 </head>
 
@@ -69,7 +70,7 @@
     </script>
   </header>
 
-  @include('partials.voter.next_event')
+  @include('partials.voter.upcoming_events')
 
   <section class="band white">
     <div class="wrap home-split">

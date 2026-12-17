@@ -9,16 +9,15 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
 
-class MalawiConferenceController extends Controller
+class EventController extends Controller
 {
-    public const EVENT = 'malawi-2027';
-
-    public function show(string $page = 'home')
+    public function show(string $key, string $page = 'home')
     {
-        $event = config('malawi_2027');
+        $event = config("events.{$key}");
         abort_unless(isset($event['pages'][$page]), 404);
 
-        return view("contents.voter.malawi.{$page}", [
+        return view("{$event['views']}.{$page}", [
+            'key' => $key,
             'event' => $event,
             'page' => $page,
             'seoTitle' => $event['pages'][$page][1],
@@ -26,12 +25,12 @@ class MalawiConferenceController extends Controller
         ]);
     }
 
-    public function enquire(Request $request, string $type)
+    public function enquire(Request $request, string $key, string $type)
     {
-        $form = config("malawi_2027.forms.{$type}");
+        $form = config("events.{$key}.forms.{$type}");
         abort_unless($form, 404);
 
-        $back = redirect()->to(route('malawi.show', $form['page']) . '#form');
+        $back = redirect()->to(route('event.show', [$key, $form['page']]) . '#form');
 
         // Hidden field: only bots fill it in. Pretend success so they don't adapt.
         if ($request->filled('website')) {
@@ -39,11 +38,12 @@ class MalawiConferenceController extends Controller
         }
 
         $validator = validator($request->all(), $this->rules($form), [
+            'interests.required' => 'Please choose at least one way to participate.',
             'privacy.accepted' => 'Please agree to the privacy policy so we can deal with your request.',
         ], array_map(fn ($field) => mb_strtolower($field[0]), $form['fields']));
 
         $validator->after(function ($validator) use ($request) {
-            if (str_starts_with((string) $request->input('ticket'), 'Group booking') && (int) $request->input('delegates') < 5) {
+            if (str_starts_with((string) $request->input('ticket'), 'Group') && (int) $request->input('delegates') < 5) {
                 $validator->errors()->add('delegates', 'A group booking needs at least five delegates.');
             }
         });
@@ -56,15 +56,15 @@ class MalawiConferenceController extends Controller
         $columns = ['name', 'email', 'phone', 'organisation', 'job_title', 'country'];
 
         // Saved first, so a mail failure never loses an enquiry.
-        $enquiry = EventEnquiry::create(Arr::only($data, $columns) + [
-            'event' => self::EVENT,
+        $enquiry = EventEnquiry::create(['phone' => (string) ($data['phone'] ?? '')] + Arr::only($data, $columns) + [
+            'event' => $key,
             'type' => $type,
             'details' => array_filter(Arr::except($data, array_merge($columns, ['privacy'])), fn ($value) => $value !== null),
             'wants_updates' => $request->boolean('updates'),
         ]);
 
         try {
-            Mail::to(config('malawi_2027.email'))->send(new EventEnquiryReceived($enquiry));
+            Mail::to(config("events.{$key}.email"))->send(new EventEnquiryReceived($enquiry));
         } catch (\Throwable $e) {
             report($e);
         }
@@ -87,6 +87,10 @@ class MalawiConferenceController extends Controller
                     break;
                 case 'select':
                     $rules[$name][] = Rule::in($field[3]);
+                    break;
+                case 'checks':
+                    $rules[$name][] = 'array';
+                    $rules["{$name}.*"] = [Rule::in($field[3])];
                     break;
                 default:
                     array_push($rules[$name], 'string', $field[1] === 'textarea' ? 'max:3000' : 'max:191');

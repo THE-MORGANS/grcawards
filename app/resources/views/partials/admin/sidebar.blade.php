@@ -38,7 +38,7 @@
             $menu['People'] = [
                 $link('Nominations', 'account-check-outline', 'admin.nominations.index', 'admin.nominations.*'),
                 $link('Ticket sales', 'ticket-confirmation-outline', 'admin.ticket_sales'),
-                ['Malawi 2027 enquiries', 'calendar-star', route('admin.event_enquiries'), ['admin.event_enquiries']],
+                ['Event enquiries', 'calendar-star', route('admin.event_enquiries'), ['admin.event_enquiries']],
                 $link('Summit registrations', 'format-list-bulleted', 'admin.ShowRegisteredUsers'),
             ];
             $menu['Tools'] = [

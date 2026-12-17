@@ -1,4 +1,4 @@
-@extends('contents.voter.malawi.layout')
+@extends('contents.voter.events.layout')
 @section('heading', 'Plan your visit to Lilongwe')
 @section('intro', 'Please avoid making non-refundable travel commitments until the venue and event are formally confirmed.')
 

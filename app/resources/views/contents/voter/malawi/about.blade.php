@@ -1,4 +1,4 @@
-@extends('contents.voter.malawi.layout')
+@extends('contents.voter.events.layout')
 @section('heading', 'About the conference')
 @section('intro', 'A cross-sector leadership and professional-development platform created to help institutions respond to interconnected governance, risk, compliance, technology and integrity challenges.')
 

@@ -5,6 +5,7 @@
 <head>
   @include('partials.voter.head')
 
+  <link rel="stylesheet" href="{{ asset('assets/css/events.css') }}?v=2">
   <link rel="stylesheet" href="{{ asset('assets/css/new_theme_design.css') }}?v=2">
 </head>
 
@@ -20,12 +21,11 @@
       <p>A high-impact, multi-format global platform addressing the evolving challenges in governance, risk,
         compliance, fraud, cybersecurity and financial-crime prevention — convening regulators, practitioners,
         policymakers, academics and technology innovators across industries and jurisdictions.</p>
-      <div class="cta-row" style="margin-top:20px"><a class="btn btn-gold" href="{{ route('show_tickets') }}">Book
-          Your Place →</a><a class="btn btn-ghost" href="#archive">Past Summits</a></div>
+      <div class="cta-row" style="margin-top:20px"><a class="btn btn-gold" href="#upcoming">Upcoming events</a><a class="btn btn-ghost" href="#archive">Past Summits</a></div>
     </div>
   </header>
 
-  @include('partials.voter.next_event')
+  @include('partials.voter.upcoming_events')
 
   <section class="band white">
     <div class="wrap">
@@ -94,7 +94,6 @@
                 <path d="M958 50c8 6 16 6 16 6s9 0 17-6c-4-10-17-12-17-12s-12 3-16 12z" />
               </g>
             </svg></div>
-          <span class="status-pill live">● Voting Live</span>
           <div class="lbl" style="margin-top:12px">7th Annual Awards &amp; Summit</div>
           <h3>Nairobi, Kenya</h3>
           <div class="city">The Concord Hotel & Suites · Parklands</div>
@@ -208,17 +207,7 @@
     </div>
   </section>
 
-  <section class="band navy">
-    <div class="wrap center">
-      <h2 class="sec-title">Join the next Summit.</h2>
-      <p class="sec-intro" style="margin:14px auto 0">Nairobi, Kenya on 20 November 2026. Reserve your place.</p>
-      <div class="cta-row" style="justify-content:center;margin-top:24px"><a class="btn btn-gold"
-          href="{{ route('show_tickets') }}">Book Tickets</a><a class="btn btn-ghost"
-          href="{{ route('edition.africa') }}">Full Programme</a></div>
-    </div>
-  </section>
-
-  @include('partials.voter.footer_new_theme')
+@include('partials.voter.footer_new_theme')
 
   @include('partials.voter.scripts')
 
