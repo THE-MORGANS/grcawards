@@ -30,6 +30,9 @@ class NominationSubmission extends Model
         'rejected' => 'Rejected',
     ];
 
+    // Kept in review_note until an admin rejects or reopens the nomination.
+    public const SPAM_NOTE = 'Possible spam: the hidden spam-check box was filled in.';
+
     public const STATUSES = ['pending_consent', 'pending', 'under_review', 'approved', 'rejected'];
 
     protected $casts = [
@@ -37,6 +40,11 @@ class NominationSubmission extends Model
         'submitted_at' => 'datetime',
         'reviewed_at' => 'datetime',
     ];
+
+    public function isPossibleSpam(): bool
+    {
+        return $this->review_note === self::SPAM_NOTE;
+    }
 
     public function awardProgram()
     {

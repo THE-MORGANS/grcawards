@@ -15,8 +15,8 @@
   <form method="POST" action="{{ route('event.enquire', [$key, $type]) }}">
     @csrf
     <div class="mw-trap" aria-hidden="true">
-      <label for="mw-website">Leave this empty</label>
-      <input type="text" id="mw-website" name="website" tabindex="-1" autocomplete="off">
+      <label for="mw-leave-blank">Leave this empty</label>
+      <input type="text" id="mw-leave-blank" name="leave_blank" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true">
     </div>
     @foreach($form['fields'] as $name => $field)
     @php

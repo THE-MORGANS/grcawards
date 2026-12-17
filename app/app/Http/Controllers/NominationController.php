@@ -79,10 +79,9 @@ class NominationController extends Controller
         $award = $this->awardsIn($this->findCategory($category))->findOrFail($this->decode('award', $award));
         $data = $request->validated();
 
-        // Hidden field: only bots fill it in. Pretend success so they don't adapt.
-        if ($request->filled('website')) {
-            return back()->with('nomination_submitted', true);
-        }
+        // Hidden field, normally filled in only by bots. Browser autofill can do it
+        // too, so the nomination is kept and marked, never dropped.
+        $possibleSpam = $request->filled('leave_blank');
 
         $duplicate = NominationSubmission::where('award_id', $award->id)
             ->where('nominee_name', $data['nominee_name'])
@@ -106,7 +105,7 @@ class NominationController extends Controller
                 ];
             }
 
-            $submission = DB::transaction(function () use ($data, $award, $stored) {
+            $submission = DB::transaction(function () use ($data, $award, $stored, $possibleSpam) {
                 $thirdParty = (bool) $data['is_third_party'];
 
                 $submission = NominationSubmission::create(array_merge(
@@ -124,6 +123,7 @@ class NominationController extends Controller
                         'nominee_email' => $thirdParty ? $data['nominee_email'] : null,
                         'status' => $thirdParty ? 'pending_consent' : 'pending',
                         'submitted_at' => now(),
+                        'review_note' => $possibleSpam ? NominationSubmission::SPAM_NOTE : null,
                     ]
                 ));
 
@@ -147,7 +147,8 @@ class NominationController extends Controller
             throw $e;
         }
 
-        if ($submission->is_third_party) {
+        // A bot could name anyone as the nominee, so an admin sends this one by hand.
+        if ($submission->is_third_party && !$possibleSpam) {
             NominationConsentFlow::send($submission, $request->attributes->get('resolved_region'));
         }
 

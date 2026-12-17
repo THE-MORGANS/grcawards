@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Arr;
 
 class EventEnquiry extends Model
 {
@@ -18,13 +19,18 @@ class EventEnquiry extends Model
         return config("events.{$this->event}.label", $this->event);
     }
 
+    public function isPossibleSpam(): bool
+    {
+        return !empty($this->details['possible_spam']);
+    }
+
     /** Answers under the form's own labels, for the email and the admin page. */
     public function answers(): array
     {
         $fields = config("events.{$this->event}.forms.{$this->type}.fields", []);
         $answers = [];
 
-        foreach ($this->details ?? [] as $name => $value) {
+        foreach (Arr::except($this->details ?? [], 'possible_spam') as $name => $value) {
             $answers[$fields[$name][0] ?? $name] = is_array($value) ? implode("\n", $value) : $value;
         }
 

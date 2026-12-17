@@ -16,7 +16,7 @@ class EventEnquiryReceived extends Mailable
 
     public function build()
     {
-        return $this->subject("{$this->enquiry->eventLabel()} {$this->enquiry->type}: {$this->enquiry->name}")
+        return $this->subject(($this->enquiry->isPossibleSpam() ? 'Possible spam: ' : '') . "{$this->enquiry->eventLabel()} {$this->enquiry->type}: {$this->enquiry->name}")
             ->replyTo($this->enquiry->email, $this->enquiry->name)
             ->view('emails.event_enquiry')
             ->with(['enquiry' => $this->enquiry]);

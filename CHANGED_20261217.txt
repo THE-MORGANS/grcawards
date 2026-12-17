@@ -1,4 +1,9 @@
+app/app/Http/Controllers/EventController.php
 app/app/Http/Controllers/LandingPageController.php
+app/app/Http/Controllers/NominationController.php
+app/app/Mail/EventEnquiryReceived.php
+app/app/Models/EventEnquiry.php
+app/app/Models/NominationSubmission.php
 app/app/Services/PhotoGalleries.php
 app/config/photo_galleries.php
 app/config/seo.php
@@ -21,7 +26,12 @@ app/public/assets/images/galleries/nairobi_2026/09.jpeg
 app/public/assets/images/galleries/nairobi_2026/10.jpeg
 app/public/assets/images/galleries/nairobi_2026/11.jpeg
 app/public/assets/images/site_icon.png
+app/resources/views/contents/admin/event_enquiries.blade.php
+app/resources/views/contents/admin/nominations/index.blade.php
+app/resources/views/contents/admin/nominations/show.blade.php
+app/resources/views/contents/voter/events/_form.blade.php
 app/resources/views/contents/voter/index.blade.php
+app/resources/views/contents/voter/nominate/start_submission.blade.php
 app/resources/views/contents/voter/pictures.blade.php
 app/resources/views/contents/voter/pictures_categories.blade.php
 app/resources/views/partials/voter/head.blade.php

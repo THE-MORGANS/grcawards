@@ -31,7 +31,7 @@
                 <tbody>
                     @foreach($submissions as $submission)
                     <tr>
-                        <td><b>{{ $submission->nominee_name }}</b><br><span class="text-muted">{{ ucfirst($submission->nominee_type) }}, {{ $submission->nominee_country }}</span></td>
+                        <td><b>{{ $submission->nominee_name }}</b>@if($submission->isPossibleSpam()) <b class="text-danger">Possible spam</b>@endif<br><span class="text-muted">{{ ucfirst($submission->nominee_type) }}, {{ $submission->nominee_country }}</span></td>
                         <td>{{ optional($submission->award)->code }} {{ optional($submission->award)->name }}</td>
                         <td>{{ $submission->nominator_name }}</td>
                         <td>{{ optional($submission->submitted_at)->format('d M Y') }}</td>

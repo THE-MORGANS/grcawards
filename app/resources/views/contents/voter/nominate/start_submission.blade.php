@@ -32,8 +32,8 @@
       action="{{ route('nominate.store', [$region['key'], $category->hashid, $award->hashid]) }}">
       @csrf
       <div class="nm-trap" aria-hidden="true">
-        <label for="website">Leave this empty</label>
-        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        <label for="nm-leave-blank">Leave this empty</label>
+        <input type="text" id="nm-leave-blank" name="leave_blank" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true">
       </div>
 
       <fieldset>

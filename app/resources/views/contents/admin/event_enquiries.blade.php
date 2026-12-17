@@ -30,7 +30,7 @@
                     <td><a href="mailto:{{ $enquiry->email }}">{{ $enquiry->email }}</a><br>{{ $enquiry->phone }}</td>
                     <td>{{ $enquiry->organisation }}<br><span class="text-muted">{{ $enquiry->job_title }}</span></td>
                     <td>{{ $enquiry->eventLabel() }}</td>
-                    <td>{{ ucfirst($enquiry->type) }}</td>
+                    <td>{{ ucfirst($enquiry->type) }}@if($enquiry->isPossibleSpam())<br><b class="text-danger">Possible spam</b>@endif</td>
                     <td>{{ $enquiry->created_at->format('j M Y') }}</td>
                     <td>
                         <details class="adm-answers">

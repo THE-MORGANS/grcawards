@@ -23,10 +23,17 @@
 
     @include('contents.admin.nominations._alerts')
 
-    @if($submission->reviewed_at || $submission->review_note)
+    @if($submission->isPossibleSpam())
+    <div class="alert alert-warning">
+        <b>Possible spam</b><br>A hidden box that people can't see was filled in. Spam robots do this, but a browser's autofill can too, so please check whether the nomination is genuine.
+        @if($submission->status === 'pending_consent') No consent email was sent automatically. If it is genuine, send it under “Decision” below.@endif
+    </div>
+    @endif
+
+    @if($submission->reviewed_at || ($submission->review_note && !$submission->isPossibleSpam()))
     <div class="nmq-card nmq-pad nmq-text">
         @if($submission->reviewed_at)Last updated by {{ optional($reviewer)->fullname ?? 'an admin' }} on {{ $submission->reviewed_at->format('d M Y, H:i') }}.@endif
-        @if($submission->review_note)<br><b>Rejection reason:</b> {!! nl2br(e($submission->review_note)) !!}@endif
+        @if($submission->review_note && !$submission->isPossibleSpam())<br><b>Rejection reason:</b> {!! nl2br(e($submission->review_note)) !!}@endif
     </div>
     @endif
 
@@ -94,7 +101,7 @@
             @csrf <input type="hidden" name="region" value="{{ $region['key'] }}">
             <label class="form-label" for="email">Nominee's email</label>
             <input class="form-control mb-2" type="email" id="email" name="email" maxlength="191" required value="{{ old('email', $submission->nominee_email) }}">
-            <button class="btn btn-primary">Send consent email again</button>
+            <button class="btn btn-primary">{{ $submission->isPossibleSpam() ? 'Send consent email' : 'Send consent email again' }}</button>
         </form>
         @elseif($submission->status === 'approved')
         <p class="nmq-text mb-0">Approved. The nominee is now listed for this award.</p>

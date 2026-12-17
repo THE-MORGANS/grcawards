@@ -32,11 +32,6 @@ class EventController extends Controller
 
         $back = redirect()->to(route('event.show', [$key, $form['page']]) . '#form');
 
-        // Hidden field: only bots fill it in. Pretend success so they don't adapt.
-        if ($request->filled('website')) {
-            return $back->with('enquiry_sent', $form['thanks']);
-        }
-
         $validator = validator($request->all(), $this->rules($form), [
             'interests.required' => 'Please choose at least one way to participate.',
             'privacy.accepted' => 'Please agree to the privacy policy so we can deal with your request.',
@@ -55,11 +50,19 @@ class EventController extends Controller
         $data = $validator->validated();
         $columns = ['name', 'email', 'phone', 'organisation', 'job_title', 'country'];
 
+        $details = array_filter(Arr::except($data, array_merge($columns, ['privacy'])), fn ($value) => $value !== null);
+
+        // Hidden field, normally filled in only by bots. Browser autofill can do it
+        // too, so the entry is kept and marked, never dropped.
+        if ($request->filled('leave_blank')) {
+            $details['possible_spam'] = true;
+        }
+
         // Saved first, so a mail failure never loses an enquiry.
         $enquiry = EventEnquiry::create(['phone' => (string) ($data['phone'] ?? '')] + Arr::only($data, $columns) + [
             'event' => $key,
             'type' => $type,
-            'details' => array_filter(Arr::except($data, array_merge($columns, ['privacy'])), fn ($value) => $value !== null),
+            'details' => $details,
             'wants_updates' => $request->boolean('updates'),
         ]);
 
